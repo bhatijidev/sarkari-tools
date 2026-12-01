@@ -19,6 +19,18 @@
   /* ───────── TOOL REGISTRY ───────── */
   const TOOLS = [
     {
+      id: 'video-watermark-remover',
+      name: 'GPU AI Video Watermark Remover',
+      description: 'Remove watermarks, logos, TikTok/Reels handles, text & timestamps cleanly using real WebGL2 GPU shaders with Before/After split & original audio',
+      category: 'video',
+      categoryLabel: 'Video & Audio',
+      icon: '🪄',
+      iconBg: 'utility-tools',
+      url: 'tools/video-watermark-remover.html',
+      keywords: ['video watermark remover', 'gpu watermark remover', 'remove logo from video', 'tiktok watermark remover', 'reels watermark remover', 'erase text from video', 'video object eraser', 'webgl2 inpaint'],
+      badge: 'New'
+    },
+    {
       id: 'voice-studio',
       name: 'Voice Studio: Noise Reducer & Vocal Enhancer',
       description: 'Studio noise reduction for 1-hour video & audio: clean fan hum, room echo & hiss, boost vocal clarity, manage deep bass, and export in Mono or Stereo preserving 100% video quality',
