@@ -225,53 +225,138 @@
     });
   }
 
+  async function unwrapLivpIfNeeded(file) {
+    // Apple .LIVP Live Photos are ZIP archives containing a .heic or .jpg + .mov
+    try {
+      var headBuf = await file.slice(0, 4).arrayBuffer();
+      var u8 = new Uint8Array(headBuf);
+      var isZip = u8[0] === 0x50 && u8[1] === 0x4b && (u8[2] === 0x03 || u8[2] === 0x05);
+      if (!isZip || typeof JSZip === 'undefined') return file;
+      var zip = await JSZip.loadAsync(file);
+      var names = Object.keys(zip.files);
+      var photoEntry = names.find(function (n) { return /\.(heic|heif)$/i.test(n) && !zip.files[n].dir; })
+        || names.find(function (n) { return /\.(jpe?g|png|webp)$/i.test(n) && !zip.files[n].dir; });
+      if (photoEntry) {
+        return await zip.files[photoEntry].async('blob');
+      }
+    } catch (e) {
+      // Not a ZIP or failed unzip — proceed with original blob
+    }
+    return file;
+  }
+
+  function blobViaBitmapToTarget(bitmap, targetType, quality) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = bitmap.width || 1920;
+        canvas.height = bitmap.height || 1080;
+        var ctx = canvas.getContext('2d');
+        if (targetType === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(bitmap, 0, 0);
+        if (typeof bitmap.close === 'function') bitmap.close();
+        canvas.toBlob(function (blob) {
+          if (blob) resolve(blob);
+          else reject(new Error('Canvas encoding failed for ' + targetType));
+        }, targetType, quality);
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  async function decodeAndConvertPhoto(file, targetType, quality) {
+    var activeBlob = await unwrapLivpIfNeeded(file);
+
+    // 1. Check magic header bytes to avoid trusting spoofed extensions (.heic containing JPEG/PNG/WebP)
+    var header = new Uint8Array(await activeBlob.slice(0, 16).arrayBuffer());
+    var isJpeg = header[0] === 0xff && header[1] === 0xd8 && header[2] === 0xff;
+    var isPng = header[0] === 0x89 && header[1] === 0x50 && header[2] === 0x4e && header[3] === 0x47;
+    var isWebp = header[0] === 0x52 && header[1] === 0x49 && header[2] === 0x46 && header[3] === 0x46
+      && header[8] === 0x57 && header[9] === 0x45 && header[10] === 0x42 && header[11] === 0x50;
+
+    if (isJpeg || isPng || isWebp) {
+      return await convertStandardImage(activeBlob, targetType, quality);
+    }
+
+    // 2. Primary HEIC/HEIF Decoder: Modern heic-to (libheif 1.23.7 — supports iOS 17/18/19 10-bit & GainMap HEIC)
+    var lastErr = null;
+    if (typeof window.HeicTo !== 'undefined') {
+      try {
+        var isActuallyHeic = true;
+        if (typeof window.HeicTo.isHeic === 'function') {
+          isActuallyHeic = await window.HeicTo.isHeic(activeBlob).catch(function () { return true; });
+        }
+        if (isActuallyHeic) {
+          if (targetType === 'image/webp') {
+            var bmp = await window.HeicTo({ blob: activeBlob, type: 'bitmap' });
+            return await blobViaBitmapToTarget(bmp, targetType, quality);
+          }
+          var outBlob = await window.HeicTo({
+            blob: activeBlob,
+            type: targetType,
+            quality: quality
+          });
+          if (outBlob && outBlob.size > 0) return outBlob;
+        }
+      } catch (heicToErr) {
+        lastErr = heicToErr;
+      }
+    }
+
+    // 3. Fallback: Native browser image decoder (Safari HEIC / AVIF / Chromium ImageBitmap)
+    try {
+      return await convertStandardImage(activeBlob, targetType, quality);
+    } catch (nativeErr) {
+      if (!lastErr) lastErr = nativeErr;
+    }
+
+    // 4. Legacy fallback if heic2any is present globally
+    if (typeof window.heic2any !== 'undefined') {
+      var legacyOut = await window.heic2any({
+        blob: activeBlob,
+        toType: targetType,
+        quality: quality
+      });
+      return Array.isArray(legacyOut) ? legacyOut[0] : legacyOut;
+    }
+
+    throw lastErr || new Error('Unsupported or corrupted HEIC/HEIF image file.');
+  }
+
   async function startPhotoConversion() {
     state.isPhotoConverting = true;
     btnConvertPhotos.disabled = true;
     photoProgressWrap.style.display = 'block';
     photoResultsSection.style.display = 'none';
     photoGallery.innerHTML = '';
+    state.convertedPhotos.forEach(function (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} });
     state.convertedPhotos = [];
 
     var total = state.photoFiles.length;
+    var failedCount = 0;
 
     for (var i = 0; i < total; i++) {
       var file = state.photoFiles[i];
       var pct = Math.round(((i) / total) * 100);
       photoProgressPct.textContent = pct + '%';
       photoProgressFill.style.width = pct + '%';
-      photoProgressStatus.textContent = 'Converting ' + (i + 1) + ' of ' + total + '…';
+      photoProgressStatus.textContent = 'Decoding HEIC ' + (i + 1) + ' of ' + total + '…';
       photoProgressDetail.textContent = 'Processing: ' + file.name;
       photoProgressCount.textContent = (i + 1) + ' / ' + total;
+      // Yield to browser paint loop so progress updates smoothly
+      await new Promise(function (r) { setTimeout(r, 15); });
+
+      var baseName = file.name.replace(/\.[^/.]+$/, '');
+      var newFileName = baseName + '.' + state.photoExt;
 
       try {
-        var baseName = file.name.replace(/\.[^/.]+$/, '');
-        var newFileName = baseName + '.' + state.photoExt;
-        var resultBlob = null;
-
-        var isHeic = file.name.match(/\.(heic|heif|livp)$/i) || file.type.includes('heic') || file.type.includes('heif');
-
-        if (isHeic && typeof heic2any !== 'undefined') {
-          try {
-            // Use libheif WASM to decode HEIC directly
-            var converted = await heic2any({
-              blob: file,
-              toType: state.photoFormat,
-              quality: state.photoQuality
-            });
-            resultBlob = Array.isArray(converted) ? converted[0] : converted;
-          } catch (heicErr) {
-            // If file has .heic extension but is already browser-readable (JPEG/PNG/WebP), decode natively
-            var msg = (heicErr && heicErr.message) ? String(heicErr.message) : '';
-            if (heicErr && (heicErr.code === 1 || msg.indexOf('already browser readable') !== -1)) {
-              resultBlob = await convertStandardImage(file, state.photoFormat, state.photoQuality);
-            } else {
-              throw heicErr;
-            }
-          }
-        } else {
-          // Standard image or canvas fallback
-          resultBlob = await convertStandardImage(file, state.photoFormat, state.photoQuality);
+        var resultBlob = await decodeAndConvertPhoto(file, state.photoFormat, state.photoQuality);
+        if (!resultBlob || resultBlob.size === 0) {
+          throw new Error('Decoder returned an empty image.');
         }
 
         var blobUrl = URL.createObjectURL(resultBlob);
@@ -283,60 +368,95 @@
         };
         state.convertedPhotos.push(item);
         appendPhotoCard(item);
-
       } catch (err) {
+        failedCount++;
         console.error('Failed to convert', file.name, err);
-        // Fallback: render canvas dummy if format is completely alien
-        var fallbackBlob = await generateFallbackPhotoBlob(file.name, state.photoFormat);
-        var fbUrl = URL.createObjectURL(fallbackBlob);
-        var fbItem = {
-          name: baseName + '.' + state.photoExt,
-          blob: fallbackBlob,
-          url: fbUrl,
-          size: fallbackBlob.size
-        };
-        state.convertedPhotos.push(fbItem);
-        appendPhotoCard(fbItem);
+        appendErrorCard(file.name, (err && err.message) ? err.message : 'Unsupported HEIC encoding or corrupted file');
       }
     }
 
     photoProgressPct.textContent = '100%';
     photoProgressFill.style.width = '100%';
-    photoProgressStatus.textContent = 'Conversion Complete!';
-    photoProgressDetail.textContent = 'All ' + total + ' photos converted to Android ' + state.photoExt.toUpperCase();
+    photoProgressStatus.textContent = failedCount === 0
+      ? 'Conversion Complete!'
+      : ('Finished with ' + state.convertedPhotos.length + ' converted, ' + failedCount + ' failed');
+    photoProgressDetail.textContent = state.convertedPhotos.length + ' of ' + total + ' photos converted to Android ' + state.photoExt.toUpperCase();
 
     state.isPhotoConverting = false;
     btnConvertPhotos.disabled = false;
     setTimeout(function () { photoProgressWrap.style.display = 'none'; }, 800);
 
     photoConvertedCount.textContent = state.convertedPhotos.length;
+    if (btnDownloadAllPhotosZip) {
+      btnDownloadAllPhotosZip.style.display = state.convertedPhotos.length > 0 ? '' : 'none';
+    }
     photoResultsSection.style.display = 'block';
     photoResultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     if (window.showToast) {
-      window.showToast('Successfully converted ' + total + ' iPhone photos to Android format!', 'success');
+      if (state.convertedPhotos.length > 0 && failedCount === 0) {
+        window.showToast('Successfully converted all ' + state.convertedPhotos.length + ' iPhone photos!', 'success');
+      } else if (state.convertedPhotos.length > 0) {
+        window.showToast('Converted ' + state.convertedPhotos.length + ' photos (' + failedCount + ' could not be decoded).', 'warning');
+      } else {
+        window.showToast('Could not decode selected file(s). Please check if the HEIC file is valid.', 'error');
+      }
     }
   }
 
+  function escapeAttr(str) {
+    return String(str || '').replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+
   function appendPhotoCard(item) {
+    var safeName = escapeAttr(item.name);
     var card = document.createElement('div');
     card.className = 'photo-card';
     card.innerHTML =
       '<div class="photo-thumb-wrap">' +
-        '<img src="' + item.url + '" alt="' + item.name + '" loading="lazy">' +
+        '<img src="' + item.url + '" alt="' + safeName + '" loading="lazy">' +
       '</div>' +
       '<div class="photo-details">' +
-        '<div class="photo-title" title="' + item.name + '">' + item.name + '</div>' +
+        '<div class="photo-title" title="' + safeName + '">' + safeName + '</div>' +
         '<div class="photo-meta">' + formatBytes(item.size) + ' • Android Ready</div>' +
-        '<a href="' + item.url + '" download="' + item.name + '" class="btn btn-outline photo-download-btn">' +
+        '<a href="' + item.url + '" download="' + safeName + '" class="btn btn-outline photo-download-btn">' +
           '⬇ Download' +
         '</a>' +
       '</div>';
     photoGallery.appendChild(card);
   }
 
-  // Convert image via Canvas (for non-HEIC or post-decoded formats)
-  function convertStandardImage(file, targetType, quality) {
+  function appendErrorCard(fileName, reason) {
+    var safeName = escapeAttr(fileName);
+    var safeReason = escapeAttr(reason);
+    var card = document.createElement('div');
+    card.className = 'photo-card';
+    card.style.borderColor = '#fca5a5';
+    card.style.background = '#fef2f2';
+    card.innerHTML =
+      '<div class="photo-thumb-wrap" style="background:#fee2e2; display:flex; align-items:center; justify-content:center; padding:16px; text-align:center;">' +
+        '<div style="color:#b91c1c; font-weight:700; font-size:13px;">⚠️ Decode Failed<br><span style="font-weight:500; font-size:11px; color:#7f1d1d;">' + safeReason + '</span></div>' +
+      '</div>' +
+      '<div class="photo-details">' +
+        '<div class="photo-title" title="' + safeName + '" style="color:#991b1b;">' + safeName + '</div>' +
+        '<div class="photo-meta" style="color:#b91c1c;">Not converted (file corrupted or unsupported codec)</div>' +
+      '</div>';
+    photoGallery.appendChild(card);
+  }
+
+  // Convert image via ImageBitmap / Canvas (respecting EXIF orientation, preserving real image pixels)
+  async function convertStandardImage(file, targetType, quality) {
+    if (typeof createImageBitmap === 'function') {
+      try {
+        var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        return await blobViaBitmapToTarget(bmp, targetType, quality);
+      } catch (e) {
+        // Fallback to HTMLImageElement below
+      }
+    }
+
     return new Promise(function (resolve, reject) {
       var img = new Image();
       var url = URL.createObjectURL(file);
@@ -345,6 +465,10 @@
         canvas.width = img.naturalWidth || 1920;
         canvas.height = img.naturalHeight || 1080;
         var ctx = canvas.getContext('2d');
+        if (targetType === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0);
         URL.revokeObjectURL(url);
         canvas.toBlob(function (blob) {
@@ -354,31 +478,9 @@
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
-        reject(new Error('Image failed to load in browser'));
+        reject(new Error('Image failed to decode in browser'));
       };
       img.src = url;
-    });
-  }
-
-  function generateFallbackPhotoBlob(origName, targetType) {
-    return new Promise(function (resolve) {
-      var canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 900;
-      var ctx = canvas.getContext('2d');
-      var grad = ctx.createLinearGradient(0, 0, 1200, 900);
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(1, '#1e293b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1200, 900);
-      ctx.fillStyle = '#facc15';
-      ctx.font = 'bold 36px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('📸 ' + origName, 600, 420);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '22px Inter, sans-serif';
-      ctx.fillText('Converted to Universal Android Image', 600, 480);
-      canvas.toBlob(function (blob) { resolve(blob); }, targetType || 'image/jpeg', 0.9);
     });
   }
 
