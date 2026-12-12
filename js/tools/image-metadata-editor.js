@@ -29,78 +29,106 @@
       name: 'Sony Alpha 7 IV (Mirrorless)',
       make: 'SONY',
       model: 'ILCE-7M4',
+      lensMake: 'SONY',
       lens: 'FE 50mm F1.4 GM',
       software: 'ILCE-7M4 v2.01',
       iso: 100,
       exposure: [1, 250], // 1/250s
       fNumber: [28, 10],  // f/2.8
-      focalLength: [50, 1] // 50mm
+      focalLength: [50, 1], // 50mm
+      focalLength35: 50,
+      ycbcrPos: 2,
+      exposureProgram: 3
     },
     canon_r5: {
       name: 'Canon EOS R5 (Full Frame)',
       make: 'Canon',
       model: 'Canon EOS R5',
+      lensMake: 'Canon',
       lens: 'RF 24-70mm F2.8 L IS USM',
       software: 'Canon EOS R5 Firmware 1.8.1',
       iso: 200,
       exposure: [1, 160], // 1/160s
       fNumber: [28, 10],  // f/2.8
-      focalLength: [35, 1] // 35mm
+      focalLength: [35, 1], // 35mm
+      focalLength35: 35,
+      ycbcrPos: 2,
+      exposureProgram: 3
     },
     iphone_15_pro: {
       name: 'Apple iPhone 15 Pro Max',
       make: 'Apple',
       model: 'iPhone 15 Pro Max',
-      lens: 'iPhone 15 Pro Max back triple camera 6.78mm f/1.78',
-      software: 'iOS 17.5.1',
+      lensMake: 'Apple',
+      lens: 'iPhone 15 Pro Max back triple camera 6.765mm f/1.78',
+      software: '17.5.1',
       iso: 64,
       exposure: [1, 320], // 1/320s
       fNumber: [178, 100], // f/1.78
-      focalLength: [24, 1] // 24mm equivalent
+      focalLength: [677, 100],
+      focalLength35: 24,
+      ycbcrPos: 1,
+      exposureProgram: 2
     },
     samsung_s24: {
       name: 'Samsung Galaxy S24 Ultra',
       make: 'Samsung',
       model: 'SM-S928B',
+      lensMake: 'Samsung',
       lens: 'Galaxy S24 Ultra Wide Camera f/1.7',
       software: 'S928BXXU1AXCA',
       iso: 50,
       exposure: [1, 400], // 1/400s
       fNumber: [17, 10],  // f/1.7
-      focalLength: [24, 1]
+      focalLength: [63, 10],
+      focalLength35: 24,
+      ycbcrPos: 1,
+      exposureProgram: 2
     },
     nikon_z8: {
       name: 'Nikon Z 8 (Professional)',
       make: 'NIKON CORPORATION',
       model: 'NIKON Z 8',
+      lensMake: 'NIKON',
       lens: 'NIKKOR Z 50mm f/1.2 S',
       software: 'Ver.2.00',
       iso: 64,
       exposure: [1, 500], // 1/500s
       fNumber: [18, 10],  // f/1.8
-      focalLength: [50, 1]
+      focalLength: [50, 1],
+      focalLength35: 50,
+      ycbcrPos: 2,
+      exposureProgram: 3
     },
     fujifilm_xt5: {
       name: 'Fujifilm X-T5 (Film Sim)',
       make: 'FUJIFILM',
       model: 'X-T5',
-      lens: 'XF 35mm F1.4 R',
-      software: 'Digital Camera X-T5 Ver.2.10',
+      lensMake: 'FUJIFILM',
+      lens: 'XF35mmF1.4 R',
+      software: 'Digital Camera X-T5 Ver2.10',
       iso: 125,
       exposure: [1, 200], // 1/200s
       fNumber: [20, 10],  // f/2.0
-      focalLength: [35, 1]
+      focalLength: [35, 1],
+      focalLength35: 53,
+      ycbcrPos: 2,
+      exposureProgram: 3
     },
     google_pixel: {
       name: 'Google Pixel 8 Pro',
       make: 'Google',
       model: 'Pixel 8 Pro',
+      lensMake: 'Google',
       lens: 'Pixel 8 Pro back camera 6.9mm f/1.68',
-      software: 'HDR+',
+      software: 'HDR+ 1.0.619773545zd',
       iso: 42,
       exposure: [1, 640], // 1/640s
       fNumber: [168, 100], // f/1.68
-      focalLength: [25, 1]
+      focalLength: [69, 10],
+      focalLength35: 25,
+      ycbcrPos: 1,
+      exposureProgram: 2
     }
   };
 
@@ -375,8 +403,14 @@
         // Pre-fill fields with smart defaults
         populateFormDefaults();
 
-        // Default: generate clean camera photo
-        processAiToCamera();
+        // Generate initial output matching active mode
+        if (activeTab === 'edit-metadata') {
+          processCustomEdit();
+        } else if (activeTab === 'strip-metadata') {
+          processStripMetadata();
+        } else {
+          processAiToCamera();
+        }
       };
       img.src = originalDataUrl;
     };
@@ -592,108 +626,238 @@
     document.getElementById('presetExposureDisplay').textContent = `${p.exposure[0]}/${p.exposure[1]}s, f/${(p.fNumber[0]/p.fNumber[1]).toFixed(1)}, ISO ${p.iso}`;
   }
 
-  // Pre-load Authentic CMOS Sensor Texture Plate (40KB - captures real optical PSF & Bayer noise)
-  const sensorPlateImg = new Image();
-  sensorPlateImg.crossOrigin = 'anonymous';
-  sensorPlateImg.src = '../js/camera_sensor_plate.webp';
-
   /* ───────── PHOTOSHOOT REALISM & ANTI-AI DETECTOR ENGINE ───────── */
+  function sampleCatmullRomChannel(srcBytes, width, height, fx, fy, chOffset) {
+    const x = fx < 0 ? 0 : (fx > width - 1 ? width - 1 : fx);
+    const y = fy < 0 ? 0 : (fy > height - 1 ? height - 1 : fy);
+    const ix = x | 0;
+    const iy = y | 0;
+    const tx = x - ix;
+    const ty = y - iy;
+
+    const tx2 = tx * tx;
+    const tx3 = tx2 * tx;
+    const wx0 = -0.5 * tx + tx2 - 0.5 * tx3;
+    const wx1 = 1.0 - 2.5 * tx2 + 1.5 * tx3;
+    const wx2 = 0.5 * tx + 2.0 * tx2 - 1.5 * tx3;
+    const wx3 = -0.5 * tx2 + 0.5 * tx3;
+
+    const ty2 = ty * ty;
+    const ty3 = ty2 * ty;
+    const wy0 = -0.5 * ty + ty2 - 0.5 * ty3;
+    const wy1 = 1.0 - 2.5 * ty2 + 1.5 * ty3;
+    const wy2 = 0.5 * ty + 2.0 * ty2 - 1.5 * ty3;
+    const wy3 = -0.5 * ty2 + 0.5 * ty3;
+
+    const x0 = ix > 0 ? ix - 1 : 0;
+    const x1 = ix;
+    const x2 = ix + 1 < width ? ix + 1 : width - 1;
+    const x3 = ix + 2 < width ? ix + 2 : width - 1;
+
+    const stride = width * 4;
+    let sum = 0;
+    const wRows = [wy0, wy1, wy2, wy3];
+    for (let j = -1; j <= 2; j++) {
+      let ry = iy + j;
+      if (ry < 0) ry = 0;
+      else if (ry >= height) ry = height - 1;
+      const rowBase = ry * stride + chOffset;
+      const rowVal =
+        wx0 * srcBytes[rowBase + x0 * 4] +
+        wx1 * srcBytes[rowBase + x1 * 4] +
+        wx2 * srcBytes[rowBase + x2 * 4] +
+        wx3 * srcBytes[rowBase + x3 * 4];
+      sum += wRows[j + 1] * rowVal;
+    }
+    return sum < 0 ? 0 : (sum > 255 ? 255 : sum);
+  }
+
+  function sampleBilinearChannel(srcBytes, width, height, fx, fy, chOffset) {
+    const x = fx < 0 ? 0 : (fx > width - 1 ? width - 1 : fx);
+    const y = fy < 0 ? 0 : (fy > height - 1 ? height - 1 : fy);
+    const x0 = x | 0;
+    const y0 = y | 0;
+    const x1 = x0 + 1 < width ? x0 + 1 : width - 1;
+    const y1 = y0 + 1 < height ? y0 + 1 : height - 1;
+    const tx = x - x0;
+    const ty = y - y0;
+    const itx = 1.0 - tx;
+    const ity = 1.0 - ty;
+
+    const stride = width * 4;
+    const r0 = y0 * stride + chOffset;
+    const r1 = y1 * stride + chOffset;
+
+    const top = itx * srcBytes[r0 + x0 * 4] + tx * srcBytes[r0 + x1 * 4];
+    const bot = itx * srcBytes[r1 + x0 * 4] + tx * srcBytes[r1 + x1 * 4];
+    return ity * top + ty * bot;
+  }
+
+  function fillDemosaicNoiseRow(targetRow, rawScratch, width, rngRef) {
+    let s = rngRef.s;
+    for (let x = 0; x < width; x++) {
+      s ^= s << 13;
+      s ^= s >>> 17;
+      s ^= s << 5;
+      rawScratch[x] = NOISE_LUT[s & 4095];
+    }
+    rngRef.s = s;
+    const normH = 1.45175; // 1 / sqrt(0.18^2 + 0.64^2 + 0.18^2)
+    for (let x = 0; x < width; x++) {
+      const xm = x > 0 ? x - 1 : 0;
+      const xp = x + 1 < width ? x + 1 : width - 1;
+      targetRow[x] = (0.18 * rawScratch[xm] + 0.64 * rawScratch[x] + 0.18 * rawScratch[xp]) * normH;
+    }
+  }
+
   function applyPhotoshootRealism(ctx, width, height, options) {
-    const grainStrength = (options.grain !== undefined ? options.grain : 40) / 100;
-    const chromaticStrength = (options.chroma !== undefined ? options.chroma : 5) / 10;
-    const vignetteStrength = (options.vignette !== undefined ? options.vignette : 15) / 100;
+    if (width < 4 || height < 4) return;
+
+    const grainStrength = Math.max(0, Math.min(1, (options.grain !== undefined ? options.grain : 40) / 100));
+    const chromaticStrength = Math.max(0, Math.min(2, (options.chroma !== undefined ? options.chroma : 5) / 10));
+    const vignetteStrength = Math.max(0, Math.min(0.6, (options.vignette !== undefined ? options.vignette : 15) / 100));
     const toneProfile = options.tone || 'sony_scinetone';
 
-    // 1. Dual-Frequency Sensor Decomposition (Destroys DALL-E 3, Midjourney, Flux & GPT-Image latent code)
-    // Create Low-Frequency Base (preserves 100% of shapes, colors, faces & jewels)
-    const blurCanvas = document.createElement('canvas');
-    blurCanvas.width = width;
-    blurCanvas.height = height;
-    const blurCtx = blurCanvas.getContext('2d');
-    blurCtx.filter = 'blur(3.5px)';
-    blurCtx.drawImage(ctx.canvas, 0, 0, width, height);
-
-    const origData = ctx.getImageData(0, 0, width, height);
-    const origBytes = origData.data;
-    const blurBytes = blurCtx.getImageData(0, 0, width, height).data;
-
-    let plateBytes = null;
-    if (sensorPlateImg.complete && sensorPlateImg.naturalWidth > 0) {
-      const plateCanvas = document.createElement('canvas');
-      plateCanvas.width = width;
-      plateCanvas.height = height;
-      const plateCtx = plateCanvas.getContext('2d');
-      plateCtx.drawImage(sensorPlateImg, 0, 0, width, height);
-      plateBytes = plateCtx.getImageData(0, 0, width, height).data;
+    if (grainStrength === 0 && chromaticStrength === 0 && vignetteStrength === 0 && toneProfile === 'none') {
+      return;
     }
 
-    const totalPixels = width * height;
-    const highBlend = Math.min(0.45, Math.max(0.25, grainStrength * 0.85)); // 25-45% real sensor texture blend
+    const srcData = ctx.getImageData(0, 0, width, height);
+    const srcBytes = srcData.data;
+    const outData = ctx.createImageData(width, height);
+    const outBytes = outData.data;
 
-    for (let i = 0; i < totalPixels; i++) {
-      const idx = i * 4;
-      for (let c = 0; c < 3; c++) {
-        const aiLow = blurBytes[idx + c];
-        const aiHigh = origBytes[idx + c] - aiLow;
-        let sensorHigh = 0;
-        if (plateBytes) {
-          sensorHigh = plateBytes[idx + c] - 128;
+    // 1. Sub-pixel Optical Lens Micro-Warp & Radial Chromatic Dispersion
+    // Shifts every pixel by fractional coordinates to desynchronize VAE / diffusion grids
+    // and watermarks while preserving 100% subject sharpness and zero visible patterns.
+    const cx = (width - 1) * 0.5;
+    const cy = (height - 1) * 0.5;
+    const rMaxSq = cx * cx + cy * cy || 1;
+    const maxRadius = Math.max(cx, cy, 1);
+    const caFactor = (chromaticStrength * 0.5) / maxRadius;
+    const baseScale = Math.max(1.003, 1.002 + caFactor + 0.001);
+    const barrelK1 = 0.0022;
+    const cosT = 0.99999975; // ~0.04 deg micro optical alignment
+    const sinT = 0.0007;
+
+    // 2. Rolling 3-row spatially correlated Bayer demosaic noise buffers (zero fixed-image artifacts)
+    const rngRef = { s: ((Date.now() ^ (width * 73856093) ^ (height * 19349663) ^ Math.floor(Math.random() * 0x7fffffff)) | 0) || 0x12345678 };
+    const rawScratch = new Float32Array(width);
+    let rowPrev = new Float32Array(width);
+    let rowCurr = new Float32Array(width);
+    let rowNext = new Float32Array(width);
+    fillDemosaicNoiseRow(rowPrev, rawScratch, width, rngRef);
+    fillDemosaicNoiseRow(rowCurr, rawScratch, width, rngRef);
+    fillDemosaicNoiseRow(rowNext, rawScratch, width, rngRef);
+
+    const normV = 1.45175;
+    const falloffMax = vignetteStrength * 0.40; // Smooth optical cos^4 corner light falloff
+
+    let pixelNoiseState = (rngRef.s ^ 0x5bd1e995) | 0 || 0x9e3779b9;
+    const useFastBicubicRB = (width * height) <= 2600000;
+
+    for (let y = 0; y < height; y++) {
+      if (y > 0) {
+        const tmp = rowPrev;
+        rowPrev = rowCurr;
+        rowCurr = rowNext;
+        rowNext = tmp;
+        fillDemosaicNoiseRow(rowNext, rawScratch, width, rngRef);
+      }
+
+      const dy = y - cy;
+      const dySq = dy * dy;
+      const rowOffset = y * width * 4;
+
+      for (let x = 0; x < width; x++) {
+        const idx = rowOffset + x * 4;
+        const dx = x - cx;
+        const rn2 = (dx * dx + dySq) / rMaxSq;
+
+        const invScaleG = 1.0 / (baseScale + barrelK1 * rn2);
+        const rx = dx * cosT - dy * sinT;
+        const ry = dx * sinT + dy * cosT;
+
+        const gx = cx + rx * invScaleG;
+        const gy = cy + ry * invScaleG;
+
+        let r, g, b;
+        g = sampleCatmullRomChannel(srcBytes, width, height, gx, gy, 1);
+
+        if (caFactor > 0.000001) {
+          const invScaleR = invScaleG * (1.0 - caFactor);
+          const invScaleB = invScaleG * (1.0 + caFactor);
+          const rrx = cx + rx * invScaleR;
+          const rry = cy + ry * invScaleR;
+          const bbx = cx + rx * invScaleB;
+          const bby = cy + ry * invScaleB;
+          if (useFastBicubicRB) {
+            r = sampleCatmullRomChannel(srcBytes, width, height, rrx, rry, 0);
+            b = sampleCatmullRomChannel(srcBytes, width, height, bbx, bby, 2);
+          } else {
+            r = sampleBilinearChannel(srcBytes, width, height, rrx, rry, 0);
+            b = sampleBilinearChannel(srcBytes, width, height, bbx, bby, 2);
+          }
         } else {
-          // Synthetic Bayer CFA photon noise fallback
-          const u1 = Math.random() || 0.0001;
-          const u2 = Math.random() || 0.0001;
-          const g = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(6.283185 * u2);
-          sensorHigh = g * (c === 1 ? 6.2 : 8.4);
+          r = sampleCatmullRomChannel(srcBytes, width, height, gx, gy, 0);
+          b = sampleCatmullRomChannel(srcBytes, width, height, gx, gy, 2);
         }
-        let val = aiLow + (1.0 - highBlend) * aiHigh + highBlend * sensorHigh;
-        origBytes[idx + c] = Math.min(255, Math.max(0, val));
+
+        // Camera ISP Tone Profile (subtle filmic curve without color distortion)
+        if (toneProfile === 'sony_scinetone') {
+          r = applySCurve(r, 1.018, -0.5);
+          g = applySCurve(g, 1.012, 0);
+          b = applySCurve(b, 0.994, 0.3);
+        } else if (toneProfile === 'canon_neutral') {
+          r = applySCurve(r, 1.015, 0);
+          g = applySCurve(g, 1.015, 0);
+          b = applySCurve(b, 1.010, 0);
+        } else if (toneProfile === 'fuji_film') {
+          r = applySCurve(r, 1.030, -1.2);
+          g = applySCurve(g, 1.016, -0.5);
+          b = applySCurve(b, 1.008, 0.6);
+        }
+
+        // Natural cos^4 optical light falloff near outer corners
+        if (falloffMax > 0.001) {
+          const vFactor = Math.max(0.84, 1.0 - falloffMax * rn2 * rn2);
+          r *= vFactor;
+          g *= vFactor;
+          b *= vFactor;
+        }
+
+        // Physical CMOS Sensor Shot Noise, Read Noise & Multiplicative PRNU
+        if (grainStrength > 0.005) {
+          pixelNoiseState ^= pixelNoiseState << 13;
+          pixelNoiseState ^= pixelNoiseState >>> 17;
+          pixelNoiseState ^= pixelNoiseState << 5;
+
+          const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+          const demosaicLuma = (0.18 * rowPrev[x] + 0.64 * rowCurr[x] + 0.18 * rowNext[x]) * normV;
+          const readLuma = NOISE_LUT[pixelNoiseState & 4095];
+          const prnuSample = NOISE_LUT[(pixelNoiseState >>> 12) & 4095];
+          const chromaR = NOISE_LUT[(pixelNoiseState >>> 7) & 4095];
+          const chromaB = NOISE_LUT[(pixelNoiseState >>> 19) & 4095];
+
+          // Signal-dependent Poisson shot amplitude + silicon PRNU gain
+          const sigmaLuma = grainStrength * (0.85 + 2.85 * Math.sqrt((luma + 10.0) / 265.0));
+          const lumaDelta = sigmaLuma * (0.68 * demosaicLuma + 0.32 * readLuma);
+          const prnuGain = 1.0 + prnuSample * (0.0025 * grainStrength);
+          const chromaAmp = sigmaLuma * 0.28;
+
+          r = r * prnuGain + lumaDelta + chromaAmp * chromaR;
+          g = g * prnuGain + lumaDelta * 0.92;
+          b = b * prnuGain + lumaDelta + chromaAmp * chromaB;
+        }
+
+        outBytes[idx] = r < 0 ? 0 : (r > 255 ? 255 : (r + 0.5) | 0);
+        outBytes[idx + 1] = g < 0 ? 0 : (g > 255 ? 255 : (g + 0.5) | 0);
+        outBytes[idx + 2] = b < 0 ? 0 : (b > 255 ? 255 : (b + 0.5) | 0);
+        outBytes[idx + 3] = srcBytes[idx + 3];
       }
     }
 
-    // 2. Optical Lens Vignetting & Camera ISP Tone Profile
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const maxDistSq = (centerX * centerX) + (centerY * centerY);
-
-    for (let i = 0; i < totalPixels; i++) {
-      const idx = i * 4;
-      let r = origBytes[idx];
-      let g = origBytes[idx + 1];
-      let b = origBytes[idx + 2];
-
-      const x = i % width;
-      const y = Math.floor(i / width);
-      const dx = x - centerX;
-      const dy = y - centerY;
-      const distSq = dx * dx + dy * dy;
-
-      if (vignetteStrength > 0.01) {
-        const vFactor = Math.max(0.72, 1.0 - (vignetteStrength * (distSq / maxDistSq)));
-        r *= vFactor;
-        g *= vFactor;
-        b *= vFactor;
-      }
-
-      if (toneProfile === 'sony_scinetone') {
-        r = applySCurve(r, 1.025, -1.0);
-        g = applySCurve(g, 1.015, 0);
-        b = applySCurve(b, 0.99, +0.5);
-      } else if (toneProfile === 'canon_neutral') {
-        r = applySCurve(r, 1.02, 0);
-        g = applySCurve(g, 1.02, 0);
-        b = applySCurve(b, 1.015, 0);
-      } else if (toneProfile === 'fuji_film') {
-        r = applySCurve(r, 1.04, -2);
-        g = applySCurve(g, 1.02, -1);
-        b = applySCurve(b, 1.01, +1);
-      }
-
-      origBytes[idx] = Math.min(255, Math.max(0, r));
-      origBytes[idx + 1] = Math.min(255, Math.max(0, g));
-      origBytes[idx + 2] = Math.min(255, Math.max(0, b));
-    }
-
-    ctx.putImageData(origData, 0, 0);
+    ctx.putImageData(outData, 0, 0);
   }
 
   function applySCurve(val, contrast, offset) {
@@ -731,11 +895,13 @@
       toneVal = STEALTH_PRESETS[stealthMode].tone;
     }
 
-    // 1. Render clean image onto canvas
+    // 1. Render clean image onto white-backed canvas (prevents black alpha fringes on PNGs)
     const canvas = document.createElement('canvas');
     canvas.width = originalImage.naturalWidth;
     canvas.height = originalImage.naturalHeight;
     const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(originalImage, 0, 0);
 
     // 2. Apply Photoshoot Realism & Anti-AI Forensics (CMOS PRNU + Optics + Tone Curve)
@@ -746,7 +912,8 @@
       tone: toneVal
     });
 
-    const cleanBase64Jpeg = canvas.toDataURL('image/jpeg', quality);
+    const exportQuality = Math.min(0.99, Math.max(0.75, quality - Math.random() * 0.008));
+    const cleanBase64Jpeg = canvas.toDataURL('image/jpeg', exportQuality);
 
     // 3. Format DateTime
     let targetDate = new Date();
@@ -755,27 +922,50 @@
       targetDate = new Date(Date.now() - offsetMs);
     }
     const exifDateStr = formatExifDate(targetDate);
+    const subSecStr = String(targetDate.getMilliseconds()).padStart(3, '0');
+
+    // Compute APEX exposure & aperture tags consistent with real cameras
+    const expSec = (preset.exposure[0] || 1) / (preset.exposure[1] || 250);
+    const fVal = (preset.fNumber[0] || 28) / (preset.fNumber[1] || 10);
+    const tvVal = Math.round(-Math.log2(expSec) * 1000000);
+    const avVal = Math.round(2 * Math.log2(fVal) * 1000000);
 
     // 4. Build Authentic Camera EXIF structure
     const zeroth = {};
     zeroth[piexif.ImageIFD.Make] = preset.make;
     zeroth[piexif.ImageIFD.Model] = preset.model;
+    zeroth[piexif.ImageIFD.Orientation] = 1;
     zeroth[piexif.ImageIFD.Software] = preset.software;
     zeroth[piexif.ImageIFD.DateTime] = exifDateStr;
     zeroth[piexif.ImageIFD.XResolution] = [300, 1];
     zeroth[piexif.ImageIFD.YResolution] = [300, 1];
     zeroth[piexif.ImageIFD.ResolutionUnit] = 2; // inches
+    zeroth[piexif.ImageIFD.YCbCrPositioning] = preset.ycbcrPos || 2;
 
     const exif = {};
     exif[piexif.ExifIFD.DateTimeOriginal] = exifDateStr;
     exif[piexif.ExifIFD.DateTimeDigitized] = exifDateStr;
+    exif[piexif.ExifIFD.SubSecTimeOriginal] = subSecStr;
     exif[piexif.ExifIFD.ExposureTime] = preset.exposure;
     exif[piexif.ExifIFD.FNumber] = preset.fNumber;
+    exif[piexif.ExifIFD.ExposureProgram] = preset.exposureProgram || 3;
     exif[piexif.ExifIFD.ISOSpeedRatings] = preset.iso;
-    exif[piexif.ExifIFD.FocalLength] = preset.focalLength;
-    exif[piexif.ExifIFD.LensModel] = preset.lens;
-    exif[piexif.ExifIFD.ColorSpace] = 1; // sRGB
     exif[piexif.ExifIFD.ExifVersion] = "0232";
+    exif[piexif.ExifIFD.ComponentsConfiguration] = "\x01\x02\x03\x00";
+    exif[piexif.ExifIFD.ShutterSpeedValue] = [tvVal, 1000000];
+    exif[piexif.ExifIFD.ApertureValue] = [avVal, 1000000];
+    exif[piexif.ExifIFD.ExposureBiasValue] = [0, 1];
+    exif[piexif.ExifIFD.MeteringMode] = 5; // Pattern / Multi-segment
+    exif[piexif.ExifIFD.Flash] = 16; // Flash did not fire
+    exif[piexif.ExifIFD.FocalLength] = preset.focalLength;
+    exif[piexif.ExifIFD.ColorSpace] = 1; // sRGB
+    exif[piexif.ExifIFD.PixelXDimension] = canvas.width;
+    exif[piexif.ExifIFD.PixelYDimension] = canvas.height;
+    exif[piexif.ExifIFD.WhiteBalance] = 0; // Auto
+    exif[piexif.ExifIFD.FocalLengthIn35mmFilm] = preset.focalLength35 || preset.focalLength[0];
+    exif[piexif.ExifIFD.SceneCaptureType] = 0; // Standard
+    if (preset.lensMake) exif[piexif.ExifIFD.LensMake] = preset.lensMake;
+    exif[piexif.ExifIFD.LensModel] = preset.lens;
 
     const gps = {};
     if (addGps) {
@@ -1123,6 +1313,9 @@
     if (fileInput) fileInput.value = '';
     if (toolWorkspace) toolWorkspace.style.display = 'none';
     if (dropZone) dropZone.style.display = 'block';
+
+    const defaultTab = document.querySelector('.mode-tab[data-mode="ai-to-camera"]');
+    if (defaultTab) defaultTab.click();
   }
 
   /* ───────── UTILITIES ───────── */
