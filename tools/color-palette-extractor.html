@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Color Picker &amp; Palette Extractor (HEX, RGB, HSL, CSS) | AllToolsInOne</title>
+  <meta name="description" content="Extract dominant color palettes from any image with K-Means clustering, zoom pixel eyedropper, WCAG contrast scores, Tailwind shade scale &amp; CSS variable export.">
+  <meta name="keywords" content="image color extractor, image color picker, color palette from image, hex color picker online, average color finder, tailwind palette generator">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/color-palette-extractor.html">
+  <meta property="og:title" content="Image Color Picker &amp; Palette Extractor | AllToolsInOne">
+  <meta property="og:description" content="Pick pixel-accurate HEX/RGB/HSL codes with zoom eyedropper and extract dominant color themes from any photo.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/color-palette-extractor.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/color-palette-extractor.html#webapp",
+        "name": "Image Color Picker & Palette Extractor",
+        "url": "https://alltoolsinone.com/tools/color-palette-extractor.html",
+        "description": "Extract dominant color schemes from photos, inspect pixel HEX/RGB/HSL values with a zoom eyedropper, and generate CSS variables or PNG swatch cards.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/color-palette-extractor.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Color Palette Extractor", "item": "https://alltoolsinone.com/tools/color-palette-extractor.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/color-palette-extractor.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "How are the dominant palette colors extracted?", "acceptedAnswer": { "@type": "Answer", "text": "The tool samples pixel clusters across your uploaded image and runs fast client-side K-Means color quantization to isolate visually distinct primary and accent shades." } },
+          { "@type": "Question", "name": "Can I pick the exact color of a single pixel?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Hover over the image canvas to view the magnified zoom loupe and click anywhere to pin the exact HEX, RGB, and HSL color." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .palette-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .swatch-tile {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .swatch-tile:hover { transform: translateY(-2px); border-color: var(--saffron); }
+    .swatch-color-bar { height: 58px; width: 100%; }
+    .swatch-meta { padding: 7px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+    .shade-strip { display: grid; grid-template-columns: repeat(10, 1fr); border-radius: 10px; overflow: hidden; border: 1px solid var(--gray-200); margin-top: 8px; }
+    .shade-cell { height: 48px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+    .eyedropper-box {
+      position: relative;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #pickerCanvas { max-width: 100%; height: auto; border-radius: 8px; cursor: crosshair; display: inline-block; }
+    .loupe-readout {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--gray-50);
+      margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    }
+    body.dark .swatch-tile { background: #16202F; border-color: #24324B; }
+    body.dark .swatch-meta { color: #E4EAF4; }
+    body.dark .loupe-readout { background: #16202F; border-color: #24324B; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1240px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">Image Color Picker &amp; Palette Extractor</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon image-tools">🎨</div>
+        <h1>Image Color Picker &amp; Palette Extractor</h1>
+        <p class="tool-description">Extract dominant brand palettes from any image using K-Means clustering, inspect exact pixel HEX/RGB/HSL values with the zoom eyedropper &amp; generate CSS variables.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="upload-zone" id="palDropZone" role="button" tabindex="0">
+          <div style="font-size: 46px; margin-bottom: 10px;">🌈</div>
+          <h3 style="margin-bottom: 6px; color: var(--navy);">Drop any photo here, paste (Ctrl+V), or select file</h3>
+          <p style="font-size: 13px; color: var(--gray-500); margin-bottom: 16px;">Extracts HEX, RGB, HSL palettes, Tailwind shades &amp; WCAG contrast instantly</p>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btnSelectPalImg">📁 Choose Image</button>
+            <button type="button" class="btn btn-outline" id="btnDemoPalImg">✨ Try Sample Artwork</button>
+          </div>
+          <input type="file" id="palFileInput" accept="image/*" hidden>
+        </div>
+
+        <div id="palWorkspace" style="display: none;">
+          <div class="tool-split">
+            <!-- Canvas Eyedropper Side -->
+            <div class="tool-split-preview">
+              <div class="eyedropper-box">
+                <canvas id="pickerCanvas"></canvas>
+              </div>
+              <div class="loupe-readout">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <canvas id="loupeZoomCanvas" width="44" height="44" style="border-radius: 8px; border: 2px solid var(--navy); image-rendering: pixelated;"></canvas>
+                  <div id="activeColorChip" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.15); background: #4f46e5;"></div>
+                  <div>
+                    <div id="activeHexText" style="font-weight: 700; color: var(--navy);">#4F46E5</div>
+                    <div id="activeRgbText" style="font-size: 11px; color: var(--gray-500);">rgb(79, 70, 229) • hsl(243, 75%, 59%)</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyActiveHex">📋 Copy HEX</button>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap;">
+                <div style="font-size: 12.5px; color: var(--gray-600);">Average Image Color: <strong id="avgColorHex" style="font-family:monospace;">#000000</strong></div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnReplacePalImg">🔄 Upload New Photo</button>
+              </div>
+            </div>
+
+            <!-- Extracted Palette & Contrast Side -->
+            <div class="tool-split-inputs">
+              <div class="workspace-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                  <div class="workspace-section-title" style="margin: 0;">Dominant Color Palette</div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <label for="palCountSelect" style="font-size: 12px; color: var(--gray-600);">Colors:</label>
+                    <select id="palCountSelect" class="form-select" style="width: 82px; padding: 5px 8px; font-size: 12px;">
+                      <option value="5">5</option>
+                      <option value="6" selected>6</option>
+                      <option value="8">8</option>
+                      <option value="10">10</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="palette-swatches" id="paletteSwatchesGrid"></div>
+
+                <div style="margin-top: 18px;">
+                  <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px;">Selected Color Shade Scale (50 – 950)</div>
+                  <div class="shade-strip" id="shadeStripContainer"></div>
+                </div>
+
+                <div id="wcagContrastBox" style="margin-top: 16px; padding: 12px; border-radius: 10px; border: 1px solid var(--gray-200); background: var(--gray-50); font-size: 12.5px;"></div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px;">
+                  <button type="button" class="btn btn-primary" id="btnCopyCssVars">📋 CSS Vars</button>
+                  <button type="button" class="btn btn-outline" id="btnCopyTailwind">💎 JSON Array</button>
+                  <button type="button" class="btn btn-secondary" id="btnDownloadPalPng">⬇ Card PNG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>How do I copy CSS variables or export the palette?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Click CSS Vars to copy a ready-to-paste <code>:root</code> block, JSON Array for design tokens, or Card PNG to download a branded swatch sheet image.</div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>Does clicking any color swatch copy its HEX code?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes! Clicking any palette tile selects it for the shade scale and WCAG contrast inspector while copying the HEX color directly to your clipboard.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/color-palette-extractor.js" defer></script>
+</body>
+</html>

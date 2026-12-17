@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Regex Tester, Debugger &amp; Pattern Cheat Sheet | AllToolsInOne</title>
+  <meta name="description" content="Test and debug regular expressions live with color-coded match &amp; capture group highlighting, find &amp; replace, quick token chips &amp; ready presets (Email, Phone, PAN, Aadhaar, URL).">
+  <meta name="keywords" content="regex tester, regular expression tester, javascript regex online, regex matcher, regex cheat sheet, email regex, pan card regex, aadhaar regex">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/regex-tester.html">
+  <meta property="og:title" content="Live Regex Tester &amp; Debugger | AllToolsInOne">
+  <meta property="og:description" content="Interactive Regular Expression tester with instant match highlights, capture groups, find/replace &amp; common presets.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/regex-tester.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/regex-tester.html#webapp",
+        "name": "Live Regex Tester",
+        "url": "https://alltoolsinone.com/tools/regex-tester.html",
+        "description": "Real-time JavaScript/ECMAScript regular expression tester with match highlights, capture groups, live replace, and common validation presets.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/regex-tester.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Live Regex Tester", "item": "https://alltoolsinone.com/tools/regex-tester.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/regex-tester.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Which regex flavor is used?", "acceptedAnswer": { "@type": "Answer", "text": "The tool uses native ECMAScript (JavaScript) RegExp supporting lookbehind, named capture groups, dotAll (/s), unicode (/u), multiline (/m), and global (/g) flags." } },
+          { "@type": "Question", "name": "Are Indian & global validation presets included?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — load ready-to-use patterns for Email, HTTPS URL, US/Global Phone, PAN Card, Aadhaar Number, GSTIN, IPv4, and ISO Dates in 1 click." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .regex-bar {
+      display: flex; align-items: center; gap: 6px;
+      border: 1.5px solid var(--gray-300); border-radius: 10px;
+      background: var(--white); padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .regex-slash { font-size: 18px; font-weight: 700; color: var(--saffron); user-select: none; }
+    .regex-input-clean { border: none; outline: none; flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 14px; background: transparent; color: var(--navy); min-width: 0; }
+    .flag-pills { display: flex; gap: 4px; }
+    .flag-btn { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gray-300); background: var(--gray-50); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .flag-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .regex-highlight-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      background: var(--gray-50);
+      min-height: 120px;
+    }
+    .rx-match-a { background: #fde047; color: #0f172a; border-radius: 3px; padding: 1px 0; font-weight: 600; }
+    .rx-match-b { background: #7dd3fc; color: #0f172a; border-radius: 3px; padding: 1px 0; font-weight: 600; }
+    .token-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .token-chip { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gray-200); background: var(--white); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; cursor: pointer; }
+    .token-chip:hover { border-color: var(--saffron); background: #fff7ed; }
+    body.dark .regex-bar, body.dark .token-chip { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+    body.dark .regex-input-clean { color: #F1F5F9; }
+    body.dark .regex-highlight-box { background: #0f172a; border-color: #24324B; color: #E4EAF4; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1240px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">Live Regex Tester</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon utility-tools">🔎</div>
+        <h1>Live Regex Tester, Match Highlighter &amp; Replace Studio</h1>
+        <p class="tool-description">Test regular expressions in real time with multi-color match highlighting, capture group extraction, live search &amp; replace, and ready-to-use Global + Indian presets.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <!-- Pattern Bar & Presets -->
+        <div style="display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-bottom: 10px;" class="rx-top-grid">
+          <div class="regex-bar">
+            <span class="regex-slash">/</span>
+            <input type="text" id="rxPattern" class="regex-input-clean" value="([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})" placeholder="Enter regular expression…">
+            <span class="regex-slash">/</span>
+            <div class="flag-pills" id="rxFlags">
+              <button type="button" class="flag-btn active" data-flag="g" title="Global match">g</button>
+              <button type="button" class="flag-btn" data-flag="i" title="Case insensitive">i</button>
+              <button type="button" class="flag-btn active" data-flag="m" title="Multiline (^ and $)">m</button>
+              <button type="button" class="flag-btn" data-flag="s" title="Dot matches newline">s</button>
+            </div>
+          </div>
+          <select id="rxPresetSelect" class="form-select">
+            <option value="">📚 Load Common Preset…</option>
+            <option value="email" selected>✉️ Email Address + Domain</option>
+            <option value="url">🔗 HTTPS / Web URL</option>
+            <option value="pan">🪪 Indian PAN Card</option>
+            <option value="aadhaar">🇮🇳 Indian Aadhaar Number</option>
+            <option value="gstin">🧾 Indian GSTIN</option>
+            <option value="ipv4">🌐 IPv4 Address</option>
+            <option value="date">📅 YYYY-MM-DD Date</option>
+            <option value="strong_pw">🔐 Strong Password Check</option>
+          </select>
+        </div>
+
+        <div id="rxStatusLine" style="font-size: 12.5px; font-weight: 600; color: #059669; margin-bottom: 8px;">2 matches found</div>
+
+        <!-- Quick Tokens -->
+        <div class="token-bar" id="rxTokensBar">
+          <button type="button" class="token-chip" data-tok="\d+">\d+ (digits)</button>
+          <button type="button" class="token-chip" data-tok="\w+">\w+ (word)</button>
+          <button type="button" class="token-chip" data-tok="[A-Za-z]+">[A-Za-z]+</button>
+          <button type="button" class="token-chip" data-tok="\s+">\s+ (space)</button>
+          <button type="button" class="token-chip" data-tok="(?:...)">(?:non-cap)</button>
+          <button type="button" class="token-chip" data-tok="(?=...)">(?=lookahead)</button>
+          <button type="button" class="token-chip" data-tok="\b">\b (boundary)</button>
+          <button type="button" class="token-chip" data-tok="{2,4}">{min,max}</button>
+        </div>
+
+        <div class="tool-split" style="margin-top: 16px;">
+          <!-- Left: Test Input & Highlight Output -->
+          <div class="tool-split-inputs">
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" for="rxTestStr">Test String</label>
+              <textarea id="rxTestStr" class="form-textarea" rows="6" style="font-family: 'JetBrains Mono', monospace; font-size: 13px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Live Highlighted Matches</label>
+              <div class="regex-highlight-box" id="rxHighlightOut"></div>
+            </div>
+          </div>
+
+          <!-- Right: Matches Table & Replace -->
+          <div class="tool-split-output">
+            <div class="preview-card-wrap">
+              <div class="workspace-section-title" style="margin-bottom: 8px;">Captured Groups &amp; Match List (<span id="rxMatchCountBadge">0</span>)</div>
+              <div id="rxMatchesList" style="max-height: 220px; overflow-y: auto; border: 1px solid var(--gray-200); border-radius: 8px; padding: 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; margin-bottom: 14px;"></div>
+
+              <div class="workspace-section-title" style="margin-bottom: 6px;">Search &amp; Replace ($1, $2 Groups)</div>
+              <input type="text" id="rxReplacePattern" class="form-input" value="$1 [at] $2" placeholder="Replacement string (supports $1, $2, $&)…" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; margin-bottom: 8px;">
+              <div class="regex-highlight-box" id="rxReplaceOut" style="min-height: 90px; font-size: 12.5px;"></div>
+              <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnCopyRegex" style="flex:1;">📋 Copy JS RegExp</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnCopyReplaced" style="flex:1;">📋 Copy Replaced Output</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>How do capture groups ($1, $2) work in Find &amp; Replace?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Anything enclosed inside parentheses <code>(...)</code> in your regex pattern becomes a numbered capture group. Use <code>$1</code>, <code>$2</code>, or <code>$&amp;</code> in the Replace field to transform matched text dynamically.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/regex-tester.js" defer></script>
+</body>
+</html>

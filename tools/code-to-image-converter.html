@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code to Image Converter — Create Syntax Highlighted Code Snippets | AllToolsInOne</title>
+  <meta name="description" content="Convert source code snippets into gorgeous shareable images for X, LinkedIn, documentation &amp; Instagram. Syntax themes, macOS window frame, 2x Retina PNG &amp; SVG export.">
+  <meta name="keywords" content="code to image converter, code screenshot generator, ray so alternative, carbon code image, syntax highlighted image, beautiful code snippet">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/code-to-image-converter.html">
+  <meta property="og:title" content="Code to Image Converter | AllToolsInOne">
+  <meta property="og:description" content="Turn code blocks into sharp syntax-highlighted cards with gradient frames and 2x PNG or SVG export.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/code-to-image-converter.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code to Image Converter | AllToolsInOne">
+  <meta name="twitter:description" content="Create stunning code screenshots for social posts with custom syntax themes and gradient backgrounds.">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/code-to-image-converter.html#webapp",
+        "name": "Code to Image Converter",
+        "url": "https://alltoolsinone.com/tools/code-to-image-converter.html",
+        "description": "Convert JavaScript, Python, HTML, CSS, SQL, and Bash snippets into crisp syntax-highlighted cards for social sharing. Export 2x PNG or SVG.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/code-to-image-converter.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Code to Image Converter", "item": "https://alltoolsinone.com/tools/code-to-image-converter.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/code-to-image-converter.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Which programming languages are highlighted?", "acceptedAnswer": { "@type": "Answer", "text": "JavaScript/TypeScript, Python, HTML/XML, CSS/SCSS, JSON, SQL, Bash/Shell, Go, Rust, and C/Java syntax tokens are highlighted automatically right inside your browser." } },
+          { "@type": "Question", "name": "Can I export both PNG and SVG images?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export crisp 2x Retina PNG images for X/Twitter and LinkedIn or lossless scalable SVG files for technical blogs and Figma." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .bg-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bg-swatch {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform 0.15s;
+    }
+    .bg-swatch.active { border-color: var(--navy); transform: scale(1.12); box-shadow: 0 0 0 3px rgba(255,153,51,0.35); }
+    .code-canvas-stage {
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    #codePreviewCanvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+    }
+    body.dark .code-canvas-stage {
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      border-color: #24324B;
+    }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1280px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">Code to Image Converter</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon social-tools">💻</div>
+        <h1>Code to Image Converter</h1>
+        <p class="tool-description">Create beautiful syntax-highlighted code snippet graphics with gradient frames, macOS window chrome, custom handles &amp; instant 2x Retina PNG or SVG export.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="tool-split">
+          <!-- Left Controls -->
+          <div class="tool-split-inputs">
+            <div class="workspace-section">
+              <div class="workspace-section-title">Snippet Content &amp; Language</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="codeLang">Language</label>
+                  <select id="codeLang" class="form-select">
+                    <option value="js" selected>JavaScript / TypeScript</option>
+                    <option value="py">Python</option>
+                    <option value="html">HTML / XML</option>
+                    <option value="css">CSS / SCSS</option>
+                    <option value="json">JSON</option>
+                    <option value="sql">SQL</option>
+                    <option value="bash">Bash / CLI</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="codeTheme">Syntax Theme</label>
+                  <select id="codeTheme" class="form-select">
+                    <option value="tokyo" selected>🌃 Tokyo Night</option>
+                    <option value="dracula">🧛 Dracula</option>
+                    <option value="onedark">⚛️ One Dark Pro</option>
+                    <option value="monokai">🎨 Monokai</option>
+                    <option value="nord">❄️ Nord</option>
+                    <option value="github_light">☀️ GitHub Light</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="codeTitle">Window File Tab</label>
+                  <input type="text" id="codeTitle" class="form-input" value="useDebounce.ts">
+                </div>
+                <div>
+                  <label class="form-label" for="codeHandle">Author Handle (Optional)</label>
+                  <input type="text" id="codeHandle" class="form-input" placeholder="@yourhandle">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 12px;">
+                <label class="form-label" for="codeSource">Paste Source Code</label>
+                <textarea id="codeSource" class="form-textarea" rows="9" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; tab-size: 2;"></textarea>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <label class="form-label">Background Gradient</label>
+                <div class="bg-swatch-row" id="codeBgSwatches"></div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="codePadding">Padding: <strong id="valPadDisplay">56px</strong></label>
+                  <input type="range" id="codePadding" min="16" max="96" value="56" style="width: 100%; accent-color: var(--saffron);">
+                </div>
+                <div>
+                  <label class="form-label" for="codeFontSize">Font Size: <strong id="valFontDisplay">15px</strong></label>
+                  <input type="range" id="codeFontSize" min="12" max="22" value="15" style="width: 100%; accent-color: var(--saffron);">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 8px;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer;">
+                  <input type="checkbox" id="codeLineNums" checked>
+                  <span>Line Numbers</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer;">
+                  <input type="checkbox" id="codeMacControls" checked>
+                  <span>macOS Controls</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer;">
+                  <input type="checkbox" id="codeDropShadow" checked>
+                  <span>Soft Shadow</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Preview -->
+          <div class="tool-split-output">
+            <div class="preview-card-wrap">
+              <div class="code-canvas-stage">
+                <canvas id="codePreviewCanvas"></canvas>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px;">
+                <button type="button" class="btn btn-primary" id="btnExportCodePng" style="font-weight: 700;">⬇ Download 2x PNG</button>
+                <button type="button" class="btn btn-outline" id="btnExportCodeSvg" style="font-weight: 700;">📐 Download SVG</button>
+                <button type="button" class="btn btn-secondary" id="btnCopyCodePng">📋 Copy Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500);">Create shareable developer graphics with AllToolsInOne</p>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>How does Code to Image stay razor-sharp on X and LinkedIn?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Our pure HTML5 Canvas engine draws every syntax token at 2x Retina pixel scale, keeping monospace characters crisp without blurry DOM scaling artifacts.</div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>Can I export vector SVG graphics for Figma or docs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes, click Download SVG to export an editable vector SVG snippet card with preserved gradient stops and syntax token colors.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/code-to-image-converter.js" defer></script>
+</body>
+</html>

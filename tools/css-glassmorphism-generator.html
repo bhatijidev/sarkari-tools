@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Glassmorphism Generator — Frosted Glass UI &amp; Tailwind Code | AllToolsInOne</title>
+  <meta name="description" content="Generate modern frosted-glass CSS glassmorphism cards visually. Customize backdrop-filter blur, opacity, saturation, border tint &amp; copy CSS or Tailwind classes instantly.">
+  <meta name="keywords" content="css glassmorphism generator, frosted glass css, backdrop filter generator, glass ui css, tailwind glassmorphism, ui card generator">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/css-glassmorphism-generator.html">
+  <meta property="og:title" content="CSS Glassmorphism Generator | AllToolsInOne">
+  <meta property="og:description" content="Visual frosted-glass backdrop-filter generator with real-time UI mockups and instant CSS + Tailwind export.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/css-glassmorphism-generator.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/css-glassmorphism-generator.html#webapp",
+        "name": "CSS Glassmorphism Generator",
+        "url": "https://alltoolsinone.com/tools/css-glassmorphism-generator.html",
+        "description": "Tune CSS backdrop-filter blur, frosted background alpha, saturation, border highlights & shadow depth visually and copy CSS or Tailwind code.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/css-glassmorphism-generator.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "CSS Glassmorphism Generator", "item": "https://alltoolsinone.com/tools/css-glassmorphism-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/css-glassmorphism-generator.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "How does CSS Glassmorphism work?", "acceptedAnswer": { "@type": "Answer", "text": "Glassmorphism combines a semi-transparent background with CSS backdrop-filter: blur() and saturate(), paired with a subtle 1px translucent border to mimic frosted glass." } },
+          { "@type": "Question", "name": "Does this include -webkit-backdrop-filter for Safari?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both standard backdrop-filter and -webkit-backdrop-filter are included so frosted glass renders reliably in Safari, Chrome, Edge, and Firefox." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .glass-stage {
+      position: relative;
+      min-height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
+    }
+    .glass-stage .orb { position: absolute; border-radius: 50%; pointer-events: none; }
+    .glass-card-demo {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 370px;
+      padding: 24px;
+      color: #ffffff;
+    }
+    .code-out-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 12px;
+    }
+    .preset-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-chip { padding: 6px 11px; border-radius: 99px; border: 1.5px solid var(--gray-200); background: var(--white); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .preset-chip:hover { border-color: var(--saffron); }
+    body.dark .preset-chip { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1240px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">CSS Glassmorphism Generator</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon utility-tools">🧊</div>
+        <h1>CSS Glassmorphism Generator</h1>
+        <p class="tool-description">Design frosted glass UI cards with live <code>backdrop-filter</code> blur, saturation, tint color, and edge highlights — copy pure CSS or Tailwind classes in 1 click.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="tool-split">
+          <!-- Controls -->
+          <div class="tool-split-inputs">
+            <div class="workspace-section">
+              <div class="workspace-section-title">Quick UI Presets</div>
+              <div class="preset-chip-row" id="glassPresetsBar">
+                <button type="button" class="preset-chip" data-preset="apple_light">🍎 Frosted Apple</button>
+                <button type="button" class="preset-chip" data-preset="obsidian">🌑 Dark Obsidian</button>
+                <button type="button" class="preset-chip" data-preset="neon_hud">⚡ Neon HUD</button>
+                <button type="button" class="preset-chip" data-preset="subtle_frost">💎 Clean Frost</button>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                <div>
+                  <label class="form-label" for="glassBgScene">Preview Scene</label>
+                  <select id="glassBgScene" class="form-select">
+                    <option value="aurora" selected>🌈 Aurora Mesh</option>
+                    <option value="cyber">🌃 Dark Neon Grid</option>
+                    <option value="ocean">🌊 Deep Ocean Blur</option>
+                    <option value="pastel">🌸 Pastel Warmth</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="glassCardStyle">Card Mockup</label>
+                  <select id="glassCardStyle" class="form-select">
+                    <option value="credit" selected>💳 Fintech Card</option>
+                    <option value="stats">📊 Analytics Tile</option>
+                    <option value="player">🎧 Music Widget</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-bottom: 10px;">
+                <label class="form-label" for="glassBlur">Backdrop Blur: <strong id="valGlassBlur">16px</strong></label>
+                <input type="range" id="glassBlur" min="0" max="40" value="16" style="width: 100%; accent-color: var(--saffron);">
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label class="form-label" for="glassAlpha">Fill Opacity: <strong id="valGlassAlpha">0.18</strong></label>
+                <input type="range" id="glassAlpha" min="0" max="85" value="18" style="width: 100%; accent-color: var(--saffron);">
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label class="form-label" for="glassSat">Saturation: <strong id="valGlassSat">160%</strong></label>
+                <input type="range" id="glassSat" min="100" max="240" value="160" style="width: 100%; accent-color: var(--saffron);">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="glassRadius">Border Radius: <strong id="valGlassRad">18px</strong></label>
+                  <input type="range" id="glassRadius" min="0" max="40" value="18" style="width: 100%; accent-color: var(--saffron);">
+                </div>
+                <div>
+                  <label class="form-label" for="glassBorderAlpha">Outline Alpha: <strong id="valGlassBorder">0.30</strong></label>
+                  <input type="range" id="glassBorderAlpha" min="0" max="80" value="30" style="width: 100%; accent-color: var(--saffron);">
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                  <span>Glass Tint:</span>
+                  <input type="color" id="glassColor" value="#ffffff" style="width: 38px; height: 28px; border: none; background: transparent; cursor: pointer;">
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer;">
+                  <input type="checkbox" id="glassShadowCheck" checked>
+                  <span>Include Elevation Shadow</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Preview & Code -->
+          <div class="tool-split-output">
+            <div class="preview-card-wrap">
+              <div class="glass-stage" id="glassStage">
+                <div class="orb" style="width:160px; height:160px; background:#fbbf24; top:-30px; left:-20px; opacity:0.85;"></div>
+                <div class="orb" style="width:200px; height:200px; background:#38bdf8; bottom:-40px; right:-30px; opacity:0.8;"></div>
+                <div class="orb" style="width:110px; height:110px; background:#f43f5e; top:45%; left:55%; opacity:0.7;"></div>
+                <div class="glass-card-demo" id="glassDemoCard"></div>
+              </div>
+
+              <div class="code-out-box" id="glassCssOut"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                <button type="button" class="btn btn-primary" id="btnCopyGlassCss" style="font-weight: 700;">📋 Copy CSS Code</button>
+                <button type="button" class="btn btn-outline" id="btnCopyGlassTw" style="font-weight: 700;">🌬️ Copy Tailwind Classes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>Why does backdrop-filter need a semi-transparent background?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">If the card background opacity is 100%, none of the colorful elements behind the card shine through. Keeping opacity between 12% and 30% creates the authentic Apple-style frosted glass look.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/css-glassmorphism-generator.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot Beautifier &amp; Mockup Studio (Shots.so Alternative) | AllToolsInOne</title>
+  <meta name="description" content="Beautify screenshots with macOS &amp; browser frames, luxury gradient backgrounds, rounded corners, privacy blur redaction &amp; arrow annotations. 100% private.">
+  <meta name="keywords" content="screenshot beautifier, screenshot editor online, shots so alternative, macos mockup generator, screenshot background gradient, privacy blur screenshot">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/screenshot-editor.html">
+  <meta property="og:title" content="Screenshot Beautifier &amp; Mockup Studio | AllToolsInOne">
+  <meta property="og:description" content="Wrap app screenshots in crisp macOS or browser frames with custom gradients, shadows, annotations &amp; blur redaction.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/screenshot-editor.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/screenshot-editor.html#webapp",
+        "name": "Screenshot Beautifier & Mockup Studio",
+        "url": "https://alltoolsinone.com/tools/screenshot-editor.html",
+        "description": "Transform plain screenshots into sleek social graphics with macOS & browser mockups, shadows, gradient backdrops, and privacy blur.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/screenshot-editor.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Screenshot Beautifier", "item": "https://alltoolsinone.com/tools/screenshot-editor.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/screenshot-editor.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Can I paste screenshots directly with Ctrl+V?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! Press Ctrl+V (or Cmd+V on Mac) anywhere on this page after copying a screenshot and it loads straight onto the canvas." } },
+          { "@type": "Question", "name": "How can I hide sensitive API keys, emails, or prices?", "acceptedAnswer": { "@type": "Answer", "text": "Select the Privacy Blur tool in the annotation bar and drag a rectangle across any sensitive area on your screenshot to pixelate/blur it cleanly." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .bg-dot-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bg-dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+    .bg-dot.active { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(255,153,51,0.35); transform: scale(1.1); }
+    .annot-pill-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .annot-btn { padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--gray-200); background: var(--white); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .annot-btn.active { border-color: var(--saffron); background: #fff7ed; color: #c2410c; }
+    .shot-stage {
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 18px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    #shotCanvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    body.dark .annot-btn { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+    body.dark .annot-btn.active { background: #2A1F0D; border-color: var(--saffron); color: #FFC97E; }
+    body.dark .shot-stage { background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 18px 18px; border-color: #24324B; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1280px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">Screenshot Beautifier &amp; Mockup Studio</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon image-tools">🖼️</div>
+        <h1>Screenshot Beautifier &amp; Mockup Studio</h1>
+        <p class="tool-description">Upload or paste (<code>Ctrl+V</code>) any screenshot to wrap it in a macOS or browser frame with luxury gradients, soft drop shadows, arrows &amp; privacy blur.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="upload-zone" id="shotDropZone" role="button" tabindex="0">
+          <div style="font-size: 46px; margin-bottom: 10px;">✨</div>
+          <h3 style="margin-bottom: 6px; color: var(--navy);">Drop screenshot here, paste with Ctrl+V, or click to select</h3>
+          <p style="font-size: 13px; color: var(--gray-500); margin-bottom: 16px;">Supports PNG, JPG, WebP — 100% private canvas processing</p>
+          <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btnSelectShot">📁 Upload Screenshot</button>
+            <button type="button" class="btn btn-outline" id="btnDemoShot">✨ Try Sample SaaS Screenshot</button>
+          </div>
+          <input type="file" id="shotFileInput" accept="image/*" hidden>
+        </div>
+
+        <div id="shotWorkspace" style="display: none;">
+          <div class="tool-split">
+            <!-- Left Controls -->
+            <div class="tool-split-inputs">
+              <div class="workspace-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <div class="workspace-section-title" style="margin: 0;">Frame &amp; Canvas Style</div>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnChangeShot">🔄 Replace Image</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                  <div>
+                    <label class="form-label" for="shotFrameStyle">Window Chrome</label>
+                    <select id="shotFrameStyle" class="form-select">
+                      <option value="mac_dark" selected>🍎 macOS Dark Bar</option>
+                      <option value="mac_light">🍎 macOS Light Bar</option>
+                      <option value="browser">🌐 Browser URL Bar</option>
+                      <option value="plain">⬜ Clean Rounded Only</option>
+                      <option value="none">▭ Borderless</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="shotAspectRatio">Output Aspect Ratio</label>
+                    <select id="shotAspectRatio" class="form-select">
+                      <option value="auto" selected>Auto Fit Content</option>
+                      <option value="16:9">16:9 (YouTube / X Post)</option>
+                      <option value="4:3">4:3 (Product Deck)</option>
+                      <option value="1:1">1:1 (Square Post)</option>
+                      <option value="4:5">4:5 (Instagram Portrait)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="browserUrlWrap" style="display: none; margin-bottom: 12px;">
+                  <label class="form-label" for="shotBrowserUrl">Browser Address Bar Text</label>
+                  <input type="text" id="shotBrowserUrl" class="form-input" value="https://alltoolsinone.com">
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                  <label class="form-label">Backdrop Gradient</label>
+                  <div class="bg-dot-list" id="shotBgList"></div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                  <div>
+                    <label class="form-label" for="shotPadding">Padding: <strong id="valShotPad">56px</strong></label>
+                    <input type="range" id="shotPadding" min="12" max="130" value="56" style="width: 100%; accent-color: var(--saffron);">
+                  </div>
+                  <div>
+                    <label class="form-label" for="shotRadius">Corners: <strong id="valShotRad">16px</strong></label>
+                    <input type="range" id="shotRadius" min="0" max="36" value="16" style="width: 100%; accent-color: var(--saffron);">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+                  <div>
+                    <label class="form-label" for="shotShadow">Shadow: <strong id="valShotShadow">65%</strong></label>
+                    <input type="range" id="shotShadow" min="0" max="100" value="65" style="width: 100%; accent-color: var(--saffron);">
+                  </div>
+                  <div>
+                    <label class="form-label" for="shotInset">Glass Border: <strong id="valShotInset">10px</strong></label>
+                    <input type="range" id="shotInset" min="0" max="24" value="10" style="width: 100%; accent-color: var(--saffron);">
+                  </div>
+                </div>
+
+                <div class="workspace-divider"></div>
+                <div class="workspace-section-title" style="margin-bottom: 6px;">Draw Annotations &amp; Privacy Blur</div>
+                <p style="font-size: 11.5px; color: var(--gray-500); margin-bottom: 8px;">Pick a tool below, then click &amp; drag directly on the screenshot preview:</p>
+                <div class="annot-pill-bar" id="shotAnnotBar">
+                  <button type="button" class="annot-btn active" data-tool="none">✋ View</button>
+                  <button type="button" class="annot-btn" data-tool="blur">🌫️ Privacy Blur</button>
+                  <button type="button" class="annot-btn" data-tool="box">🟥 Highlight Box</button>
+                  <button type="button" class="annot-btn" data-tool="arrow">↗️ Arrow</button>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnUndoAnnot">↩ Undo</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearAnnot">🗑 Clear All</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Preview -->
+            <div class="tool-split-output">
+              <div class="preview-card-wrap">
+                <div class="shot-stage">
+                  <canvas id="shotCanvas"></canvas>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+                  <button type="button" class="btn btn-primary btn-lg" id="btnDownloadShotPng" style="font-weight: 700;">⬇ Download HD PNG</button>
+                  <button type="button" class="btn btn-outline btn-lg" id="btnCopyShotPng">📋 Copy Image</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500);">Create clean product mockups &amp; blurred screenshots</p>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>Can I paste a screenshot right from my clipboard?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes! Take a screenshot (Win+Shift+S or Cmd+Ctrl+Shift+4) and press Ctrl+V / Cmd+V directly on this page to wrap and style it immediately.</div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>Are annotations and privacy blurs applied at full resolution?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Yes, boxes, arrows, and pixelate/blur masks are mapped cleanly onto the full-resolution canvas before exporting PNG.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/screenshot-editor.js" defer></script>
+</body>
+</html>

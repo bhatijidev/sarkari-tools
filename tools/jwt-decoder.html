@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT Decoder, Debugger &amp; HMAC Signer Online | AllToolsInOne</title>
+  <meta name="description" content="Decode JSON Web Tokens (JWT), inspect header &amp; payload claims, check exp/iat expiration timestamps, and verify or sign HS256/HS384/HS512 signatures locally in your browser.">
+  <meta name="keywords" content="jwt decoder, jwt debugger, json web token decode, verify jwt signature, hs256 jwt generator, jwt inspector online">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/jwt-decoder.html">
+  <meta property="og:title" content="JWT Decoder, Debugger &amp; Signer | AllToolsInOne">
+  <meta property="og:description" content="100% client-side JWT token decoder, expiration timestamp analyzer, and WebCrypto HMAC-SHA256 verifier &amp; signer.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/jwt-decoder.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/jwt-decoder.html#webapp",
+        "name": "JWT Decoder & Signer",
+        "url": "https://alltoolsinone.com/tools/jwt-decoder.html",
+        "description": "Decode, inspect, verify, and generate JSON Web Tokens (JWT) using Web Crypto API locally in your browser without sending secrets over the network.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/jwt-decoder.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "JWT Decoder & Signer", "item": "https://alltoolsinone.com/tools/jwt-decoder.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/jwt-decoder.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is it safe to paste production JWTs or HMAC secrets here?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Decoding and HMAC cryptographic verification use your browser's built-in Web Crypto API locally. Nothing is transmitted to any backend server." } },
+          { "@type": "Question", "name": "Can I edit JWT payload claims and re-sign a valid token?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! Modify the Header or Payload JSON directly, enter your HMAC secret key, and click Encode & Re-Sign JWT to generate a freshly signed token." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .jwt-part-badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .jwt-code-ta { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; word-break: break-all; }
+    .claim-pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .claim-pill { font-size: 11.5px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--gray-200); background: var(--gray-50); font-weight: 600; color: var(--navy); }
+    .sig-status-box { padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+    body.dark .claim-pill { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1220px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">JWT Decoder &amp; Signer</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon utility-tools">🔑</div>
+        <h1>JWT Decoder, Debugger &amp; HMAC Signer</h1>
+        <p class="tool-description">Inspect JSON Web Token headers, payloads, and human-readable expiration timestamps, and verify or re-sign HS256 / HS384 / HS512 signatures locally using Web Crypto.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="tool-split">
+          <!-- Encoded Token Column -->
+          <div class="tool-split-inputs">
+            <div class="workspace-section">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="workspace-section-title" style="margin: 0;">Encoded JWT Token</span>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" class="btn btn-outline btn-sm" id="btnSampleJwt">✨ Sample JWT</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCopyJwt">📋 Copy Token</button>
+                </div>
+              </div>
+              <textarea id="jwtRawInput" class="form-textarea jwt-code-ta" rows="7" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+
+              <div id="jwtPartSummary" style="font-size: 11.5px; color: var(--gray-500); margin-top: 6px;"></div>
+
+              <div class="workspace-divider"></div>
+
+              <div class="workspace-section-title" style="margin-bottom: 8px;">Verify / Sign Signature (HMAC WebCrypto)</div>
+              <div style="display: grid; grid-template-columns: 140px 1fr; gap: 8px; margin-bottom: 10px;">
+                <select id="jwtAlgSelect" class="form-select">
+                  <option value="HS256" selected>HS256 (SHA-256)</option>
+                  <option value="HS384">HS384 (SHA-384)</option>
+                  <option value="HS512">HS512 (SHA-512)</option>
+                </select>
+                <input type="text" id="jwtSecretInput" class="form-input jwt-code-ta" value="alltoolsinone-demo-secret-key" placeholder="Enter HMAC secret key…">
+              </div>
+
+              <button type="button" class="btn btn-primary" id="btnResignJwt" style="width: 100%; font-weight: 700;">🔏 Encode &amp; Re-Sign Edited JSON</button>
+
+              <div id="jwtSigStatus" class="sig-status-box" style="background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;">
+                <span>Checking signature…</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decoded Claims Column -->
+          <div class="tool-split-output">
+            <div class="preview-card-wrap">
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span class="jwt-part-badge" style="background: #fee2e2; color: #b91c1c;">Header (Algorithm &amp; Type)</span>
+                </div>
+                <textarea id="jwtHeaderOut" class="form-textarea jwt-code-ta" rows="4"></textarea>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span class="jwt-part-badge" style="background: #ede9fe; color: #6d28d9;">Payload (Data &amp; Claims)</span>
+                  <span id="jwtExpiryBadge" class="jwt-part-badge" style="background: #dcfce7; color: #15803d;">Valid</span>
+                </div>
+                <textarea id="jwtPayloadOut" class="form-textarea jwt-code-ta" rows="9"></textarea>
+              </div>
+
+              <div class="claim-pill-row" id="jwtTimestampsBox"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>How does JWT expiration (`exp` / `iat`) decoding work?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Standard JWT numeric timestamps (<code>iat</code>, <code>nbf</code>, <code>exp</code>) are stored as UNIX seconds since 1970. This tool automatically converts them into your local timezone and tells you whether the token is currently valid or expired.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/jwt-decoder.js" defer></script>
+</body>
+</html>

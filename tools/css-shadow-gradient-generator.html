@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box Shadow &amp; Gradient Generator (Smooth Layered Shadows) | AllToolsInOne</title>
+  <meta name="description" content="Create smooth multi-layer CSS box shadows and linear, radial, or conic CSS gradients interactively. Copy pure CSS code or download HD gradient wallpapers.">
+  <meta name="keywords" content="css box shadow generator, smooth shadow css, css gradient generator, conic gradient builder, layered box shadow css">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/css-shadow-gradient-generator.html">
+  <meta property="og:title" content="CSS Box Shadow &amp; Gradient Generator | AllToolsInOne">
+  <meta property="og:description" content="Design silky smooth multi-layered CSS shadows and custom multi-stop gradients visually with 1-click CSS copy.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/css-shadow-gradient-generator.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/style.css?v=2.0">
+  <link rel="stylesheet" href="../css/tools.css?v=2.1">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/css-shadow-gradient-generator.html#webapp",
+        "name": "CSS Box Shadow & Gradient Generator",
+        "url": "https://alltoolsinone.com/tools/css-shadow-gradient-generator.html",
+        "description": "Generate smooth layered CSS box-shadows and custom linear, radial, or conic gradients visually with HD wallpaper PNG download.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/css-shadow-gradient-generator.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "CSS Box Shadow & Gradient", "item": "https://alltoolsinone.com/tools/css-shadow-gradient-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/css-shadow-gradient-generator.html#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Why do layered box shadows look cleaner than a single CSS shadow?", "acceptedAnswer": { "@type": "Answer", "text": "Combining 3 to 6 progressively larger and softer shadow layers mimics how real ambient and directional studio light falls on elevated surfaces, eliminating muddy halos." } },
+          { "@type": "Question", "name": "Can I download gradients as an image wallpaper?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! Switch to Gradient Builder mode and click Download HD Wallpaper to save your custom gradient as a crisp 1920×1080 PNG." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .css-mode-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .css-tab-btn { flex: 1; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--gray-200); background: var(--white); color: var(--navy); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .css-tab-btn.active { border-color: var(--saffron); background: #fff7ed; color: #c2410c; }
+    .shadow-stage {
+      height: 330px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .shadow-stage-box {
+      width: 210px; height: 210px;
+      background: #ffffff;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 14px;
+    }
+    .grad-stage {
+      height: 330px;
+      border-radius: 14px;
+      border: 1px solid var(--gray-200);
+    }
+    .stop-row { display: grid; grid-template-columns: 44px 1fr 64px 32px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .code-pre-out {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 12px;
+    }
+    .chip-btn { padding: 6px 11px; border-radius: 99px; border: 1.5px solid var(--gray-200); background: var(--white); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chip-btn:hover { border-color: var(--saffron); }
+    body.dark .css-tab-btn, body.dark .chip-btn { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+    body.dark .css-tab-btn.active { background: #2A1F0D; border-color: var(--saffron); color: #FFC97E; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container" style="max-width: 1240px;">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="separator">/</span>
+        <a href="/tools.html">Tools</a><span class="separator">/</span>
+        <span class="current">CSS Box Shadow &amp; Gradient Studio</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon utility-tools">✨</div>
+        <h1>CSS Box Shadow &amp; Gradient Generator</h1>
+        <p class="tool-description">Craft ultra-smooth layered CSS box shadows and multi-stop Linear, Radial, or Conic gradients with live interactive previews and instant CSS export.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <div class="css-mode-tabs" id="cssModeTabs">
+          <button type="button" class="css-tab-btn active" data-tab="shadow">🌑 Smooth Layered Box Shadow</button>
+          <button type="button" class="css-tab-btn" data-tab="gradient">🌈 Linear / Radial / Conic Gradient</button>
+        </div>
+
+        <div class="tool-split">
+          <!-- Controls -->
+          <div class="tool-split-inputs">
+            <!-- Shadow Controls -->
+            <div id="paneShadow">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;" id="shadowPresetBar">
+                <button type="button" class="chip-btn" data-sp="apple">🍎 Apple Elevation</button>
+                <button type="button" class="chip-btn" data-sp="deep">🌊 Deep Smooth</button>
+                <button type="button" class="chip-btn" data-sp="brutal">⬛ Hard Brutalist</button>
+                <button type="button" class="chip-btn" data-sp="glow">💜 Neon Glow</button>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label class="form-label" for="shLayers">Smooth Shadow Layers: <strong id="vShLayers">5</strong></label>
+                <input type="range" id="shLayers" min="1" max="6" value="5" style="width:100%; accent-color: var(--saffron);">
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="shX">Horizontal X: <strong id="vShX">0px</strong></label>
+                  <input type="range" id="shX" min="-60" max="60" value="0" style="width:100%; accent-color: var(--saffron);">
+                </div>
+                <div>
+                  <label class="form-label" for="shY">Vertical Y: <strong id="vShY">24px</strong></label>
+                  <input type="range" id="shY" min="-60" max="80" value="24" style="width:100%; accent-color: var(--saffron);">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div>
+                  <label class="form-label" for="shBlur">Max Blur: <strong id="vShBlur">48px</strong></label>
+                  <input type="range" id="shBlur" min="0" max="120" value="48" style="width:100%; accent-color: var(--saffron);">
+                </div>
+                <div>
+                  <label class="form-label" for="shAlpha">Max Opacity: <strong id="vShAlpha">0.16</strong></label>
+                  <input type="range" id="shAlpha" min="2" max="90" value="16" style="width:100%; accent-color: var(--saffron);">
+                </div>
+              </div>
+              <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:13px;">
+                  <span>Shadow Color:</span>
+                  <input type="color" id="shColor" value="#0f172a" style="width:36px; height:26px; border:none; background:transparent; cursor:pointer;">
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+                  <input type="checkbox" id="shInset">
+                  <span>Inset Shadow</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+                  <input type="checkbox" id="shDarkStage">
+                  <span>Dark Backdrop</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Gradient Controls -->
+            <div id="paneGradient" style="display: none;">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;" id="gradPresetBar">
+                <button type="button" class="chip-btn" data-gp="sunset">🌅 Sunset</button>
+                <button type="button" class="chip-btn" data-gp="hyper">⚡ Hyper Indigo</button>
+                <button type="button" class="chip-btn" data-gp="emerald">🌿 Mint Teal</button>
+                <button type="button" class="chip-btn" data-gp="obsidian">🖤 Dark Obsidian</button>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                <div>
+                  <label class="form-label" for="gradType">Gradient Type</label>
+                  <select id="gradType" class="form-select">
+                    <option value="linear" selected>Linear Gradient</option>
+                    <option value="radial">Radial Gradient</option>
+                    <option value="conic">Conic Gradient</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="gradAngle">Angle: <strong id="vGradAngle">135°</strong></label>
+                  <input type="range" id="gradAngle" min="0" max="360" value="135" style="width:100%; accent-color: var(--saffron);">
+                </div>
+              </div>
+              <div class="workspace-section-title" style="margin-bottom: 6px;">Color Stops</div>
+              <div id="gradStopsContainer"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnAddGradStop" style="margin-top: 6px;">➕ Add Color Stop</button>
+            </div>
+          </div>
+
+          <!-- Right Preview & Copy -->
+          <div class="tool-split-output">
+            <div class="preview-card-wrap">
+              <div id="shadowStage" class="shadow-stage">
+                <div id="shadowPreviewBox" class="shadow-stage-box">Elevated Card</div>
+              </div>
+              <div id="gradientStage" class="grad-stage" style="display: none;"></div>
+
+              <div class="code-pre-out" id="cssOutputBlock"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                <button type="button" class="btn btn-primary" id="btnCopyCssMain" style="font-weight: 700;">📋 Copy CSS Code</button>
+                <button type="button" class="btn btn-outline" id="btnDownloadGradPng" style="display: none; font-weight: 700;">⬇ 1080p Wallpaper PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question"><span>How many shadow layers produce the cleanest UI card look?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="faq-answer"><div class="faq-answer-inner">Between 4 and 6 layers produces smooth optical diffusion without sharp banded edges. Select Brutalist (1 layer) when you want a crisp 0px-blur retro offset shadow.</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <script src="../js/app.js?v=2.2" defer></script>
+  <script src="../js/tools/css-shadow-gradient-generator.js" defer></script>
+</body>
+</html>
