@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AllToolsInOne">
-  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
   <meta name="google-adsense-account" content="ca-pub-9560707690666988">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,6 +155,47 @@
         </div>
       </div>
 
+<section class="tool-guide-section">
+        <h2>Anatomy of a JSON Web Token &amp; Client-Side Security Rules</h2>
+        <p>A compact JWS JSON Web Token joins three Base64URL strings with periods: <code>Header.Payload.Signature</code>. Decoding Header and Payload requires zero secret keys because Base64URL is purely transport encoding, not encryption. This interactive <strong>JWT Debugger</strong> splits each segment cleanly, converts Unix epoch timestamps (<code>iat</code>, <code>exp</code>, <code>nbf</code>) into readable dates, and lets developers test HS256 / HS384 / HS512 signatures locally using Web Crypto.</p>
+        <h3>Critical Claims &amp; Verification Rules</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>JWT Claim</th><th>Standard Meaning</th><th>Backend Verification Requirement</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>alg</code> (Header)</td><td>Signing algorithm (HS256, RS256, ES256)</td><td>Never accept <code>alg: "none"</code> or mix symmetric HMAC with RSA public keys</td></tr>
+              <tr><td><code>exp</code> / <code>nbf</code></td><td>Unix expiration &amp; not-before timestamps</td><td>Reject expired tokens with strict small clock-skew tolerance</td></tr>
+              <tr><td><code>iss</code> / <code>aud</code></td><td>Expected token issuer and audience</td><td>Prevent cross-service token replay attacks between APIs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Never paste sensitive production passwords into remote servers—read our <a href="/guides/developer-security-jwt-regex-guide.html">Developer Security Field Manual</a> to learn how Web Crypto runs locally.</p>
+      
+
+        <h3>Step-by-Step Debugging &amp; Signature Signing Workflow</h3>
+        <ol>
+          <li><strong>Inspect Token Anatomy:</strong> Paste any <code>eyJ...</code> token (or click <strong>Sample JWT</strong>) to split Header (red), Payload Claims (purple), and Signature (cyan) cleanly side by side.</li>
+          <li><strong>Audit Expiration &amp; Standard Claims:</strong> Check human-readable conversions for <code>exp</code> (Expiration Time), <code>iat</code> (Issued At), and <code>nbf</code> (Not Before) against local clock skew.</li>
+          <li><strong>Verify or Re-Sign Locally With HMAC Secrets:</strong> Enter a staging <code>HS256</code>, <code>HS384</code>, or <code>HS512</code> key to verify whether payload claims match the cryptographic MAC—or modify claims cleanly during local API mocking and re-sign via native Web Crypto.</li>
+        </ol>
+        <h3>Common JWT Failure Modes &amp; Fixes</h3>
+        <ul>
+          <li><strong>401 Invalid Signature Despite Matching JSON:</strong> Editing even a single whitespace character inside Header or Payload changes its Base64URL encoding and invalidates the HMAC hash unless re-signed with the server secret.</li>
+          <li><strong>Algorithm Confusion Risk:</strong> Production servers verifying <code>RS256</code> asymmetric tokens must strictly pin allowed algorithm lists on decode rather than letting the client header pick <code>HS256</code> or <code>none</code>.</li>
+          <li><strong>URL Padding Mismatch:</strong> Standard JWT uses Base64URL (<code>-</code> and <code>_</code>, without trailing <code>=</code>). Always paste raw JWT strings rather than full <code>"Bearer "</code> prefixes if downstream APIs reject authorization headers.</li>
+        </ul>
+      
+
+        <h3>Token Lifetime Best Practices (Access Tokens vs. Refresh Tokens)</h3>
+        <p>Short-lived access JWTs (<code>exp</code> lasting 5–15 minutes) minimize blast radius when leaked inside browser session memory, paired cleanly with HTTP-only rotated refresh cookies on backend authentication servers. Because standard Base64URL payloads are completely legible to any browser extension or proxy reading HTTP Authorization headers, never serialize sensitive home addresses, card numbers, or plaintext passwords inside JWT claims.</p>
+        <ul>
+          <li><strong>Clock Tolerance During Testing:</strong> Staging servers lagging 30–60 seconds can trigger false <code>TokenExpiredError</code> checks; compare decoded <code>iat</code> and <code>exp</code> timestamps visually before hunting backend middleware bugs.</li>
+        </ul>
+      </section>
+
+
       <!-- FAQ -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -164,6 +205,25 @@
           <div class="faq-item">
             <button type="button" class="faq-question"><span>How does JWT expiration (`exp` / `iat`) decoding work?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
             <div class="faq-answer"><div class="faq-answer-inner">Standard JWT numeric timestamps (<code>iat</code>, <code>nbf</code>, <code>exp</code>) are stored as UNIX seconds since 1970. This tool automatically converts them into your local timezone and tells you whether the token is currently valid or expired.</div></div>
+          </div>
+        
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Are decoded JWT tokens or HMAC secrets sent to external servers?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">No. Base64URL parsing and HS256/HS384/HS512 signature verification execute inside your browser using native Web Crypto APIs.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can decoding a token verify that nobody tampered with the payload?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Decoding alone only reads readable JSON claims. You must enter the matching signing secret (HMAC) or validate asymmetric signatures on your backend before trusting token claims.</div>
+            </div>
           </div>
         </div>
       </section>

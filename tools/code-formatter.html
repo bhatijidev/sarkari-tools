@@ -279,12 +279,37 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Code Formatting vs. Production Minification Workflows</h2>
+        <p>Clean, consistently indented source speeds up debugging and pull-request diffs, whereas stripping redundant whitespace and line breaks shrinks production CSS, JSON, and JavaScript payloads cleanly over mobile connections. Switch between Beautify (2-space or 4-space indentation) and Minify across JSON, HTML, CSS, and JavaScript directly in your browser without sending proprietary repo code over the network.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Language Mode</th><th>Formatting Focus</th><th>Minification Benefit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>JSON</td><td>Validates trailing commas, unquoted keys &amp; nested depth</td><td>Compacts API fixtures cleanly for single-line logs</td></tr>
+              <tr><td>HTML</td><td>Aligns nested tag hierarchy cleanly</td><td>Reduces template bytes without breaking DOM structure</td></tr>
+              <tr><td>CSS / JavaScript</td><td>Normalizes brace placement and selector spacing</td><td>Cuts stylesheet/script transfer footprint cleanly</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Compare formatted files side by side afterward using our <a href="/tools/diff-checker.html">Diff Checker</a>.</p>
       
+
+        <h3>Clean Diff Hygiene &amp; Debugging Minified Production Bundles</h3>
+        <ul>
+          <li><strong>Un-Minify Error Payloads Safely Inside Your Browser:</strong> Paste minified single-line JSON webhook errors or compressed third-party CSS snippets cleanly into Beautify mode to restore readable nested indentation locally without sending sensitive payloads to external servers.</li>
+          <li><strong>Consistent Indentation Before Code Review:</strong> Formatting modified JavaScript/CSS blocks cleanly prior to committing prevents noisy whitespace diffs in Git history.</li>
+        </ul>
+      
+
+        <h3>Checking Bracket Balance Before API Deployments</h3>
+        <p>A stray trailing comma inside strict RFC 8259 JSON payloads or unclosed CSS rule braces can break whole webhook pipelines cleanly without clear error stacks. Beautifying raw config snippets locally highlights nested mismatch alignment immediately so developers catch syntax defects before pushing commits or staging configs.</p>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -389,6 +414,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

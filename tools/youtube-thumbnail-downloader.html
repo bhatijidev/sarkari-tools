@@ -296,12 +296,36 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>YouTube Thumbnail Resolution Tiers &amp; Video ID Parsing</h2>
+        <p>Every public YouTube video generates standardized thumbnail endpoints keyed off its 11-character Video ID (<code>v=...</code>, <code>youtu.be/...</code>, or <code>/shorts/...</code>). Note that older or 480p uploads sometimes lack <code>maxresdefault.jpg</code> (1280×720)—when unavailable, falling back cleanly to <code>sddefault.jpg</code> (640×480) or <code>hqdefault.jpg</code> (480×360) avoids broken preview placeholders.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Thumbnail Tier</th><th>Dimensions</th><th>Availability Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>maxresdefault.jpg</code></td><td>1280 × 720 (16:9 HD)</td><td>Available on most 720p/1080p/4K uploads</td></tr>
+              <tr><td><code>sddefault.jpg</code> / <code>hqdefault.jpg</code></td><td>640 × 480 / 480 × 360</td><td>Guaranteed fallback across all public uploads (includes 4:3 crop bands)</td></tr>
+            </tbody>
+          </table>
+        </div>
       
+
+        <h3>Inspecting Competitor CTR Composition &amp; Retrieving Lost Channel Thumbnails</h3>
+        <ol>
+          <li><strong>Paste Any Standard, Shorts, or Share URL:</strong> Supports full <code>youtube.com/watch?v=...</code>, shortened <code>youtu.be/...</code>, embed links, and <code>youtube.com/shorts/...</code> addresses.</li>
+          <li><strong>Compare Resolution Tiers:</strong> Grab <code>maxresdefault.jpg</code> (1280×720 HD) whenever available for crisp visual reference—or use <code>sddefault.jpg</code> (640×480) for legacy archive uploads.</li>
+          <li><strong>Design Your Original Replacement:</strong> Apply readability principles (3-word max headlines, bright rim outlines, high-contrast facial focus) directly inside our <a href="/tools/youtube-thumbnail-editor.html">YouTube Thumbnail Studio</a>—never re-upload another creator's copyrighted artwork directly.</li>
+        </ol>
+      
+
+        <h3>Thumbnails Audit Checklist: 3 visual tests before designing your own</h3>
+        <p>Shrink any inspected high-performing thumbnail down to tiny <code>160px</code> mobile width: notice whether the core focal emotion, crisp 2–4 word text overlay, and foreground/background separation remain instantly readable on smartphone feeds. Pair inspiration notes from saved references with multi-layer editing inside <a href="/tools/youtube-thumbnail-editor.html">YouTube Thumbnail Studio</a>.</p>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -406,6 +430,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

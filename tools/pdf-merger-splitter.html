@@ -317,12 +317,31 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Combining Multi-Document Bundles &amp; Extracting Exact Page Ranges Locally</h2>
+        <p>Loan applications, college verification portals, and tender submissions typically reject separate image or PDF files—asking for one consolidated document containing marksheets, ID proof, and fee receipt in chronological sequence. Reordering pages and splitting out blank or confidential cover sheets locally with <code>pdf-lib</code> keeps vector text crisp and sensitive IDs completely offline once loaded.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Workflow Action</th><th>Syntax Example / Tip</th><th>Best Downstream Utility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Merge Multiple PDFs</td><td>Drag documents to reorder sequence cleanly</td><td>Compress final bundle under portal limits via <a href="/tools/pdf-compressor.html">PDF Compressor</a></td></tr>
+              <tr><td>Extract Selective Pages</td><td>Specify ranges like <code>1-3, 5</code></td><td>Pull only signature pages from long rental/legal agreements</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For a full optimization walkthrough, read our <a href="/guides/pdf-optimization-guide.html">PDF Optimization Guide</a>.</p>
       
+
+        <h3>Preventing Page-Orientation Jumps When Merging Mixed Scans</h3>
+        <ul>
+          <li><strong>Normalize Phone Camera Rotations Before Final Upload:</strong> When merging Aadhaar front/back JPEGs turned PDFs alongside desktop Word exports, confirm every page reads upright using preview thumbnails in <a href="/tools/pdf-editor.html">Advanced PDF Editor</a> so admissions reviewers don't need to tilt monitors sideways.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -427,6 +446,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

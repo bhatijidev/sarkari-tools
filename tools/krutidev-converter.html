@@ -274,12 +274,24 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Unicode (Mangal/InScript) vs. Legacy Kruti Dev 010 ANSI Encoding</h2>
+        <p>Although modern web portals, WhatsApp, and Google Docs store Hindi text in universal UTF-8 Unicode (<code>अ, आ, क...</code> rendered via Mangal/Kokila fonts), legacy Rajasthan/UP/MP/Bihar court typists and DTP print layouts still expect legacy ANSI glyph mapping under <strong>Kruti Dev 010</strong> (<code>d</code>, <code>k</code>, <code>f</code> key positions). Accurate character-pair mapping handles complex half-consonants (<code>क्र</code>, <code>प्र</code>), upper <code>रेफ (र्)</code>, and pre-base short <code>इ</code> (<code>f</code>) matra repositioning cleanly in local JavaScript.</p>
+        <div class="guide-callout">
+          <strong>Font Check Note:</strong> Kruti Dev output displays as Latin gibberish unless the target Word document has the <code>Kruti Dev 010</code> TrueType font installed and selected—always convert back to Unicode before pasting into emails or government web forms.
+        </div>
       
+
+        <h3>Step-by-Step Hindi Typing Exam &amp; DTP Print Conversion Workflow</h3>
+        <ol>
+          <li><strong>Choose Conversion Direction:</strong> Use <strong>Unicode (मंगल) → Kruti Dev 010</strong> when moving typed government circulars or AI/Google Docs Hindi copy into legacy CorelDRAW, PageMaker, or court Word templates requiring <code>Kruti Dev 010</code> font.</li>
+          <li><strong>Convert Legacy Records to Searchable Web Hindi:</strong> Switch to <strong>Kruti Dev 010 → Unicode (मंगल)</strong> to paste legacy exam test passages, court orders, or DTP notes cleanly onto modern websites, WhatsApp, and government portals without unreadable ASCII boxes (<code>d</code> <code>k</code> <code>f</code>).</li>
+          <li><strong>Double-Check Half Characters &amp; Matras:</strong> Inspect special conjuncts (<code>क्ष</code>, <code>त्र</code>, <code>ज्ञ</code>, <code>र्</code>) in the preview box—standard typing exam strings map seamlessly inside local JavaScript with zero server delay.</li>
+        </ol>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -384,6 +396,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

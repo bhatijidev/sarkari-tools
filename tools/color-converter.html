@@ -346,12 +346,34 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Translating HEX, sRGB, HSL &amp; Print CMYK + WCAG Contrast Ratios</h2>
+        <p>Digital monitors mix emitted Red, Green, and Blue light (<code>0–255</code> per channel), whereas print shops mix subtractive Cyan, Magenta, Yellow, and Key Black inks (CMYK percentages). Meanwhile, UI engineers rely on <strong>HSL (Hue, Saturation, Lightness)</strong> for predictable hover darkening and <strong>WCAG 2.1 contrast ratios</strong> to ensure text meets minimum accessibility thresholds across desktop and mobile displays.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Accessibility Tier</th><th>Normal Body Text Ratio</th><th>Large Text (≥18pt / 14pt Bold)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>WCAG AA (Web Standard Minimum)</td><td>4.5 : 1 or higher</td><td>3.0 : 1 or higher</td></tr>
+              <tr><td>WCAG AAA (Enhanced Legibility)</td><td>7.0 : 1 or higher</td><td>4.5 : 1 or higher</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Sample From Photos:</strong> Need exact color tokens straight from a product image or logo? Extract palettes cleanly with our <a href="/tools/color-palette-extractor.html">Image Color Palette Extractor</a>.
+        </div>
       
+
+        <h3>Design Token Best Practices Across Light &amp; Dark Modes</h3>
+        <ul>
+          <li><strong>Avoid Pure <code>#000000</code> Text Over Pure <code>#FFFFFF</code>:</strong> Pairing soft deep charcoal/navy (<code>#0F172A</code> or <code>#1E293B</code>) over clean off-white prevents harsh halation glare for long-form readers while keeping contrast far above WCAG AA thresholds.</li>
+          <li><strong>Prepare Print-Ready CMYK Equivalents Safely:</strong> Because glowing RGB neon blues (<code>rgb(0, 240, 255)</code>) sit outside ink gamut limits, inspect mapped CMYK ink percentages early before sending flyers or business cards to offset printers.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -456,6 +478,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

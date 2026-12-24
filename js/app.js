@@ -176,14 +176,14 @@
     },
     {
       id: 'audio-remixer',
-      name: 'Copyright Remover (Video & Audio)',
-      description: 'Remove copyright claims from video & audio: mute or strip original voice, add custom voiceover, sync video speed, and download MP4 or MP3',
+      name: 'Video Audio Remixer & Voiceover Studio',
+      description: 'Mute or attenuate original vocals, add custom voiceovers, sync video speed cleanly, and export merged MP4 or MP3 in your browser',
       category: 'video',
       categoryLabel: 'Video & Audio',
-      icon: '🛡️',
+      icon: '🎚️',
       iconBg: 'utility-tools',
       url: 'tools/audio-remixer.html',
-      keywords: ['copyright remover', 'video copyright remover', 'audio remixer', 'remove original voice', 'add voiceover to video', 'shorts audio modifier', 'pitch shifter', 'speed modifier', 'anti claim sound'],
+      keywords: ['video audio remixer', 'vocal remover', 'add voiceover to video', 'mute video audio', 'pitch shifter', 'speed modifier', 'dubbing studio'],
       badge: 'Hot'
     },
     {
@@ -200,26 +200,26 @@
     },
     {
       id: 'ai-video-remover',
-      name: 'AI Video to Camera Converter & Forensics Humanizer',
-      description: 'Purge C2PA credentials, inject Apple iPhone 15 Pro & Sony FX3 metadata, and simulate physical CMOS sensor grain & camera mic room tone',
+      name: 'Video Metadata & Film Grain Studio',
+      description: 'Inspect MP4/MOV container metadata, clean sensitive GPS/C2PA headers, embed camera profile labels, and blend optical CMOS grain & room tone',
       category: 'video',
       categoryLabel: 'Video & Media Tools',
       icon: '🎬',
       iconBg: 'media-tools',
       url: 'tools/ai-video-remover.html',
-      keywords: ['ai video remover', 'ai to camera video', 'remove ai from video', 'video metadata editor', 'c2pa video remover', 'sora ai remover', 'kling ai humanizer', 'runway video metadata', 'cmos sensor noise video', 'deepfake humanizer', 'fake video to real'],
+      keywords: ['video metadata editor', 'c2pa inspector', 'clean video metadata', 'cmos film grain', 'sony camera profile', 'iphone quicktime metadata'],
       badge: 'New'
     },
     {
       id: 'image-metadata-editor',
-      name: 'Image Metadata & AI to Camera Converter',
-      description: 'View, edit, or delete EXIF & GPS metadata, remove AI prompt traces, and convert AI images into authentic camera photos',
+      name: 'Image Metadata & Optical Color Studio',
+      description: 'View, edit, or strip EXIF & GPS metadata, normalize sRGB profiles, embed standard camera EXIF records, and apply optical film simulation',
       category: 'image',
       categoryLabel: 'Image Tools',
       icon: '📷',
       iconBg: 'image-tools',
       url: 'tools/image-metadata-editor.html',
-      keywords: ['image metadata', 'exif editor', 'remove ai metadata', 'convert ai to camera photo', 'delete exif', 'photo metadata', 'midjourney metadata', 'stable diffusion exif', 'gps remover', 'camera exif'],
+      keywords: ['image metadata', 'exif editor', 'delete exif', 'photo metadata', 'gps remover', 'camera exif', 'srgb color grading'],
       badge: 'New'
     },
     {
@@ -706,14 +706,14 @@
     },
     {
       id: 'product-research',
-      name: 'Winning Product Research & Dropshipping Spy Tool',
-      description: 'Find trending winning products by country & category, spy on live competitor Meta ads, TikTok trends & calculate profit margins',
+      name: 'E-Commerce Product Research & ROAS Calculator',
+      description: 'Explore curated product niches by country & category, jump to public Ad Library research, and calculate breakeven ROAS profit margins',
       category: 'seo',
       categoryLabel: 'E-Commerce & Marketing',
       icon: '🛍️',
       iconBg: 'calc-tools',
       url: 'tools/product-research.html',
-      keywords: ['product research', 'dropshipping product finder', 'winning products', 'meta ad library spy', 'tiktok creative center', 'ecommerce tools', 'dropshipping profit calculator', 'trending products india usa'],
+      keywords: ['product research', 'ecommerce product finder', 'roas calculator', 'breakeven roas', 'profit margin calculator', 'niche benchmarks'],
       badge: 'New'
     },
     {
@@ -1384,6 +1384,8 @@
   const isInsideTools = window.location.pathname.includes('/tools/') || window.location.href.includes('/tools/');
   const homeUrl = '/';
   const toolsDirUrl = '/tools.html';
+  const guidesUrl = '/guides.html';
+  const editorialUrl = '/editorial-policy.html';
   const aboutUrl = '/about.html';
   const contactUrl = '/contact.html';
   const privacyUrl = '/privacy-policy.html';
@@ -1423,6 +1425,7 @@
           <ul class="nav-links">
             <li><a href="${homeUrl}">Home</a></li>
             <li><a href="${toolsDirUrl}">All Tools</a></li>
+            <li><a href="${guidesUrl}">Guides</a></li>
             <li><a href="${aboutUrl}">About</a></li>
             <li><a href="${contactUrl}">Contact</a></li>
           </ul>
@@ -1453,10 +1456,13 @@
       <ul class="mobile-nav-links" id="mobileNavLinks">
         <li><a href="${homeUrl}">🏠 Home</a></li>
         <li><a href="${toolsDirUrl}">⚡ All Tools Directory</a></li>
+        <li><a href="${guidesUrl}">📚 Technical Guides</a></li>
         <li><a href="${aboutUrl}">ℹ️ About Us</a></li>
+        <li><a href="${editorialUrl}">📝 Editorial Policy</a></li>
         <li><a href="${contactUrl}">📬 Contact Support</a></li>
         <li><a href="${privacyUrl}">🔒 Privacy Policy</a></li>
         <li><a href="${termsUrl}">📜 Terms of Service</a></li>
+        <li><a href="${disclaimerUrl}">⚖️ Disclaimer</a></li>
       </ul>
     </nav>`;
   }
@@ -1502,8 +1508,10 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Support &amp; Legal</h4>
+            <h4>Resources &amp; Legal</h4>
             <ul>
+              <li><a href="${guidesUrl}">Technical Guides</a></li>
+              <li><a href="${editorialUrl}">Editorial Policy</a></li>
               <li><a href="${aboutUrl}">About Us</a></li>
               <li><a href="${contactUrl}">Contact Support</a></li>
               <li><a href="${privacyUrl}">Privacy Policy</a></li>
@@ -1518,6 +1526,8 @@
           <div class="footer-bottom-links">
             <a href="${homeUrl}">Home</a>
             <a href="${toolsDirUrl}">All Tools</a>
+            <a href="${guidesUrl}">Guides</a>
+            <a href="${editorialUrl}">Editorial Policy</a>
             <a href="${aboutUrl}">About Us</a>
             <a href="${contactUrl}">Contact</a>
             <a href="${privacyUrl}">Privacy Policy</a>

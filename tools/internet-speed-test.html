@@ -562,12 +562,28 @@
         </div>
       </section>
 
-    </div>
-  </main>
+<section class="tool-guide-section">
+        <h2>Understanding Download Mbps, Upload Throughput, Ping &amp; Jitter</h2>
+        <p>Headline ISP bandwidth plans advertise peak download Mbps, yet real video calls, cloud backups, and online games depend just as heavily on <strong>Upload Speed</strong>, <strong>Latency (Ping in ms)</strong>, and <strong>Jitter</strong> (variance between consecutive round-trip times). High jitter makes Zoom voices stutter even over fast fiber connections.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Online Activity</th><th>Recommended Speed / Ping</th><th>Why Each Metric Matters</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HD Video Calls / Remote Work</td><td>≥ 10 Mbps up/down, &lt; 50 ms ping</td><td>Symmetric upload prevents frozen outgoing camera feeds</td></tr>
+              <tr><td>4K Streaming &amp; Large OS Updates</td><td>≥ 25–50 Mbps download</td><td>Sustained CDN throughput stops adaptive resolution drops</td></tr>
+              <tr><td>Competitive Online Gaming</td><td>&lt; 35 ms ping, &lt; 10 ms jitter</td><td>Low packet variance eliminates rubber-banding lag</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Browser Measurement Note:</strong> Browser tests measure HTTP throughput over your device's active Wi-Fi/5G link and CORS-enabled CDN nodes, which can read slightly lower than router-level ISP test servers if VPNs, browser extensions, or background downloads are active.
+        </div>
+      </section>
 
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -672,6 +688,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

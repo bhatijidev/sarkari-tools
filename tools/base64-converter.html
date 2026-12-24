@@ -291,12 +291,33 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>When Base64 Encoding &amp; Data URIs Help vs. Hurt Performance</h2>
+        <p>Base64 encodes binary bytes into 64 ASCII characters (<code>A–Z</code>, <code>a–z</code>, <code>0–9</code>, <code>+</code>, <code>/</code>) using <code>=</code> padding, increasing payload byte size by roughly <strong>33%</strong>. That trade-off makes Base64 ideal for inline small SVG icons, HTTP Basic headers, and email MIME attachments—while large photos should stay binary files cached over HTTP rather than bloated Data URIs.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Variant</th><th>Syntax Feature</th><th>Common Engineering Usage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Standard Base64 (RFC 4648)</td><td>Uses <code>+</code>, <code>/</code>, and <code>=</code> padding</td><td>CSS <code>data:image/png;base64,...</code>, SMTP email attachments</td></tr>
+              <tr><td>UTF-8 Text Safe</td><td>Preserves multi-byte Unicode / Hindi text cleanly</td><td>Config payloads and API strings with non-Latin scripts</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Remember:</strong> Base64 provides zero confidentiality—anyone can decode it in one click. Inspect signed bearer tokens separately with our <a href="/tools/jwt-decoder.html">JWT Decoder</a>.
+        </div>
       
+
+        <h3>Data URI MIME Prefixes &amp; Non-ASCII UTF-8 Pitfalls</h3>
+        <ul>
+          <li><strong>Fixing Broken <code>btoa()</code> Errors on Hindi / Emoji Text:</strong> Raw browser <code>btoa()</code> fails on characters outside Latin-1 (<code>U+00FF</code>). Our encoder converts UTF-8 code points cleanly into byte sequences first so multilingual JSON payloads encode and round-trip with zero corruption.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -401,6 +422,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

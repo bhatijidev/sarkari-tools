@@ -273,12 +273,35 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Mapping JSON Keys, Nested Objects &amp; Arrays to Structured XML Schemas</h2>
+        <p>Enterprise banking APIs, GST e-invoicing feeds, RSS syndication, and SOAP gateways rely heavily on hierarchical XML, while modern SPAs consume lightweight JSON objects. Converting accurately requires clean root-node encapsulation, repeatable element wrapping for JSON arrays, and automatic entity escaping for reserved characters (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>).</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Data Construct</th><th>JSON Representation</th><th>XML Output Convention</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nested Object</td><td><code>{"user":{"name":"Asha"}}</code></td><td><code>&lt;user&gt;&lt;name&gt;Asha&lt;/name&gt;&lt;/user&gt;</code></td></tr>
+              <tr><td>Ordered Array</td><td><code>{"tags":["a","b"]}</code></td><td>Repeated child tags under root/list wrapper</td></tr>
+              <tr><td>Special Strings</td><td>Strings with <code>&amp;</code> or quotes</td><td>Auto-escaped (<code>&amp;amp;</code>) so XML parser stays valid</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Related Dev Utilities:</strong> Format indented code with our <a href="/tools/code-formatter.html">Code Formatter &amp; Minifier</a> or sanitize template markup safely via <a href="/tools/url-html-encoder.html">URL &amp; HTML Entity Encoder</a>.
+        </div>
       
+
+        <h3>Handling Attributes, Root Tags &amp; Malformed Payloads Smoothly</h3>
+        <ul>
+          <li><strong>Always Wrap Multi-Key JSON Under One XML Root:</strong> Valid XML documents allow strictly one top-level root element (e.g. <code>&lt;root&gt;...&lt;/root&gt;</code>); when converting JSON arrays back and forth, configure wrapper names consistently so downstream SOAP or ERP importers don't choke on bare root lists.</li>
+          <li><strong>Audit Types After XML → JSON Round-Trips:</strong> Because XML treats element text uniformly as strings unless schema-typed, verify numeric IDs, booleans (<code>"true"</code> vs <code>true</code>), and postal codes preserving leading zeros before feeding REST clients.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -383,6 +406,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

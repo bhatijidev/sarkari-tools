@@ -20,6 +20,10 @@
   <meta property="og:site_name" content="AllToolsInOne">
   <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
 
+  <!-- Google AdSense Verification & Official Script -->
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/tools.css?v=2.1">
@@ -80,6 +84,38 @@
     .diff-add { background: #dcfce7; color: #166534; }
     .diff-same { background: #ffffff; color: #334155; }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are pasted code snippets or proprietary files uploaded for comparison?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every line comparison and diff highlight runs inside your browser tab without transmitting text to any remote server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I enable Ignore Whitespace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enable Ignore Whitespace when comparing files edited across Windows CRLF vs. Linux LF endings or when formatting changes shifted indentation without changing logic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare JSON configuration files or minified API responses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If inputs are compacted onto one line, format them first using our JSON Formatter, then paste both formatted documents side by side."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div id="header-placeholder"></div>
@@ -141,6 +177,88 @@
           </div>
         </div>
       </div>
+    
+
+<section class="tool-guide-section">
+        <h2>How Longest Common Subsequence (LCS) Diff Comparison Works</h2>
+        <p>Comparing two revisions of source code, JSON API payloads, legal clauses, or server configurations requires more than spotting character mismatches—inserting a single line near the top shifts every downstream line index. Our client-side <strong>Diff Checker</strong> pairs line-level Longest Common Subsequence (LCS) alignment with exact line indicators so additions stay green, deletions stay red, and untouched blocks align in sync.</p>
+        <h3>Step-by-Step Comparison Workflow</h3>
+        <ol>
+          <li>Paste the baseline snippet into <strong>Original Text (Before)</strong> and the updated version into <strong>Modified Text (After)</strong>, or click <strong>Load Sample</strong> to inspect a live diff example.</li>
+          <li>Toggle <strong>Ignore Whitespace</strong> when reviewing refactored indentation or tabs vs. spaces across editors.</li>
+          <li>Click <strong>Compare Differences</strong> to view synchronized diff rows and exact line change counts, or use <strong>Swap</strong> to reverse the direction.</li>
+        </ol>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Diff Indicator</th><th>Meaning in Code / Text</th><th>Best Practice Check</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Removed Block (-)</td><td>Present in Original, deleted in Modified</td><td>Confirm no accidental API keys or required fallback checks were dropped</td></tr>
+              <tr><td>Added Block (+)</td><td>Newly introduced lines in Modified</td><td>Audit syntax, indentation, and formatting before merging</td></tr>
+              <tr><td>Unchanged Context</td><td>Identical sequence preserved in both</td><td>Anchors manual code review around edited sections</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Client-Side Confidentiality:</strong> Diff comparison executes completely inside browser memory via local JavaScript. Production <code>.env</code> snippets, proprietary source files, and legal drafts never leave your computer. Read our <a href="/guides/client-side-privacy-architecture.html">Client-Side Privacy Guide</a>.
+        </div>
+      
+
+        <h3>Practical Use Cases for Side-by-Side Text &amp; Config Auditing</h3>
+        <ul>
+          <li><strong>Auditing JSON / Environment Variable Changes:</strong> Before deploying staging API updates, compare yesterday's <code>.env.example</code> or <code>package.json</code> against today's revision to catch accidentally deleted flags or bumped major versions.</li>
+          <li><strong>Reviewing Legal &amp; Contract Edits:</strong> Paste vendor MSA clauses or essay revisions into Original vs. Modified boxes to spot quiet single-word edits (such as changing <code>"may"</code> to <code>"shall"</code> or altering payment terms).</li>
+          <li><strong>Resolving Merge Conflicts Without Heavy IDEs:</strong> Quickly isolate conflicting code hunks inside browser memory—format minified payloads first with our <a href="/tools/code-formatter.html">Code Formatter</a> whenever everything sits on line 1.</li>
+        </ul>
+      
+
+        <h3>Preparing Clean Normalized Inputs Before Running Large File Diffs</h3>
+        <p>When comparing database SQL exports, Markdown drafts, or JSON schemas edited across different developers, noisy trailing spaces and inconsistent object key sorting mask real value changes. Run formatting cleanup first with <a href="/tools/code-formatter.html">Code Formatter</a> or toggle <strong>Ignore Whitespace</strong> here before generating clean diff summaries for team pull-request notes and QA handoffs.</p>
+      
+
+        <p>Bookmark this lightweight client-side utility whenever staging hotfixes or contract negotiations demand immediate verification between original baselines and revised drops—zero installation, zero remote logging, and instant side-by-side color indicators.</p>
+      </section>
+
+    
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gray-200, #e2e8f0);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy, #0f172a); margin-bottom: 8px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500, #64748b);">Everything you need to know about this client-side tool</p>
+        </div>
+        <div class="faq-list" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Are pasted code snippets or proprietary files uploaded for comparison?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">No. Every line comparison and diff highlight runs inside your browser tab without transmitting text to any remote server.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>When should I enable Ignore Whitespace?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Enable Ignore Whitespace when comparing files edited across Windows CRLF vs. Linux LF endings or when formatting changes shifted indentation without changing logic.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can I compare JSON configuration files or minified API responses?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes. If inputs are compacted onto one line, format them first using our JSON Formatter, then paste both formatted documents side by side.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 

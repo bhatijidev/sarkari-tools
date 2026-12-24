@@ -612,6 +612,38 @@
   "inLanguage": "en-US"
 }
 </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Voice Studio preserve my original video picture quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Audio can be cleaned, recorded, or enhanced independently and muxed back cleanly without forcing destructive video quality loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I record voiceovers directly from my laptop or USB microphone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click 'Record microphone' to capture dry audio locally, apply vocal clarity presets, and export WAV or MP3 files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why shouldn't noise reduction be set to 100% automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over-aggressive spectral subtraction strips overtones around consonants (`s`, `f`, `t`). Aim for balanced reduction that softens background hum while keeping speech natural."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1067,6 +1099,67 @@
         </div>
       </section>
 
+<section class="tool-guide-section">
+        <h2>Audio DSP Signal Processing Architecture in Your Browser</h2>
+        <p>Clean speech recordings often suffer from ceiling fan rumble (50–120 Hz), fluorescent electrical hum, harsh room reflections, and uneven dialogue levels. Our <strong>Voice Studio</strong> chains Web Audio API stages—high-pass rumble filtering, spectral noise suppression, vocal presence EQ, dynamic compression, and peak normalization—without uploading large audio or video takes to cloud queues.</p>
+        <h3>DSP Stage Reference Guide</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Processing Stage</th><th>Target Frequency / Dynamic Issue</th><th>Best Creator Preset Tip</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>High-Pass Filter (HPF)</td><td>AC/fan sub-bass thump (&lt; 90 Hz)</td><td>Cuts mud without thinning natural vocal warmth</td></tr>
+              <tr><td>Noise Attenuation</td><td>Steady mic self-noise &amp; room hiss</td><td>Apply moderately to avoid robotic metallic underwater artifacts</td></tr>
+              <tr><td>Podcast / Broadcast EQ</td><td>Boosts 2–4 kHz articulation clarity</td><td>Helps voiceover cut through background music cleanly</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Hardware Check First:</strong> If your microphone clips red before recording starts, verify gain levels in our <a href="/tools/webcam-mic-tester.html">Webcam &amp; Microphone Tester</a> first—digital processing cannot recover hard clipped waveforms.
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gray-200, #e2e8f0);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy, #0f172a); margin-bottom: 8px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500, #64748b);">Everything you need to know about this client-side tool</p>
+        </div>
+        <div class="faq-list" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Does Voice Studio preserve my original video picture quality?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes. Audio can be cleaned, recorded, or enhanced independently and muxed back cleanly without forcing destructive video quality loss.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Can I record voiceovers directly from my laptop or USB microphone?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes. Click 'Record microphone' to capture dry audio locally, apply vocal clarity presets, and export WAV or MP3 files.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Why shouldn't noise reduction be set to 100% automatically?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Over-aggressive spectral subtraction strips overtones around consonants (`s`, `f`, `t`). Aim for balanced reduction that softens background hum while keeping speech natural.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
       <!-- Related Tools -->
       <section id="dynamicRelatedTools" class="related-tools-section" style="margin-top: 48px; margin-bottom: 32px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
@@ -1085,8 +1178,8 @@
           </a>
 
           <a href="/tools/audio-remixer.html" class="related-tool-card" style="display: flex; flex-direction: column; padding: 16px; background: #ffffff; border: 1px solid var(--gray-200); border-radius: 10px; text-decoration: none; color: inherit;">
-            <div style="font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px;">Copyright Remover (Video &amp; Audio)</div>
-            <div style="font-size: 12px; color: var(--gray-500); line-height: 1.5; margin-bottom: 12px;">Mute or strip original voice, add custom voiceover, sync speed &amp; export MP4.</div>
+            <div style="font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px;">Video Audio Remixer &amp; Voiceover Studio</div>
+            <div style="font-size: 12px; color: var(--gray-500); line-height: 1.5; margin-bottom: 12px;">Mute or attenuate original vocals, dub custom voiceover, sync speed &amp; export MP4.</div>
             <div style="margin-top: auto; font-size: 11px; font-weight: 500; color: var(--navy);">Open tool &rarr;</div>
           </a>
 

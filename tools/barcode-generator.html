@@ -335,12 +335,28 @@
         </div>
       </section>
 
-    </div>
-  </main>
+<section class="tool-guide-section">
+        <h2>Choosing Between Code 128, EAN-13 &amp; UPC-A Retail Barcodes</h2>
+        <p>Generating clean, scannable inventory and shipping barcodes depends on matching symbology rules to your scanner environment. Printing blurry low-DPI raster images causes laser scanners to misread narrow bars, which is why our <strong>Barcode Generator</strong> outputs crisp <strong>scalable vector SVG</strong> alongside printable A4 sticker grids and high-res PNG downloads.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Symbology Format</th><th>Allowed Characters</th><th>Primary Commercial Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Code 128</td><td>Full ASCII letters, digits &amp; symbols</td><td>Warehouse SKUs, courier labels, asset tags, library books</td></tr>
+              <tr><td>EAN-13</td><td>Exactly 12 data digits + 1 GS1 check digit</td><td>Global &amp; Indian retail supermarket POS packaging</td></tr>
+              <tr><td>UPC-A</td><td>11 data digits + 1 check digit (12 total)</td><td>North American retail consumer packaging</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Print Quiet-Zone Tip:</strong> Never crop away the white margin on the left and right edges of printed barcodes—optical scanners require at least 10× narrow-bar width of blank quiet zone to detect start/stop patterns reliably.
+        </div>
+      </section>
 
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -445,6 +461,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <!-- Library Scripts: JsBarcode -->

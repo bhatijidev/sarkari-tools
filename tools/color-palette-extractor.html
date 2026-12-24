@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AllToolsInOne">
-  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
   <meta name="google-adsense-account" content="ca-pub-9560707690666988">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,47 @@
         </div>
       </div>
 
+<section class="tool-guide-section">
+        <h2>Extracting Dominant Swatches &amp; Verifying Brand Contrast From Images</h2>
+        <p>Whether matching website UI tokens to a photography hero shot or auditing client brand assets, sampling one random pixel often grabs compression noise rather than balanced palette harmony. Our client-side <strong>Image Color Picker &amp; Palette Extractor</strong> quantizes dominant image clusters into clean HEX, RGB, and HSL swatches while letting you hover any pixel with a loupe magnifier.</p>
+        <h3>Working Effectively With Extracted Palettes</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Color Output Format</th><th>Primary Use Case</th><th>Compatibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HEX (#1A237E)</td><td>CSS stylesheets, Figma tokens, SVG fills</td><td>Universal web &amp; design software standard</td></tr>
+              <tr><td>RGB / RGBA</td><td>Canvas drawing, alpha transparency overlays</td><td>Supports dynamic opacity channels</td></tr>
+              <tr><td>HSL (Hue / Sat / Light)</td><td>Programmatic hover states &amp; dark mode variants</td><td>Adjust Lightness ±12% while holding Hue constant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Accessibility Next Step:</strong> Once you copy a foreground + background HEX pair from your photo, test its WCAG 4.5:1 AA readability ratio inside our <a href="/tools/color-converter.html">Color Converter &amp; Contrast Checker</a>.
+        </div>
+      
+
+        <h3>Building Balanced 60-30-10 Design Systems From Real Photographs</h3>
+        <ol>
+          <li><strong>Upload or Test Reference Art:</strong> Drop any brand photograph, packaging mockup, or illustration (or click <strong>Try Sample Artwork</strong>) to compute quantized dominant swatches automatically.</li>
+          <li><strong>Assign Visual Hierarchy Roles:</strong> Apply the classic <strong>60% Dominant / 30% Secondary / 10% Accent</strong> ratio—using muted neutrals for large backgrounds, deep mid-tones for headers/navigation, and vibrant saturated tones solely for primary CTA buttons.</li>
+          <li><strong>Inspect Exact Pixel Values With the Loupe:</strong> Click specific textures inside product photos to capture precise HEX, RGB, or HSL codes directly onto your clipboard.</li>
+        </ol>
+        <h3>Troubleshooting Swatch Readability</h3>
+        <ul>
+          <li><strong>Low Text Contrast on Mid-Tones:</strong> Warm amber and bright cyan swatches rarely satisfy WCAG 4.5:1 against white text—pair dark navy (<code>#0F172A</code>) text on bright accents or darken surface lightness by 15% inside our <a href="/tools/color-converter.html">Color Converter</a>.</li>
+        </ul>
+      
+
+        <h3>Exporting Extracted Swatches Into CSS Custom Properties</h3>
+        <p>Once your 5–8 representative colors are extracted from hero photography or logo artwork, declare semantic CSS variables (<code>--brand-primary</code>, <code>--surface-tint</code>, <code>--accent-cta</code>) inside <code>:root</code> rather than scattering raw HEX literals across dozens of stylesheets. Semantic aliases make theme refreshes and dark-mode adaptations take minutes rather than manual global find-and-replace sweeps across HTML templates.</p>
+        <ul>
+          <li><strong>Checking Colorblindness Safety:</strong> Ensure interactive error vs. success status pills (<code>red</code> vs <code>green</code>) differ in lightness and carry icons/labels so Deuteranopia readers distinguish states immediately.</li>
+        </ul>
+      </section>
+
+
       <!-- FAQ -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -211,6 +252,16 @@
           <div class="faq-item">
             <button type="button" class="faq-question"><span>Does clicking any color swatch copy its HEX code?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
             <div class="faq-answer"><div class="faq-answer-inner">Yes! Clicking any palette tile selects it for the shade scale and WCAG contrast inspector while copying the HEX color directly to your clipboard.</div></div>
+          </div>
+        
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Does this color palette extractor upload my photo to external APIs?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">No. K-Means palette clustering and loupe pixel sampling execute strictly in HTML5 Canvas memory on your device.</div>
+            </div>
           </div>
         </div>
       </section>

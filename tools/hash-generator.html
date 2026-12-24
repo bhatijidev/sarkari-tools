@@ -335,12 +335,35 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Cryptographic Message Digests vs. Reversible Encoding</h2>
+        <p>A cryptographic hash function maps arbitrary text or multi-megabyte files into a fixed-length hexadecimal fingerprint where changing a single bit alters roughly half the output digest (avalanche effect). Running Web Crypto's <code>crypto.subtle.digest</code> inside your browser lets you verify downloaded OS ISOs, release binaries, or integrity checksums locally—never uploading confidential source archives.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Algorithm</th><th>Digest Bit Length</th><th>Recommended Role Today</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>MD5 / SHA-1</td><td>128-bit / 160-bit</td><td>Legacy non-security file fingerprints only (known collision flaws)</td></tr>
+              <tr><td>SHA-256 (Recommended)</td><td>256-bit (64 hex chars)</td><td>Modern release checksum verification, SRI &amp; digital integrity</td></tr>
+              <tr><td>SHA-384 / SHA-512</td><td>384-bit / 512-bit</td><td>High-margin cryptographic signatures and certificate hashing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Read more in our <a href="/guides/developer-security-jwt-regex-guide.html">Developer Security Field Manual</a>.</p>
       
+
+        <h3>Practical Release Integrity &amp; API Webhook Verification Examples</h3>
+        <ul>
+          <li><strong>Verifying Software Installer Downloads:</strong> Drop downloaded installers or <code>.zip</code> packages cleanly into File Checksum mode locally—zero files upload, and comparing the generated 64-character SHA-256 string confirms bit-for-bit integrity against vendor release notes.</li>
+          <li><strong>Deterministic Text Hashing:</strong> Even a single trailing space or Windows `
+
+` newline transforms SHA-256 outputs completely; strip accidental whitespace carefully before matching expected digests.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -445,6 +468,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

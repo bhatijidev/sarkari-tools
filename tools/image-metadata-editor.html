@@ -409,24 +409,24 @@
                 </div>
               </div>
 
-              <!-- Photoshoot Realism & Anti-AI Detection Engine -->
+              <!-- Optical Film Simulation & Photoshoot Engine -->
               <div style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-4);">
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
                   <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="font-size: 18px;">🛡️</span>
-                    <strong style="font-size: 14px; color: var(--navy);">Anti-AI Forensics &amp; Photoshoot Engine</strong>
+                    <strong style="font-size: 14px; color: var(--navy);">Optical Film Simulation &amp; Studio Color Engine</strong>
                   </div>
-                  <span class="file-type-badge" style="background: #10B981; color: white; font-size: 10px; padding: 2px 8px; font-weight: 600;">Bypasses AI Detectors</span>
+                  <span class="file-type-badge" style="background: #10B981; color: white; font-size: 10px; padding: 2px 8px; font-weight: 600;">Studio Optical Pipeline</span>
                 </div>
                 <p style="font-size: 12px; color: var(--gray-600); margin-bottom: var(--space-3); line-height: 1.5;">
-                  AI detectors (Hive, WasItAI, Sightengine) flag ChatGPT &amp; Gemini images by scanning mathematical diffusion noise grids and missing glass optics. We inject physical CMOS photon shot noise (PRNU), optical lens chromatic dispersion, and commercial studio tone curves so no tool can detect it as AI.
+                  Synthetic web renders and flat graphics often show sterile color gradients or banding compared to DSLR photography. Our client-side studio engine blends natural CMOS photon film grain, subtle lens chromatic falloff, and commercial tonal contrast for polished mockups and product showcases.
                 </p>
 
                 <div class="form-group" style="margin-bottom: var(--space-3);">
-                  <label class="form-label" for="aiStealthMode" style="font-size: 12px; font-weight: 600;">Photoshoot Stealth Preset:</label>
+                  <label class="form-label" for="aiStealthMode" style="font-size: 12px; font-weight: 600;">Optical Film Profile:</label>
                   <select id="aiStealthMode" class="form-select" style="font-size: 13px;">
-                    <option value="commercial_studio" selected>📸 Commercial Studio Photoshoot (High Stealth — Recommended)</option>
-                    <option value="max_stealth">🛡️ Maximum Anti-AI Shield (Deep PRNU Noise + Optical Dispersion)</option>
+                    <option value="commercial_studio" selected>📸 Commercial Studio Photoshoot (Balanced Grain — Recommended)</option>
+                    <option value="max_stealth">🎞️ Deep Commercial Studio (Strong PRNU Film Grain + Optical Dispersion)</option>
                     <option value="editorial_clean">💎 Clean Editorial (Fine ISO 100 Sensor Grain + Subtle Vignette)</option>
                     <option value="custom">⚙️ Custom Manual Sliders (Fine-tune Grain, Optics &amp; Vignette)</option>
                   </select>
@@ -765,14 +765,14 @@
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-number">1</div>
-            <h3>How AI Metadata Works</h3>
-            <p>Generative AI models like Midjourney, Stable Diffusion, and DALL-E automatically save prompt text, negative prompts, seed numbers, and software signatures inside hidden image chunks (PNG text headers, XMP packets, or C2PA metadata). This makes AI images easily detectable by stock platforms and audit software.</p>
+            <h3>How EXIF &amp; XMP Metadata Blocks Work</h3>
+            <p>Digital cameras and image editors store technical records inside hidden EXIF, XMP, and PNG text chunks—including camera model, exposure settings, editing software history, and often exact smartphone GPS coordinates.</p>
           </div>
 
           <div class="step-card">
             <div class="step-number">2</div>
-            <h3>Converting AI to Camera EXIF</h3>
-            <p>Our tool renders your image onto an in-browser canvas to completely destroy every hidden AI prompt and tracking marker. Then, it injects genuine EXIF IFD data from authentic DSLR and smartphone cameras (Sony A7 IV, Canon EOS R5, iPhone 15 Pro) with accurate focal lengths, f-stops, and shutter speeds.</p>
+            <h3>Clean Rendering &amp; Profile Tagging</h3>
+            <p>Our tool re-renders pixels onto an in-browser sRGB Canvas to clear leftover XMP/GPS blocks, then optionally writes clean standard EXIF IFD attributes (Sony A7 IV, Canon EOS R5, iPhone 15 Pro) for organized asset catalogs.</p>
           </div>
 
           <div class="step-card">
@@ -808,12 +808,7 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -918,6 +913,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <!-- Scripts -->

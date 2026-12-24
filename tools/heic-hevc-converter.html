@@ -673,6 +673,23 @@
         </div>
       </section>
 
+<section class="tool-guide-section">
+        <h2>Why iPhone HEIC Photos &amp; HEVC Videos Fail on Android &amp; Exam Portals</h2>
+        <p>Modern iPhones save Space-Efficient High Efficiency images (<code>.heic</code>) and H.265 video streams (<code>HEVC</code>) by default. While compact on iOS, Windows Photo apps without paid extensions, government exam upload validators, and older Android gallery apps routinely reject <code>.heic</code> or display broken previews. Powered locally via WebAssembly <strong>libheif</strong> decoding + standard sRGB Canvas rendering, our converter transforms Apple HEIC captures cleanly into universal <strong>JPG / PNG</strong> photos and standard MP4s right inside your browser.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Apple Source Format</th><th>Universal Output Target</th><th>Compatibility &amp; Next Step</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.HEIC / .HEIF</code> Live / Camera Still</td><td>Standard sRGB <code>.JPG</code> or <code>.PNG</code></td><td>100% portal &amp; Android ready—resize cleanly in <a href="/tools/image-resizer.html">Image Resizer</a></td></tr>
+              <tr><td><code>.MOV / HEVC (H.265)</code> Clip</td><td>Universal Browser MP4 / WebM</td><td>Plays cleanly across Android WhatsApp, Chrome &amp; desktop editors</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
       <!-- Static Related Tools -->
       <section id="dynamicRelatedTools" class="related-tools-section" style="margin-top: 48px; margin-bottom: 32px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">

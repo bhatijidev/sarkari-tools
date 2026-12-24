@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AllToolsInOne">
-  <meta property="og:image" content="https://alltoolsinone.com/favicon-512x512.png">
+  <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Code to Image Converter | AllToolsInOne">
   <meta name="twitter:description" content="Create stunning code screenshots for social posts with custom syntax themes and gradient backgrounds.">
@@ -215,6 +215,48 @@
         </div>
       </div>
 
+<section class="tool-guide-section">
+        <h2>Why Crisp Syntax-Highlighted Code Snapshots Outperform Plain Screenshots</h2>
+        <p>Standard OS screenshots of terminal windows or editors compress poorly on social feeds, crop awkwardly on mobile, and miss balanced padding or dark-mode framing. Our <strong>Code to Image Converter</strong> combines multi-language syntax tokenization with macOS window chrome, line numbers, custom font sizing, and high-DPI 2× PNG &amp; resolution-independent SVG export.</p>
+        <h3>Recommended Settings for Social Media, Docs &amp; Slides</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Publishing Channel</th><th>Recommended Export Format</th><th>Formatting Best Practice</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>X / LinkedIn / Blog Hero</td><td>2× Retina PNG</td><td>Use generous padding + high-contrast theme + keep lines under 65 chars</td></tr>
+              <tr><td>Technical Slide Decks / Print</td><td>Scalable Vector SVG</td><td>Sharp vector text at any zoom level on 4K projectors</td></tr>
+              <tr><td>Quick Bug Report / PR Thread</td><td>Copy Image to Clipboard</td><td>Enable line numbers to reference exact bug rows clearly</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Security Reminder:</strong> Before sharing code snapshots publicly, double-check that API keys, bearer tokens, or staging URLs are redacted. Inspect JSON/JWT payloads privately first in our <a href="/tools/jwt-decoder.html">JWT Decoder</a>.
+        </div>
+      
+
+        <h3>Formatting High-Engagement Code Cards for Articles, Decks &amp; Social Feeds</h3>
+        <ol>
+          <li><strong>Keep Snippet Width Tight (50–70 Characters):</strong> Wrap verbose chaining methods cleanly so mobile readers never have to pinch-zoom small font sizes inside social feeds.</li>
+          <li><strong>Select High-Contrast Themes Over Dark Backgrounds:</strong> Match dark syntax themes (<code>Dracula</code>, <code>Tokyo Night</code>, <code>One Dark</code>) with luminous saffron, teal, or indigo container gradients so embedded text pops clearly inside technical blogs.</li>
+          <li><strong>Pick Export Scale Wisely:</strong> Download <strong>2× PNG</strong> for X, LinkedIn, and Dev.to cards—or switch to lossless <strong>SVG</strong> when embedding snippets inside print handbooks or responsive documentation sites.</li>
+        </ol>
+        <h3>Common Snippet Visual Mistakes to Avoid</h3>
+        <ul>
+          <li><strong>Leaving Horizontal Scrollbars or Clipped Comments:</strong> Audit long inline comments and convert spaces cleanly using our <a href="/tools/code-formatter.html">Code Formatter</a> before capturing images.</li>
+          <li><strong>Omitting Alt Text When Embedding Images:</strong> Always copy raw code into markdown captions or HTML <code>alt</code> attributes so screen readers and search engines index your tutorial logic cleanly.</li>
+        </ul>
+      
+
+        <h3>Accessibility &amp; Cross-Platform Font Rendering Notes</h3>
+        <p>Different operating systems render monospace ligatures (`=><code>, </code>!==<code>, </code>>=`) differently depending on locally installed developer fonts like JetBrains Mono or Fira Code. Our canvas pipeline renders crisp balanced character metrics cleanly regardless of viewer platform so Twitter/X, LinkedIn, and Substack previews never shift line breaks unexpectedly across iOS, Android, or Windows displays.</p>
+      
+
+        <p>Exported PNG assets use deterministic canvas scaling without lossy compression banding, making syntax tokens stay crisp across Retina laptops, smartphone Twitter timelines, Substack engineering posts, and high-DPI PDF whitepapers alike.</p>
+      </section>
+
+
       <!-- FAQ Section -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -229,6 +271,16 @@
           <div class="faq-item">
             <button type="button" class="faq-question"><span>Can I export vector SVG graphics for Figma or docs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
             <div class="faq-answer"><div class="faq-answer-inner">Yes, click Download SVG to export an editable vector SVG snippet card with preserved gradient stops and syntax token colors.</div></div>
+          </div>
+        
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Is source code uploaded anywhere when rendering the snapshot?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">No. Syntax tokenization and PNG/SVG canvas export run locally inside your browser without storing confidential snippets externally.</div>
+            </div>
           </div>
         </div>
       </section>

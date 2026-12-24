@@ -393,12 +393,24 @@
         </ul>
       </div>
 
-    </div>
-  </main>
+<section class="tool-guide-section">
+        <h2>Auditing MX, SPF, DMARC &amp; DNS Propagation Directly in Your Browser</h2>
+        <p>Diagnosing missing emails, CDN migration delays, or HTTPS verification errors comes down to checking live public <strong>DNS-over-HTTPS (DoH)</strong> records (<code>A</code>, <code>AAAA</code>, <code>MX</code>, <code>TXT</code>, <code>NS</code>, <code>CNAME</code>) without installing command-line <code>dig</code> utilities. Checking TXT records verifies whether your <strong>SPF</strong> and <strong>DMARC</strong> policies are properly published so outbound transactional emails avoid spam folders.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>DNS Record Type</th><th>Operational Role</th><th>Diagnostic Check</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>A</code> / <code>AAAA</code> / <code>CNAME</code></td><td>Maps hostname to server IPv4/IPv6 or CDN edge</td><td>Verify apex <code>@</code> vs <code>www</code> resolve cleanly without loops</td></tr>
+              <tr><td><code>MX</code> + <code>TXT</code> (SPF/DMARC)</td><td>Routes inbound mail &amp; authenticates outgoing senders</td><td>Confirm <code>v=spf1</code> and <code>v=DMARC1</code> syntax contains no duplicate SPF records</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -492,9 +504,9 @@
         <a href="/tools/product-research.html" class="related-tool-card" style="display: flex; flex-direction: column; padding: 18px; background: var(--white, #ffffff); border: 1px solid var(--gray-200, #e2e8f0); border-radius: 14px; text-decoration: none; color: inherit; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
           <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
             <div style="font-size: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 10px; flex-shrink: 0;">🛍️</div>
-            <div style="font-size: 14px; font-weight: 700; color: var(--navy, #0f172a); line-height: 1.3;">Winning Product Research & Dropshipping Spy Tool</div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--navy, #0f172a); line-height: 1.3;">E-Commerce Product Research &amp; ROAS Calculator</div>
           </div>
-          <div style="font-size: 12px; color: var(--gray-500, #64748b); line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Find trending winning products by country & category, spy on live competitor Meta ads, TikTok trends & calculate profit margins</div>
+          <div style="font-size: 12px; color: var(--gray-500, #64748b); line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">Explore curated niche benchmarks by country &amp; category and calculate breakeven ROAS profit margins</div>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; color: var(--saffron, #ff9933);">
             <span>E-Commerce & Marketing</span>
             <span>Open Tool →</span>
@@ -503,6 +515,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

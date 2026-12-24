@@ -319,12 +319,25 @@
         </ul>
       </div>
 
-    </div>
-  </main>
+<section class="tool-guide-section">
+        <h2>Standard GA4 UTM Naming Conventions That Prevent Fragmented Reports</h2>
+        <p>Inconsistent UTM casing (<code>Facebook</code> vs <code>facebook</code> vs <code>fb</code>) splits Google Analytics 4 acquisition rows across separate buckets and ruins campaign attribution. Always standardize lowercase slugs with underscores or hyphens, reserve <code>utm_medium</code> cleanly (<code>cpc</code>, <code>email</code>, <code>social</code>, <code>qr_print</code>), and export bulk links + printable QR codes for offline flyers right inside your browser.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>UTM Parameter</th><th>Question It Answers</th><th>Recommended Format Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>utm_source</code></td><td>Which site/platform sent the click?</td><td><code>google</code>, <code>instagram</code>, <code>newsletter</code></td></tr>
+              <tr><td><code>utm_medium</code></td><td>Which marketing channel type?</td><td><code>cpc</code>, <code>organic_social</code>, <code>print_qr</code></td></tr>
+              <tr><td><code>utm_campaign</code></td><td>Which promotion/launch?</td><td><code>winter_sale_2026</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -429,6 +442,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

@@ -336,12 +336,28 @@
         </div>
       </section>
 
-    </div>
-  </main>
+<section class="tool-guide-section">
+        <h2>Pre-Flight Hardware Diagnostics for Remote Exams, Interviews &amp; Podcasts</h2>
+        <p>Joining a proctored online exam or Zoom technical interview only to discover muted OS microphone permissions or cropped webcam framing causes avoidable stress. Using standard browser WebRTC <code>navigator.mediaDevices.getUserMedia()</code> APIs locally, this tester verifies live camera resolution, frame rate (<code>FPS</code>), real-time stereo VU audio metering, and headphone speaker playback before your call begins.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Diagnostic Check</th><th>Healthy Baseline</th><th>Troubleshooting If Zero / Flat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Camera Frame Rate &amp; Framing</td><td>720p/1080p at ~24–30 FPS</td><td>Close background meeting tabs holding camera lock; check privacy shutter</td></tr>
+              <tr><td>Microphone VU Meter</td><td>Peaks cleanly around −18dB to −6dB</td><td>Select exact USB/headset input device in OS Sound Settings &amp; browser padlock</td></tr>
+              <tr><td>Mirror Preview Toggle</td><td>Horizontal flip on self-view only</td><td>Verify readable text behind you isn't backwards to remote viewers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Strict Media Privacy:</strong> Video frames and microphone streams loop solely onto your local `<canvas>` and Web Audio analyser node—zero frames or audio seconds are recorded onto remote servers.
+        </div>
+      </section>
 
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
-      
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -446,6 +462,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>

@@ -23,15 +23,12 @@
   <meta property="og:description" content="Reach the AllToolsInOne team for support, feature requests, or questions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alltoolsinone.com/contact.html">
-  <meta name="twitter:card" content="summary">
-
-  <!-- Google AdSense Verification & Official Script -->
-  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://alltoolsinone.com/images/og-image.png">
 
   <!-- DNS Prefetches & Fonts -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
@@ -101,13 +98,17 @@
             </div>
 
             <button type="submit" class="btn btn-primary" id="btnSubmitContact" style="width: 100%; padding: 14px; font-size: 15px;">
-              <span>✉️ Send Message</span>
+              <span>✉️ Compose Email Draft</span>
             </button>
           </form>
 
-          <!-- Success Alert -->
+          <!-- Success Alert with Honest Mailto Launch -->
           <div id="contactSuccessMsg" style="display: none; margin-top: var(--space-4); padding: var(--space-4); background: #D1FAE5; border: 1.5px solid #059669; border-radius: var(--radius-md); color: #065F46;">
-            <strong>✓ Message Received!</strong> Thank you for reaching out. Our support team will review your message and reply via email shortly.
+            <strong>✓ Email Draft Prepared!</strong> Your default email client was prompted with a pre-filled draft to <a href="mailto:support@alltoolsinone.com" style="color: #064E3B; font-weight: 700;">support@alltoolsinone.com</a>. Because AllToolsInOne operates purely client-side without storing form submissions on remote databases, please click Send in your mail app (or use the direct button below if your browser did not open a mail window).
+            <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a id="directMailtoLink" href="mailto:support@alltoolsinone.com" class="btn btn-primary btn-sm">Open Email App</a>
+              <button type="button" id="copyEmailBtn" class="btn btn-outline btn-sm" onclick="navigator.clipboard && navigator.clipboard.writeText('support@alltoolsinone.com').then(() => { this.textContent = 'Copied support@alltoolsinone.com'; })">Copy Support Email</button>
+            </div>
           </div>
         </article>
 
@@ -115,33 +116,37 @@
         <div>
           <div class="contact-info-card">
             <h4>📧 Direct Email Support</h4>
-            <p style="font-size: var(--text-sm); color: var(--gray-600); margin-bottom: var(--space-3);">Prefer emailing us directly from your inbox?</p>
+            <p style="font-size: var(--text-sm); color: var(--gray-600); margin-bottom: var(--space-3);">Send bug reports, specification updates, partnership inquiries, or accessibility feedback directly to our editorial desk:</p>
             <p style="font-size: var(--text-base); font-weight: 600; margin: 0;">
               <a href="mailto:support@alltoolsinone.com" style="color: var(--navy); text-decoration: underline;">support@alltoolsinone.com</a>
             </p>
           </div>
 
           <div class="contact-info-card">
-            <h4>⏱️ Response Hours</h4>
-            <p style="font-size: var(--text-sm); color: var(--gray-600); margin: 0;">
-              Monday – Saturday: 9:00 AM – 7:00 PM IST<br>
-              Inquiries sent over the weekend will be handled on Monday morning.
-            </p>
-          </div>
-
-          <div class="contact-info-card">
-            <h4>🛡️ Data Privacy Notice</h4>
-            <p style="font-size: var(--text-sm); color: var(--gray-600); margin: 0;">
-              We never share your email address or personal contact details with third-party advertisers or marketers. Details are used solely to reply to your inquiry.
-            </p>
-          </div>
-
-          <div class="contact-info-card">
-            <h4>❓ Quick Answers</h4>
+            <h4>🐞 What to Include in a Bug Report</h4>
+            <p style="font-size: var(--text-sm); color: var(--gray-600); margin-bottom: var(--space-2);">Because our tools execute inside your browser rather than on remote servers, sharing environment context helps us reproduce and resolve issues quickly:</p>
             <ul style="font-size: var(--text-sm); color: var(--gray-600); padding-left: 20px; margin: 0;">
-              <li style="margin-bottom: 8px;"><strong>Are all tools free?</strong> Yes, 100% free with no hidden charges or limits.</li>
-              <li style="margin-bottom: 8px;"><strong>Do you store my PDFs or photos?</strong> No. All processing runs locally in your device's browser.</li>
-              <li><strong>Can I suggest a new tool?</strong> Absolutely! Select "Request a New Tool" in the form.</li>
+              <li style="margin-bottom: 6px;">Exact tool URL (for example, <code>/tools/pdf-compressor.html</code>).</li>
+              <li style="margin-bottom: 6px;">Device type &amp; browser version (Chrome, Safari, Firefox, Edge).</li>
+              <li style="margin-bottom: 6px;">Approximate input file format/size (e.g., 4.2 MB HEIC or 12-page PDF).</li>
+              <li>Any on-screen status message or portal requirement that differed.</li>
+            </ul>
+          </div>
+
+          <div class="contact-info-card">
+            <h4>⏱️ Response Hours &amp; Updates</h4>
+            <p style="font-size: var(--text-sm); color: var(--gray-600); margin: 0;">
+              Monday – Saturday: 9:00 AM – 7:00 PM IST.<br>
+              Verified dimension or formula fixes are prioritized and documented alongside our <a href="editorial-policy.html">Editorial &amp; Engineering Policy</a>.
+            </p>
+          </div>
+
+          <div class="contact-info-card">
+            <h4>❓ Self-Help Guides &amp; Policy Links</h4>
+            <ul style="font-size: var(--text-sm); color: var(--gray-600); padding-left: 20px; margin: 0;">
+              <li style="margin-bottom: 8px;"><strong>Learn workflows:</strong> Read step-by-step troubleshooting in our <a href="guides.html">Technical Guides Library</a>.</li>
+              <li style="margin-bottom: 8px;"><strong>Privacy &amp; cookies:</strong> Review zero-upload architecture in our <a href="privacy-policy.html">Privacy Policy</a>.</li>
+              <li><strong>Corrections &amp; methodology:</strong> See our <a href="editorial-policy.html">Editorial Policy</a> and <a href="disclaimer.html">Disclaimer</a>.</li>
             </ul>
           </div>
         </div>
@@ -159,27 +164,27 @@
   <script>
     function handleContactSubmit(e) {
       e.preventDefault();
-      var btn = document.getElementById('btnSubmitContact');
-      var name = document.getElementById('contactName').value;
-      var email = document.getElementById('contactEmail').value;
+      var name = document.getElementById('contactName').value.trim();
+      var email = document.getElementById('contactEmail').value.trim();
       var subject = document.getElementById('contactSubject').value;
-      var message = document.getElementById('contactMessage').value;
+      var message = document.getElementById('contactMessage').value.trim();
 
-      btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Sending...</span>';
+      var mailSubject = '[' + subject + '] Message from ' + name;
+      var mailBody = 'Name: ' + name + '\nReply Email: ' + email + '\nCategory: ' + subject + '\n\nMessage:\n' + message;
+      var mailtoUrl = 'mailto:support@alltoolsinone.com?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailBody);
 
-      // Save to localStorage as backup record
       try {
         var existing = JSON.parse(localStorage.getItem('user_contact_submissions') || '[]');
         existing.push({ name: name, email: email, subject: subject, message: message, time: new Date().toISOString() });
         localStorage.setItem('user_contact_submissions', JSON.stringify(existing));
-      } catch(e){}
+      } catch (err) {}
 
-      setTimeout(function() {
-        btn.style.display = 'none';
-        document.getElementById('contactSuccessMsg').style.display = 'block';
-        document.getElementById('contactForm').reset();
-      }, 700);
+      var link = document.getElementById('directMailtoLink');
+      if (link) link.href = mailtoUrl;
+      document.getElementById('contactSuccessMsg').style.display = 'block';
+      try {
+        window.location.href = mailtoUrl;
+      } catch (err) {}
     }
   </script>
 </body>

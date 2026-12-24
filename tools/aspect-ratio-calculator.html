@@ -20,6 +20,10 @@
   <meta property="og:site_name" content="AllToolsInOne">
   <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
 
+  <!-- Google AdSense Verification & Official Script -->
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/tools.css?v=2.1">
@@ -77,6 +81,38 @@
     .ratio-preview-box { width: 100%; height: 260px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
     .ratio-shape { background: #3b82f6; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 14px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); transition: all 0.2s ease; }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I resize a 1920\u00d71080 image down without losing 16:9 shape?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select the 16:9 preset, enter your target Width (for example 1280 or 854), and read the proportional Height automatically without stretching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the generated CSS aspect-ratio rule do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Setting CSS `aspect-ratio` reserves exact box proportions in responsive web layouts before images load, eliminating layout jump."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why avoid odd pixel numbers when encoding H.264/MP4 video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hardware video encoders process 2\u00d72 chroma subsampling macroblocks\u2014keeping both width and height divisible by 2 (or 16) avoids green padding bars."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <div id="header-placeholder"></div>
@@ -155,6 +191,85 @@
           </div>
         </div>
       </div>
+    
+
+<section class="tool-guide-section">
+        <h2>How Pixel Aspect Ratio Scaling Prevents Image Stretching</h2>
+        <p>Resizing video exports, website hero banners, or social carousel assets incorrectly stretches faces and creates black letterbox bars. Mathematically, an aspect ratio expresses the simplified proportion <code>W : H</code> by dividing both sides by their Greatest Common Divisor (GCD). Updating either pixel dimension automatically computes the matching axis via <code>Height = round(Width × RatioH / RatioW)</code>.</p>
+        <h3>Common Screen &amp; Social Media Ratios</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Ratio</th><th>Primary Platforms</th><th>Standard Pixel Dimensions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>16 : 9</td><td>YouTube, HD TV, Presentation Decks</td><td>1920 × 1080 (FHD), 3840 × 2160 (4K)</td></tr>
+              <tr><td>9 : 16</td><td>YouTube Shorts, Instagram Reels, TikTok</td><td>1080 × 1920 Vertical HD</td></tr>
+              <tr><td>4 : 5</td><td>Instagram &amp; LinkedIn Portrait Feed Posts</td><td>1080 × 1350 (maximum vertical feed height)</td></tr>
+              <tr><td>1 : 1</td><td>Profile Avatars, Product Squares, UPSC Photo</td><td>1080 × 1080 or 350 × 350 px</td></tr>
+              <tr><td>21 : 9</td><td>Ultrawide Monitors &amp; Cinema Banners</td><td>2560 × 1080 or 3440 × 1440</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide-callout">
+          <strong>Modern CSS Tip:</strong> Copy the generated <code>aspect-ratio: W / H;</code> declaration straight into responsive image cards to prevent Cumulative Layout Shift (CLS) while external media loads. Need exact exam cropping? Pair with our <a href="/guides/image-sizing-exam-forms-guide.html">Exam &amp; Photo Sizing Guide</a>.
+        </div>
+      
+
+        <h3>Common Dimension Scaling Worked Examples</h3>
+        <ul>
+          <li><strong>Scaling Down 4K 16:9 for Fast Web Hero Images:</strong> Enter Width <code>3840</code> Height <code>2160</code> (<code>16:9</code>), then change target Width to <code>1280</code>—height solves cleanly to <code>720 px</code>, reducing uncompressed pixels by 89% while holding exact proportions.</li>
+          <li><strong>Preparing Instagram Portrait Carousels (4:5):</strong> Lock <code>4 : 5</code> ratio and set Width to <code>1080 px</code>; target Height sets cleanly to <code>1350 px</code>, capturing maximum vertical feed screen real estate without cropping top captions.</li>
+          <li><strong>Cropping Exam Forms Cleanly:</strong> Use <a href="/tools/image-resizer.html">Exam Image Resizer</a> alongside ratio math to prevent vertical head squishing when forms demand <code>3.5 × 4.5 cm</code>.</li>
+        </ul>
+      
+
+        <h3>Avoiding Letterboxing, Pillarboxing &amp; Responsive Image Distortion</h3>
+        <p>Putting a vertical 9:16 mobile reel onto a horizontal 16:9 monitor without matching framing adds thick black pillarbox bars covering nearly two-thirds of screen width, while forcing explicit HTML <code>width</code> and <code>height</code> tags to unmatched CSS ratios squishes faces awkwardly. Pairing exact computed dimensions from this tool with CSS <code>object-fit: cover</code> ensures product cards and hero thumbnails fill containers symmetrically on every screen size.</p>
+      
+
+        <p>Keep standard screen and mobile ratios synced cleanly across thumbnail artwork, responsive CSS containers, and social carousels so every headline and subject face stays properly framed across devices.</p>
+      </section>
+
+    
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gray-200, #e2e8f0);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy, #0f172a); margin-bottom: 8px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500, #64748b);">Everything you need to know about this client-side tool</p>
+        </div>
+        <div class="faq-list" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How do I resize a 1920×1080 image down without losing 16:9 shape?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Select the 16:9 preset, enter your target Width (for example 1280 or 854), and read the proportional Height automatically without stretching.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>What does the generated CSS aspect-ratio rule do?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Setting CSS `aspect-ratio` reserves exact box proportions in responsive web layouts before images load, eliminating layout jump.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Why avoid odd pixel numbers when encoding H.264/MP4 video?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Hardware video encoders process 2×2 chroma subsampling macroblocks—keeping both width and height divisible by 2 (or 16) avoids green padding bars.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 

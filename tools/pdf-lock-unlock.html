@@ -285,12 +285,32 @@
         </div>
       </section>
 
-    </div>
-  </main>
-
-  
-      <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
+<section class="tool-guide-section">
+        <h2>Password-Protecting Confidential PDFs vs. Removing Known Passwords</h2>
+        <p>Bank statements, Aadhaar e-PDF downloads, and salary slips routinely ship encrypted so intercepts remain unreadable, while portals demand decrypted PDFs before automated upload checks can inspect pages. Our client-side utility runs encryption and authorized decryption strictly inside browser memory—meaning neither your password nor sensitive financial PDF ever crosses remote servers.</p>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr><th>Operation Mode</th><th>Requires Original Password?</th><th>Practical Scenario</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Protect PDF (Encrypt)</td><td>You choose the new secret password</td><td>Securing Aadhaar scans, tax returns &amp; offer letters before email sharing</td></tr>
+              <tr><td>Unlock PDF (Decrypt)</td><td>Yes—authorized owner/open password required</td><td>Removing repetitive prompts on your own bank statements before portal upload</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Next step: shrink decrypted certificate bundles cleanly below portal KB caps in our <a href="/tools/pdf-compressor.html">PDF Compressor</a>.</p>
       
+
+        <h3>Common Bank Statement Password Patterns &amp; Decryption Rules</h3>
+        <ul>
+          <li><strong>Checking Official e-PDF Passwords:</strong> Indian bank statements, Mutual Fund CAS PDFs, and DigiLocker/Aadhaar downloads combine personal identifiers (such as first 4 letters of PAN/name in uppercase + <code>DDMMYYYY</code> birth date). Test unlocking locally first rather than uploading sensitive financial statements anywhere online.</li>
+          <li><strong>Never Unlock Documents Without Authorization:</strong> Authorized decryption strictly serves owners preparing personal tax/loan uploads cleanly; protected DRM documents cannot be cracked without the valid password.</li>
+        </ul>
+      </section>
+
+
+    
       <!-- FAQ Section for Google Rich Snippets & People Also Ask -->
       <section class="faq-section" style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
         <div class="faq-header" style="text-align: center; margin-bottom: 24px;">
@@ -395,6 +415,11 @@
         </div>
       </section>
 
+    </div>
+  </main>
+
+  
+      
   <div id="footer-placeholder"></div>
 
   <script src="../js/app.js?v=2.1" defer></script>
