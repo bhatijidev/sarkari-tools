@@ -212,14 +212,14 @@
     },
     {
       id: 'image-metadata-editor',
-      name: 'Image Metadata & Optical Color Studio',
-      description: 'View, edit, or strip EXIF & GPS metadata, normalize sRGB profiles, embed standard camera EXIF records, and apply optical film simulation',
+      name: 'Etsy Image Metadata & Optical Color Studio',
+      description: 'Clean EXIF & GPS tags, convert wide-gamut product shots to Etsy-safe sRGB, stamp shop copyright EXIF, and blend optical film texture privately',
       category: 'image',
       categoryLabel: 'Image Tools',
       icon: '📷',
       iconBg: 'image-tools',
       url: 'tools/image-metadata-editor.html',
-      keywords: ['image metadata', 'exif editor', 'delete exif', 'photo metadata', 'gps remover', 'camera exif', 'srgb color grading'],
+      keywords: ['etsy image metadata', 'etsy photo exif cleaner', 'etsy srgb converter', 'image metadata', 'exif editor', 'delete exif', 'photo metadata', 'gps remover', 'camera exif', 'etsy jewelry mockup'],
       badge: 'New'
     },
     {
