@@ -2645,8 +2645,16 @@
   }
 
 
-  /* ───────── MOST USED SIDEBAR + USAGE TRACKING ───────── */
+  /* ───────── RECENTLY VIEWED & MOST USED TRACKING ───────── */
   const MOST_USED_STORAGE_KEY = 'alltoolsinone_tool_usage_v1';
+  const RECENT_TOOLS_STORAGE_KEY = 'alltoolsinone_recent_tools_v1';
+  const STARTER_RECENT_IDS = [
+    'marketplace-profit-calculator',
+    'ecommerce-image-studio',
+    'image-metadata-editor',
+    'marketplace-listing-seo',
+    'pdf-compressor'
+  ];
   const CURATED_MOST_USED = [
     { id: 'marketplace-profit-calculator', sub: 'Meesho · Flipkart · Amazon · Etsy · eBay', badge: 'Top Seller', baseScore: 98 },
     { id: 'ecommerce-image-studio', sub: '2000×2000 White · 3:4 · 4:3 Batch ZIP', badge: 'Catalog Pro', baseScore: 95 },
@@ -2660,6 +2668,15 @@
     { id: 'barcode-generator', sub: 'EAN-13 · CODE128 · FNSKU Labels', badge: 'Warehouse', baseScore: 77 }
   ];
 
+  function resolveToolIdFromHref(href) {
+    if (!href) return null;
+    const clean = href.split('?')[0].split('#')[0];
+    const file = clean.split('/').pop();
+    if (!file) return null;
+    const matched = TOOLS.find(t => (t.url || '').split('/').pop() === file || t.id === file.replace('.html', ''));
+    return matched ? matched.id : null;
+  }
+
   function recordToolUsage(toolId) {
     if (!toolId) return;
     try {
@@ -2668,26 +2685,91 @@
       map[toolId] = (parseInt(map[toolId], 10) || 0) + 1;
       localStorage.setItem(MOST_USED_STORAGE_KEY, JSON.stringify(map));
     } catch (e) {}
+
+    try {
+      const rawRec = localStorage.getItem(RECENT_TOOLS_STORAGE_KEY);
+      let list = rawRec ? JSON.parse(rawRec) : [];
+      if (!Array.isArray(list)) list = [];
+      const existing = list.find(entry => entry && entry.id === toolId);
+      const nextVisits = existing ? ((parseInt(existing.visits, 10) || 1) + 1) : 1;
+      list = [{ id: toolId, ts: Date.now(), visits: nextVisits }]
+        .concat(list.filter(entry => entry && entry.id && entry.id !== toolId))
+        .slice(0, 20);
+      localStorage.setItem(RECENT_TOOLS_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
   }
 
-  function initMostUsedSidebar() {
-    // Track current tool page visit
-    if (window.location.pathname.includes('/tools/')) {
-      const currentFile = window.location.pathname.split('/').pop();
-      const matchedTool = TOOLS.find(t => t.url.endsWith(currentFile) || t.id === currentFile.replace('.html', ''));
-      if (matchedTool) recordToolUsage(matchedTool.id);
+  function formatRelativeTime(ts) {
+    if (!ts) return 'Recent';
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 60) return 'Just now';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}h ago`;
+    const diffDay = Math.floor(diffHr / 24);
+    return diffDay === 1 ? 'Yesterday' : `${diffDay}d ago`;
+  }
+
+  function renderHeroRecentlyViewed() {
+    const listEl = document.getElementById('heroRecentList');
+    if (!listEl) return;
+
+    const statusBadge = document.getElementById('heroRecentStatus');
+    const subEl = document.getElementById('heroRecentSub');
+    const clearBtn = document.getElementById('btnClearRecent');
+
+    let recentList = [];
+    try {
+      const raw = localStorage.getItem(RECENT_TOOLS_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        recentList = parsed.filter(item => item && item.id && TOOLS.some(t => t.id === item.id));
+      }
+    } catch (e) {}
+
+    const hasHistory = recentList.length > 0;
+    if (clearBtn) clearBtn.style.display = hasHistory ? 'inline-flex' : 'none';
+
+    if (hasHistory) {
+      if (statusBadge) statusBadge.textContent = `${recentList.length} Visited`;
+      if (subEl) subEl.textContent = 'Tools you recently opened (live order)';
+      listEl.innerHTML = recentList.slice(0, 5).map(entry => {
+        const tool = TOOLS.find(t => t.id === entry.id);
+        if (!tool) return '';
+        const rel = formatRelativeTime(entry.ts);
+        return `
+          <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
+            <span class="hero-recent-icon">${tool.icon || '🛠️'}</span>
+            <div class="hero-recent-meta">
+              <div class="hero-recent-name">${tool.name}</div>
+              <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}${entry.visits > 1 ? ` · ${entry.visits}×` : ''}</div>
+            </div>
+            <span class="hero-recent-time">${rel}</span>
+          </a>
+        `;
+      }).join('');
+    } else {
+      if (statusBadge) statusBadge.textContent = 'Quick Start';
+      if (subEl) subEl.textContent = 'Tools you visit appear here automatically';
+      listEl.innerHTML = STARTER_RECENT_IDS.map(id => {
+        const tool = TOOLS.find(t => t.id === id);
+        if (!tool) return '';
+        return `
+          <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
+            <span class="hero-recent-icon">${tool.icon || '🛠️'}</span>
+            <div class="hero-recent-meta">
+              <div class="hero-recent-name">${tool.name}</div>
+              <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}</div>
+            </div>
+            <span class="hero-recent-time starter">Starter</span>
+          </a>
+        `;
+      }).join('');
     }
+  }
 
-    // Track clicks on any tool card / link
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('a[href*="tools/"]');
-      if (!link) return;
-      const href = link.getAttribute('href') || '';
-      const file = href.split('/').pop().split('?')[0].split('#')[0];
-      const matched = TOOLS.find(t => t.url.endsWith(file) || t.id === file.replace('.html', ''));
-      if (matched) recordToolUsage(matched.id);
-    });
-
+  function renderMostUsedSidebar() {
     const mount = document.getElementById('mostUsedList');
     if (!mount) return;
 
@@ -2728,7 +2810,7 @@
       .slice(0, 10);
 
     mount.innerHTML = ranked.map((entry, idx) => `
-      <a href="${entry.tool.url}" class="most-used-item" aria-label="${entry.tool.name}">
+      <a href="${getToolUrl(entry.tool)}" class="most-used-item" aria-label="${entry.tool.name}">
         <span class="most-used-rank">${idx + 1}</span>
         <span class="most-used-icon">${entry.tool.icon || '🛠️'}</span>
         <div class="most-used-meta">
@@ -2738,6 +2820,46 @@
         <span class="most-used-count-badge">${entry.badge}</span>
       </a>
     `).join('');
+  }
+
+  function initMostUsedSidebar() {
+    // Track current tool or cyber-cafe page visit automatically
+    const path = window.location.pathname || '';
+    if (path.includes('/tools/') || path.endsWith('/cyber-cafe.html')) {
+      const matchedId = resolveToolIdFromHref(path);
+      if (matchedId) recordToolUsage(matchedId);
+    }
+
+    // Track clicks on any tool link across cards, Most Used, Recently Viewed & search results
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="tools/"], a[href*="cyber-cafe.html"]');
+      if (!link) return;
+      const matchedId = resolveToolIdFromHref(link.getAttribute('href') || '');
+      if (matchedId) {
+        recordToolUsage(matchedId);
+      }
+    });
+
+    const clearBtn = document.getElementById('btnClearRecent');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(RECENT_TOOLS_STORAGE_KEY); } catch (e) {}
+        renderHeroRecentlyViewed();
+      });
+    }
+
+    // Refresh widgets when returning via Back button (bfcache restore) or switching tabs
+    window.addEventListener('pageshow', () => {
+      renderHeroRecentlyViewed();
+      renderMostUsedSidebar();
+    });
+    window.addEventListener('focus', () => {
+      renderHeroRecentlyViewed();
+      renderMostUsedSidebar();
+    });
+
+    renderHeroRecentlyViewed();
+    renderMostUsedSidebar();
   }
 
   if (document.readyState === 'loading') {
