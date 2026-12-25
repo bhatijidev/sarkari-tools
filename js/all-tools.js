@@ -156,18 +156,55 @@
   }
 
   function setupEventListeners() {
-    // Search Input
+    // Search Input + Keyboard Arrow Navigation
+    let dirActiveIdx = -1;
+    const syncDirSelection = (nextIdx, shouldScroll) => {
+      const cards = Array.from(document.querySelectorAll('#directoryToolsContainer .directory-tool-card'));
+      if (!cards.length) { dirActiveIdx = -1; return; }
+      dirActiveIdx = nextIdx;
+      cards.forEach((c, idx) => {
+        const active = idx === dirActiveIdx;
+        c.classList.toggle('active', active);
+        if (active && shouldScroll) c.scrollIntoView({ block: 'nearest' });
+      });
+    };
+
     dirSearchInput?.addEventListener('input', (e) => {
       state.searchQuery = e.target.value.trim();
+      dirActiveIdx = -1;
       if (dirSearchClear) {
         dirSearchClear.style.display = state.searchQuery ? 'block' : 'none';
       }
       applyFiltersAndRender();
     });
 
+    dirSearchInput?.addEventListener('keydown', (e) => {
+      const cards = Array.from(document.querySelectorAll('#directoryToolsContainer .directory-tool-card'));
+      if (!cards.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = dirActiveIdx < cards.length - 1 ? dirActiveIdx + 1 : 0;
+        syncDirSelection(next, true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = dirActiveIdx > 0 ? dirActiveIdx - 1 : cards.length - 1;
+        syncDirSelection(prev, true);
+      } else if (e.key === 'Enter') {
+        const target = (dirActiveIdx >= 0 && cards[dirActiveIdx]) ? cards[dirActiveIdx] : cards[0];
+        if (target) {
+          e.preventDefault();
+          target.click();
+        }
+      } else if (e.key === 'Escape') {
+        dirActiveIdx = -1;
+        cards.forEach(c => c.classList.remove('active'));
+      }
+    });
+
     dirSearchClear?.addEventListener('click', () => {
       if (dirSearchInput) dirSearchInput.value = '';
       state.searchQuery = '';
+      dirActiveIdx = -1;
       dirSearchClear.style.display = 'none';
       applyFiltersAndRender();
       dirSearchInput?.focus();

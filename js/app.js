@@ -1623,7 +1623,7 @@
     }
 
     container.innerHTML = results.map(tool => `
-      <a href="${getToolUrl(tool)}" class="search-result-item">
+      <a href="${getToolUrl(tool)}" class="search-result-item" role="option" aria-selected="false">
         <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
           <div class="result-icon tool-card-icon ${tool.iconBg}">${tool.icon}</div>
           <div style="min-width: 0;">
@@ -1721,62 +1721,113 @@
 
   /* ───────── SEARCH INITIALIZATION ───────── */
   function initSearch() {
-    // Header search
-    const headerInput = document.getElementById('headerSearchInput');
-    const headerResults = document.getElementById('headerSearchResults');
-    
-    if (headerInput && headerResults) {
-      headerInput.addEventListener('input', (e) => {
-        const q = e.target.value.trim();
+    function setupKeyboardNav(inputEl, resultsEl) {
+      if (!inputEl || !resultsEl) return;
+      let activeIdx = -1;
+
+      const getItems = () => Array.from(resultsEl.querySelectorAll('.search-result-item'));
+
+      const updateSelection = (nextIdx, shouldScroll) => {
+        const items = getItems();
+        if (!items.length) {
+          activeIdx = -1;
+          return;
+        }
+        activeIdx = nextIdx;
+        items.forEach((item, idx) => {
+          const isSel = idx === activeIdx;
+          item.classList.toggle('active', isSel);
+          item.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          if (isSel && shouldScroll) {
+            item.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      };
+
+      const runSearch = () => {
+        const q = inputEl.value.trim();
+        activeIdx = -1;
         if (q.length > 0) {
-          renderSearchResults(searchTools(q), headerResults);
+          renderSearchResults(searchTools(q), resultsEl);
+          resultsEl.scrollTop = 0;
         } else {
-          headerResults.classList.remove('active');
+          resultsEl.classList.remove('active');
+        }
+      };
+
+      inputEl.setAttribute('role', 'combobox');
+      inputEl.setAttribute('aria-autocomplete', 'list');
+      resultsEl.setAttribute('role', 'listbox');
+
+      inputEl.addEventListener('input', runSearch);
+      inputEl.addEventListener('focus', () => {
+        if (inputEl.value.trim().length > 0) runSearch();
+      });
+
+      resultsEl.addEventListener('mousemove', (e) => {
+        const item = e.target.closest('.search-result-item');
+        if (!item) return;
+        const items = getItems();
+        const idx = items.indexOf(item);
+        if (idx !== -1 && idx !== activeIdx) {
+          updateSelection(idx, false);
+        }
+      });
+
+      inputEl.addEventListener('keydown', (e) => {
+        const items = getItems();
+        if (e.key === 'ArrowDown') {
+          if (!resultsEl.classList.contains('active') && inputEl.value.trim().length > 0) {
+            runSearch();
+          }
+          const currItems = getItems();
+          if (!currItems.length) return;
+          e.preventDefault();
+          const next = activeIdx < currItems.length - 1 ? activeIdx + 1 : 0;
+          updateSelection(next, true);
+        } else if (e.key === 'ArrowUp') {
+          if (!resultsEl.classList.contains('active') || !items.length) return;
+          e.preventDefault();
+          const prev = activeIdx > 0 ? activeIdx - 1 : items.length - 1;
+          updateSelection(prev, true);
+        } else if (e.key === 'Enter') {
+          if (!items.length || !resultsEl.classList.contains('active')) return;
+          const target = (activeIdx >= 0 && items[activeIdx]) ? items[activeIdx] : items[0];
+          if (target) {
+            e.preventDefault();
+            target.click();
+          }
+        } else if (e.key === 'Escape') {
+          if (resultsEl.classList.contains('active')) {
+            e.preventDefault();
+            resultsEl.classList.remove('active');
+            activeIdx = -1;
+          }
         }
       });
 
       document.addEventListener('click', (e) => {
-        if (!headerInput.contains(e.target) && !headerResults.contains(e.target)) {
-          headerResults.classList.remove('active');
+        if (!inputEl.contains(e.target) && !resultsEl.contains(e.target)) {
+          resultsEl.classList.remove('active');
+          activeIdx = -1;
         }
       });
     }
+
+    // Header search
+    const headerInput = document.getElementById('headerSearchInput');
+    const headerResults = document.getElementById('headerSearchResults');
+    setupKeyboardNav(headerInput, headerResults);
 
     // Hero search
     const heroInput = document.getElementById('heroSearchInput');
     const heroResults = document.getElementById('heroSearchResults');
-    
-    if (heroInput && heroResults) {
-      heroInput.addEventListener('input', (e) => {
-        const q = e.target.value.trim();
-        if (q.length > 0) {
-          renderSearchResults(searchTools(q), heroResults);
-        } else {
-          heroResults.classList.remove('active');
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!heroInput.contains(e.target) && !heroResults.contains(e.target)) {
-          heroResults.classList.remove('active');
-        }
-      });
-    }
+    setupKeyboardNav(heroInput, heroResults);
 
     // Mobile search
     const mobileInput = document.getElementById('mobileSearchInput');
     const mobileResults = document.getElementById('mobileSearchResults');
-    
-    if (mobileInput && mobileResults) {
-      mobileInput.addEventListener('input', (e) => {
-        const q = e.target.value.trim();
-        if (q.length > 0) {
-          renderSearchResults(searchTools(q), mobileResults);
-        } else {
-          mobileResults.classList.remove('active');
-        }
-      });
-    }
+    setupKeyboardNav(mobileInput, mobileResults);
 
     // Keyboard shortcut Ctrl+K
     document.addEventListener('keydown', (e) => {

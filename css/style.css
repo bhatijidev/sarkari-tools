@@ -365,7 +365,8 @@ body.home-page.scrolled-past-hero .header-search {
 
 .search-result-item:hover,
 .search-result-item.active {
-  background: #f8fafc;
+  background: #fff7ed;
+  box-shadow: inset 3px 0 0 var(--saffron);
   padding-left: 22px;
 }
 
@@ -403,7 +404,8 @@ body.home-page.scrolled-past-hero .header-search {
   padding-left: 8px;
 }
 
-.search-result-item:hover .result-arrow {
+.search-result-item:hover .result-arrow,
+.search-result-item.active .result-arrow {
   transform: translateX(4px);
   color: var(--saffron-dark);
 }
@@ -1716,6 +1718,7 @@ body.dark .search-result-item {
 body.dark .search-result-item:hover,
 body.dark .search-result-item.active {
   background: #1D2A40 !important;
+  box-shadow: inset 3px 0 0 var(--saffron);
 }
 
 body.dark .search-result-item .result-name {
@@ -1726,8 +1729,10 @@ body.dark .search-result-item .result-category {
   color: var(--saffron) !important;
 }
 
-body.dark .search-result-item .result-arrow {
-  color: #8E9CB5 !important;
+body.dark .search-result-item:hover .result-arrow,
+body.dark .search-result-item.active .result-arrow {
+  transform: translateX(4px);
+  color: var(--saffron) !important;
 }
 
 /* ───────── HERO SECTION (HOMEPAGE) ───────── */

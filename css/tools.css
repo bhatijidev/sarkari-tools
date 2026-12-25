@@ -3470,14 +3470,16 @@ body.dark .directory-tool-card {
   border-color: #24324B;
 }
 
-.directory-tool-card:hover {
+.directory-tool-card:hover,
+.directory-tool-card.active {
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
-  border-color: #c7d2fe;
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+  border-color: var(--saffron);
 }
 
-body.dark .directory-tool-card:hover {
-  border-color: #6366f1;
+body.dark .directory-tool-card:hover,
+body.dark .directory-tool-card.active {
+  border-color: var(--saffron);
   box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
 }
 
