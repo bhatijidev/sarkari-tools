@@ -7,6 +7,106 @@
 
   let snowAnimId = null;
 
+  /* ───────── CRISP VECTOR SVG ICON SYSTEM (ZERO EMOJI CLUTTER) ───────── */
+  const SVG_PATHS = {
+    shoppingBag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    wand: '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+    barcode: '<path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/>',
+    receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>',
+    fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    minimize: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+    film: '<rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    calculator: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    trendingUp: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    qrCode: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/>',
+    message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    gamepad: '<line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+    treePine: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/>',
+    snowflake: '<line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    refreshCw: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    mapPin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+    keyboard: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M8 12h.001"/><path d="M12 12h.001"/><path d="M16 12h.001"/><path d="M7 16h10"/>',
+    graduationCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
+  };
+
+  function getUiSvg(name, cls) {
+    const p = SVG_PATHS[name] || SVG_PATHS.wrench;
+    return `<svg class="ui-icon ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  }
+
+  function resolveToolIconKey(toolId, cat) {
+    const id = String(toolId || '').toLowerCase();
+    if (id.includes('santa') || id.includes('gift')) return 'gift';
+    if (id.includes('christmas-tree')) return 'treePine';
+    if (id.includes('wheel') || id.includes('game')) return 'gamepad';
+    if (id.includes('profit') || id.includes('roas') || id.includes('research') || id.includes('gst') || id.includes('emi') || id.includes('mortgage') || id.includes('paycheck') || id.includes('tip')) return 'trendingUp';
+    if (id.includes('ecommerce-image') || id.includes('studio') || id.includes('screenshot')) return 'camera';
+    if (id.includes('metadata') || id.includes('enhancer')) return 'wand';
+    if (id.includes('listing-seo') || id.includes('tag') || id.includes('utm')) return 'tag';
+    if (id.includes('bg-remover') || id.includes('crop') || id.includes('slicer')) return 'scissors';
+    if (id.includes('barcode')) return 'barcode';
+    if (id.includes('invoice')) return 'receipt';
+    if (id.includes('compress')) return 'minimize';
+    if (id.includes('pdf') || id.includes('policy') || id.includes('resume') || id.includes('biodata') || id.includes('letter')) return 'fileText';
+    if (id.includes('lock') || id.includes('password') || id.includes('hash') || id.includes('jwt') || id.includes('safety')) return 'lock';
+    if (id.includes('qr')) return 'qrCode';
+    if (id.includes('color') || id.includes('palette')) return 'palette';
+    if (id.includes('video') || id.includes('heic') || id.includes('webcam')) return 'film';
+    if (id.includes('voice') || id.includes('audio')) return 'music';
+    if (id.includes('tdee') || id.includes('age') || id.includes('sleep') || id.includes('attendance')) return 'calculator';
+    if (id.includes('gpa')) return 'graduationCap';
+    if (id.includes('typing') || id.includes('krutidev')) return 'keyboard';
+    if (id.includes('ssc') || id.includes('upsc') || id.includes('railway') || id.includes('police') || id.includes('exam') || id.includes('passport') || id.includes('photo-signature')) return 'award';
+    if (id.includes('whois') || id.includes('domain') || id.includes('time-zone') || id.includes('speed') || id.includes('serp')) return 'globe';
+    if (id.includes('code') || id.includes('json') || id.includes('regex') || id.includes('base64') || id.includes('url-html') || id.includes('css-') || id.includes('schema') || id.includes('robots')) return 'code';
+    if (id.includes('chat') || id.includes('tweet') || id.includes('whatsapp') || id.includes('instagram')) return 'message';
+    if (id.includes('image') || id.includes('aspect')) return 'image';
+
+    switch (cat) {
+      case 'ecommerce': return 'shoppingBag';
+      case 'games': case 'seasonal': return 'gamepad';
+      case 'pdf': return 'fileText';
+      case 'image': return 'image';
+      case 'video': return 'film';
+      case 'calculator': return 'calculator';
+      case 'exam': return 'award';
+      case 'seo': return 'globe';
+      case 'social': return 'share';
+      case 'document': return 'fileText';
+      case 'global': return 'globe';
+      case 'utility': return 'sliders';
+      default: return 'wrench';
+    }
+  }
+
+  function getToolIconSvg(toolId, cat) {
+    return getUiSvg(resolveToolIconKey(toolId, cat));
+  }
+
+  window.ALLTOOLSINONE_ICON = getUiSvg;
+  window.ALLTOOLSINONE_TOOL_SVG = getToolIconSvg;
+
   /* ───────── DYNAMIC SEASONAL THEME CONFIG ENGINE ───────── */
   // Change ONLY this config (or toggle in header) to switch themes across all 125+ pages!
   const SEASONAL_THEME_CONFIG = {
@@ -1713,7 +1813,7 @@
     container.innerHTML = results.map(tool => `
       <a href="${getToolUrl(tool)}" class="search-result-item" role="option" aria-selected="false">
         <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
-          <div class="result-icon tool-card-icon ${tool.iconBg}">${tool.icon}</div>
+          <div class="result-icon tool-card-icon ${tool.iconBg}">${getToolIconSvg(tool.id, tool.category)}</div>
           <div style="min-width: 0;">
             <div class="result-name">${tool.name}</div>
             <div class="result-category">${tool.categoryLabel}</div>
@@ -1978,12 +2078,13 @@
     });
     const labelEl = document.getElementById('regionDetectedLabel');
     if (labelEl) {
+      const pinSvg = getUiSvg('mapPin');
       if (activeReg === 'in') {
-        labelEl.innerHTML = '📍 Showing: <strong>🇮🇳 India Focus + E-Commerce &amp; Universal Tools</strong>';
+        labelEl.innerHTML = `${pinSvg} Showing: <strong>India Focus + E-Commerce &amp; Universal Tools</strong>`;
       } else if (activeReg === 'global') {
-        labelEl.innerHTML = '📍 Showing: <strong>🌍 Global / US Focus + E-Commerce &amp; Universal Tools</strong>';
+        labelEl.innerHTML = `${pinSvg} Showing: <strong>Global / US Focus + E-Commerce &amp; Universal Tools</strong>`;
       } else {
-        labelEl.innerHTML = '📍 Showing: <strong>🛒 E-Commerce &amp; Sellers First + All Tools</strong>';
+        labelEl.innerHTML = `${pinSvg} Showing: <strong>E-Commerce &amp; Sellers First + All Tools</strong>`;
       }
     }
 
@@ -2502,6 +2603,9 @@
     // Dynamic Seasonal Theme UI, Snowfall, Lights & Holiday Arcade
     initSeasonalThemeSystem();
 
+    // Upgrade static emojis in cards/pills/headers to crisp SVG icons
+    upgradeDomIconsToSvg();
+
     // Initialize all modules
     initHeaderScroll();
     initMobileMenu();
@@ -2758,7 +2862,7 @@
       return `
         <a href="${hrefUrl}" class="related-tool-card">
           <div class="related-tool-card-top">
-            <div class="related-tool-card-icon">${tool.icon || '🛠️'}</div>
+            <div class="related-tool-card-icon">${getToolIconSvg(tool.id, tool.category)}</div>
             <div class="related-tool-card-title">${tool.name}</div>
           </div>
           <p class="related-tool-card-desc">${tool.description}</p>
@@ -2774,12 +2878,12 @@
       <div class="related-tools-header">
         <div>
           <h3 class="related-tools-heading">
-            <span>⚡</span> <span>Related ${categoryLabel ? categoryLabel + ' ' : ''}Suggestions</span>
+            ${getUiSvg('zap')} <span>Related ${categoryLabel ? categoryLabel + ' ' : ''}Suggestions</span>
           </h3>
           <p class="related-tools-sub">Dynamically matched from the same category — refreshes with new picks on each visit</p>
         </div>
         <div class="related-tools-actions">
-          <button type="button" class="btn-refresh-related" id="btnRefreshRelated" title="Show different tools in this category">🔄 Shuffle Suggestions</button>
+          <button type="button" class="btn-refresh-related" id="btnRefreshRelated" title="Show different tools in this category">${getUiSvg('refreshCw')} Shuffle Suggestions</button>
           <a href="/tools.html${toolsList[0]?.category ? `?category=${toolsList[0].category}` : ''}" class="related-explore-link">Explore All &rarr;</a>
         </div>
       </div>
@@ -2918,16 +3022,21 @@
     const hasHistory = recentList.length > 0;
     if (clearBtn) clearBtn.style.display = hasHistory ? 'inline-flex' : 'none';
 
+    const footerAllLink = document.querySelector('.hero-recent-footer a[href*="tools.html"]');
+    if (footerAllLink) footerAllLink.textContent = `Browse All ${TOOLS.length}+ →`;
+    const mostUsedFooterLink = document.querySelector('.most-used-footer a[href*="tools.html"]');
+    if (mostUsedFooterLink) mostUsedFooterLink.textContent = `All ${TOOLS.length}+ Tools →`;
+
     if (hasHistory) {
       if (statusBadge) statusBadge.textContent = `${recentList.length} Visited`;
-      if (subEl) subEl.textContent = 'Tools you recently opened (live order)';
+      if (subEl) subEl.textContent = 'Recently opened on your browser';
       listEl.innerHTML = recentList.slice(0, 5).map(entry => {
         const tool = TOOLS.find(t => t.id === entry.id);
         if (!tool) return '';
         const rel = formatRelativeTime(entry.ts);
         return `
           <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
-            <span class="hero-recent-icon">${tool.icon || '🛠️'}</span>
+            <span class="hero-recent-icon">${getToolIconSvg(tool.id, tool.category)}</span>
             <div class="hero-recent-meta">
               <div class="hero-recent-name">${tool.name}</div>
               <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}${entry.visits > 1 ? ` · ${entry.visits}×` : ''}</div>
@@ -2938,18 +3047,18 @@
       }).join('');
     } else {
       if (statusBadge) statusBadge.textContent = 'Quick Start';
-      if (subEl) subEl.textContent = 'Tools you visit appear here automatically';
+      if (subEl) subEl.textContent = 'Jump back into your latest tools';
       listEl.innerHTML = STARTER_RECENT_IDS.map(id => {
         const tool = TOOLS.find(t => t.id === id);
         if (!tool) return '';
         return `
           <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
-            <span class="hero-recent-icon">${tool.icon || '🛠️'}</span>
+            <span class="hero-recent-icon">${getToolIconSvg(tool.id, tool.category)}</span>
             <div class="hero-recent-meta">
               <div class="hero-recent-name">${tool.name}</div>
               <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}</div>
             </div>
-            <span class="hero-recent-time starter">Starter</span>
+            <span class="hero-recent-time">→</span>
           </a>
         `;
       }).join('');
@@ -2999,7 +3108,7 @@
     mount.innerHTML = ranked.map((entry, idx) => `
       <a href="${getToolUrl(entry.tool)}" class="most-used-item" aria-label="${entry.tool.name}">
         <span class="most-used-rank">${idx + 1}</span>
-        <span class="most-used-icon">${entry.tool.icon || '🛠️'}</span>
+        <span class="most-used-icon">${getToolIconSvg(entry.tool.id, entry.tool.category)}</span>
         <div class="most-used-meta">
           <div class="most-used-name">${entry.tool.name}</div>
           <div class="most-used-cat">${entry.sub}</div>
@@ -3115,18 +3224,24 @@
 
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
-        const isDark = document.documentElement.classList.contains('dark');
-        flakes.forEach(f => {
+        const isNightSky = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-seasonal') === 'christmas';
+        flakes.forEach((f, idx) => {
           f.sway += dt * 1.4;
           f.y += f.vy * dt;
           f.x += (f.vx + Math.sin(f.sway) * 14) * dt;
           if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
           if (f.x < -8) f.x = W + 8;
           if (f.x > W + 8) f.x = -8;
-          ctx.fillStyle = isDark ? `rgba(255, 255, 255, ${f.alpha})` : `rgba(186, 230, 253, ${Math.min(0.95, f.alpha + 0.12)})`;
+          ctx.fillStyle = isNightSky ? `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.1)})` : `rgba(148, 163, 184, ${f.alpha})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
+          if (isNightSky && idx % 6 === 0) {
+            ctx.fillStyle = `rgba(186, 230, 253, ${Math.max(0.2, f.alpha - 0.15)})`;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
         });
       }
       snowAnimId = requestAnimationFrame(tick);
@@ -3138,11 +3253,13 @@
     const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: 180, width: 40, height: 20 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const icons = ['🎁', '❄️', '🌟', '🔔', '🎅', '🎄'];
+    const burstKeys = ['gift', 'snowflake', 'sparkles', 'treePine'];
+    const burstColors = ['#ef4444', '#e0f2fe', '#fbbf24', '#22c55e'];
     for (let i = 0; i < 16; i++) {
       const sp = document.createElement('span');
       sp.className = 'cheer-sparkle';
-      sp.textContent = icons[i % icons.length];
+      sp.innerHTML = getUiSvg(burstKeys[i % burstKeys.length]);
+      sp.style.color = burstColors[i % burstColors.length];
       sp.style.left = `${cx}px`;
       sp.style.top = `${cy}px`;
       sp.style.setProperty('--tx', `${Math.round((Math.random() - 0.5) * 260)}px`);
@@ -3150,7 +3267,7 @@
       document.body.appendChild(sp);
       setTimeout(() => sp.remove(), 1450);
     }
-    if (window.showToast) window.showToast('🎅 Ho Ho Ho! Wishing you a Merry Christmas & Happy Holidays!', 'success', 3200);
+    if (window.showToast) window.showToast('Happy Holidays! Wishing you a Merry Christmas from AllToolsInOne.', 'success', 3200);
   }
 
   function syncChristmasLights(enable) {
@@ -3170,29 +3287,160 @@
     }
   }
 
+  function buildHeroWinterSceneSvg() {
+    // ViewBox matches ~1440x740 Hero proportion so Moon, Flying Santa, Trees & Snowman frame cleanly without edge clipping
+    return `
+      <svg class="hero-winter-svg" viewBox="0 0 1440 740" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="xmasMoonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#198754"/>
+            <stop offset="100%" stop-color="#0b3b24"/>
+          </linearGradient>
+          <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#14532d"/>
+          </linearGradient>
+          <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#091122" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="snowHillFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.22"/>
+            <stop offset="35%" stop-color="#cbd5e1" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#060913" stop-opacity="0.99"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Glowing Full Arctic Moon & Sky Stars -->
+        <circle cx="155" cy="145" r="95" fill="url(#xmasMoonGlow)"/>
+        <circle cx="155" cy="145" r="36" fill="#fef08a" opacity="0.95"/>
+        <circle cx="142" cy="134" r="7" fill="#fde047" opacity="0.4"/>
+        <g fill="#ffffff" opacity="0.82">
+          <circle cx="85" cy="74" r="1.8"/><circle cx="112" cy="212" r="1.4"/><circle cx="290" cy="88" r="2.2"/>
+          <circle cx="380" cy="122" r="1.5"/><circle cx="495" cy="66" r="1.9"/><circle cx="635" cy="82" r="1.5"/>
+          <circle cx="820" cy="74" r="2"/><circle cx="945" cy="108" r="1.6"/><circle cx="1090" cy="72" r="2.2"/>
+          <circle cx="1220" cy="128" r="1.7"/><circle cx="1355" cy="84" r="2"/><circle cx="1395" cy="185" r="1.5"/>
+        </g>
+
+        <!-- Vector Santa Sleigh & Flying Reindeer across Night Sky -->
+        <g class="santa-scene-flight" opacity="0.92">
+          <g transform="translate(152,64)" fill="#e2e8f0">
+            <ellipse cx="14" cy="14" rx="13" ry="6"/>
+            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
+            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+            <circle cx="35" cy="6" r="2.6" fill="#ef4444"/>
+            <path d="M5 18 L1 26 M11 18 L14 26 M20 18 L24 26" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(98,68)" fill="#e2e8f0">
+            <ellipse cx="14" cy="14" rx="13" ry="6"/>
+            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
+            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+            <path d="M5 18 L1 26 M11 18 L14 26 M20 18 L24 26" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <path d="M74 80 Q118 85 174 76" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>
+          <g transform="translate(12,62)">
+            <path d="M6 26 Q32 30 56 26 Q66 24 64 16" stroke="#fbbf24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M12 22 L54 22 Q58 10 46 10 L18 12 Q8 12 12 22 Z" fill="#dc2626"/>
+            <circle cx="24" cy="7" r="6" fill="#dc2626"/>
+            <circle cx="24" cy="2" r="4" fill="#fde68a"/>
+            <path d="M21 0 L24 -6 L28 0 Z" fill="#ef4444"/>
+            <circle cx="38" cy="10" r="7" fill="#16a34a"/>
+          </g>
+        </g>
+
+        <!-- Distant Snowy Hills -->
+        <path d="M0 610 Q260 540 540 595 T1080 578 T1440 590 L1440 740 L0 740 Z" fill="url(#snowHillBack)"/>
+        <path d="M0 648 Q340 596 760 638 T1440 622 L1440 740 L0 740 Z" fill="url(#snowHillFront)"/>
+
+        <!-- Left Large Decorated Christmas Tree -->
+        <g transform="translate(34, 385)">
+          <rect x="68" y="246" width="24" height="44" rx="3" fill="#78350f"/>
+          <polygon points="80,26 16,126 144,126" fill="url(#pineMid)"/>
+          <polygon points="80,84 2,188 158,188" fill="url(#pineDark)"/>
+          <polygon points="80,146 -12,250 172,250" fill="url(#pineMid)"/>
+          <path d="M38 106 Q80 124 122 106" stroke="#fbbf24" stroke-width="2.6" fill="none" opacity="0.9"/>
+          <path d="M20 168 Q80 190 140 168" stroke="#fbbf24" stroke-width="2.8" fill="none" opacity="0.9"/>
+          <path d="M6 228 Q80 250 154 228" stroke="#fbbf24" stroke-width="3" fill="none" opacity="0.9"/>
+          <polygon points="80,2 85,17 101,17 88,26 93,41 80,32 67,41 72,26 59,17 75,17" fill="#fde047"/>
+          <circle cx="58" cy="100" r="5.5" fill="#ef4444"/><circle cx="100" cy="105" r="5.5" fill="#38bdf8"/>
+          <circle cx="44" cy="162" r="6" fill="#fde047"/><circle cx="80" cy="176" r="5.5" fill="#ef4444"/><circle cx="116" cy="164" r="6" fill="#38bdf8"/>
+          <circle cx="30" cy="224" r="6.5" fill="#38bdf8"/><circle cx="64" cy="234" r="6.5" fill="#ef4444"/><circle cx="104" cy="232" r="6.5" fill="#fde047"/><circle cx="136" cy="222" r="6" fill="#ef4444"/>
+          <rect x="24" y="268" width="30" height="24" rx="3" fill="#dc2626"/><rect x="37" y="268" width="5" height="24" fill="#fde047"/>
+          <rect x="108" y="271" width="26" height="21" rx="3" fill="#2563eb"/><rect x="119" y="271" width="4" height="21" fill="#fde047"/>
+        </g>
+
+        <!-- Cozy Vector Snowman beside Left Christmas Tree -->
+        <g transform="translate(212, 560)">
+          <ellipse cx="42" cy="126" rx="38" ry="9" fill="#060913" opacity="0.45"/>
+          <circle cx="42" cy="92" r="32" fill="#e2e8f0"/>
+          <circle cx="42" cy="52" r="22" fill="#f1f5f9"/>
+          <circle cx="42" cy="20" r="15" fill="#ffffff"/>
+          <rect x="24" y="0" width="36" height="5" rx="2" fill="#0f172a"/>
+          <rect x="30" y="-19" width="24" height="20" rx="2" fill="#0f172a"/>
+          <rect x="30" y="-4" width="24" height="4" fill="#dc2626"/>
+          <rect x="26" y="33" width="32" height="8" rx="3" fill="#dc2626"/>
+          <path d="M48 37 L59 56 L49 58 Z" fill="#b91c1c"/>
+          <circle cx="36" cy="16" r="2.2" fill="#0f172a"/><circle cx="48" cy="16" r="2.2" fill="#0f172a"/>
+          <polygon points="42,19 54,22 42,24" fill="#f97316"/>
+          <circle cx="42" cy="48" r="2.4" fill="#0f172a"/><circle cx="42" cy="58" r="2.4" fill="#0f172a"/>
+          <path d="M20 52 L2 40 M64 52 L82 38" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- Secondary Pine Tree tucked softly bottom-right behind Dock edge -->
+        <g transform="translate(1285, 470)" opacity="0.9">
+          <rect x="52" y="176" width="18" height="32" rx="2" fill="#78350f"/>
+          <polygon points="61,20 12,102 110,102" fill="url(#pineMid)"/>
+          <polygon points="61,66 2,148 120,148" fill="url(#pineDark)"/>
+          <polygon points="61,112 -8,182 130,182" fill="url(#pineMid)"/>
+          <polygon points="61,2 65,13 77,13 67,20 71,31 61,24 51,31 55,20 45,13 57,13" fill="#fde047"/>
+          <circle cx="46" cy="84" r="4.5" fill="#fde047"/><circle cx="78" cy="88" r="4.5" fill="#ef4444"/>
+          <circle cx="34" cy="134" r="5" fill="#38bdf8"/><circle cx="74" cy="138" r="5" fill="#fde047"/>
+          <circle cx="26" cy="168" r="5" fill="#ef4444"/><circle cx="66" cy="172" r="5" fill="#38bdf8"/><circle cx="96" cy="168" r="4.5" fill="#fde047"/>
+        </g>
+      </svg>
+    `;
+  }
+
   function syncSeasonalHomepageContent(themeId) {
     const isXmas = themeId === 'christmas';
+    const heroSec = document.querySelector('section.hero');
     const heroContent = document.querySelector('.hero .hero-content');
-    let heroBanner = document.getElementById('seasonalHeroBanner');
 
+    // Mount / Remove Full Vector Winter Scene Artwork inside Hero
+    let sceneEl = document.getElementById('heroWinterScene');
+    if (isXmas && heroSec) {
+      if (!sceneEl) {
+        sceneEl = document.createElement('div');
+        sceneEl.id = 'heroWinterScene';
+        sceneEl.className = 'hero-winter-scene';
+        sceneEl.innerHTML = buildHeroWinterSceneSvg();
+        heroSec.insertBefore(sceneEl, heroSec.firstChild);
+      }
+    } else if (sceneEl) {
+      sceneEl.remove();
+    }
+
+    // Mount / Remove Glassmorphic Holiday Arcade Bar inside Hero
+    let heroBanner = document.getElementById('seasonalHeroBanner');
     if (isXmas && heroContent) {
       if (!heroBanner) {
         heroBanner = document.createElement('div');
         heroBanner.id = 'seasonalHeroBanner';
         heroBanner.className = 'seasonal-hero-banner';
         heroBanner.innerHTML = `
-          <div class="santa-fly-track" aria-hidden="true">
-            <span class="santa-sleigh-runner">🦌🦌🛷🎅🎁✨ Delivering Free Tools &amp; Holiday Cheer ✨</span>
-          </div>
           <div class="seasonal-arcade-row">
             <div class="seasonal-arcade-copy">
-              <strong>🎄 Merry Christmas! Play Santa’s Holiday Arcade</strong>
-              Catch falling gifts, drop presents down chimneys, decorate pine trees &amp; enjoy snowfall
+              <strong>${getUiSvg('sparkles')} Holiday Arcade &amp; Winter Theme Active</strong>
+              Play Santa Gift Dash, decorate a custom Christmas tree card, or switch theme anytime in header
             </div>
             <div class="seasonal-arcade-actions">
-              <a href="/tools/santa-gift-dash.html" class="seasonal-play-btn primary">🎅 Play Gift Dash</a>
-              <a href="/tools/christmas-tree-arcade.html" class="seasonal-play-btn">🎄 Tree &amp; Memory Game</a>
-              <button type="button" id="btnSantaCheer" class="seasonal-play-btn">🎁 Drop Cheer</button>
+              <a href="/tools/santa-gift-dash.html" class="seasonal-play-btn primary">${getUiSvg('gift')} Play Gift Dash</a>
+              <a href="/tools/christmas-tree-arcade.html" class="seasonal-play-btn">${getUiSvg('treePine')} Tree &amp; Memory</a>
+              <button type="button" id="btnSantaCheer" class="seasonal-play-btn">${getUiSvg('snowflake')} Snow Cheer</button>
             </div>
           </div>
         `;
@@ -3222,10 +3470,10 @@
         seasonalSec.innerHTML = `
           <div class="category-header">
             <div class="category-header-main">
-              <div class="category-header-icon" style="background:linear-gradient(135deg,#dc2626,#15803d);color:#fff;">🎅</div>
+              <div class="category-header-icon" style="background:linear-gradient(135deg,#dc2626,#15803d);color:#fff;">${getUiSvg('gift')}</div>
               <div>
-                <h2 class="category-heading">🎄 Christmas Wonderland &amp; Interactive Holiday Games</h2>
-                <p class="category-subheading">Dynamic Christmas special: steer Santa’s sleigh, decorate your tree &amp; spin Secret Santa giveaways (toggle theme anytime in header)</p>
+                <h2 class="category-heading">Christmas Wonderland &amp; Interactive Holiday Games</h2>
+                <p class="category-subheading">Dynamic Christmas special: steer Santa’s sleigh, decorate pine trees &amp; spin Secret Santa draws (switch theme anytime in header)</p>
               </div>
             </div>
             <div class="category-header-meta">
@@ -3236,28 +3484,28 @@
           <div class="tools-grid visible">
             <a href="tools/santa-gift-dash.html" class="tool-card" aria-label="Santa Rooftop Gift Dash Game" data-category="seasonal">
               <span class="tool-card-badge" style="background:#dc2626;color:#fff;">Christmas Game</span>
-              <div class="tool-card-icon social-tools">🎅</div>
+              <div class="tool-card-icon social-tools">${getToolIconSvg('santa-gift-dash', 'games')}</div>
               <h3>Santa’s Rooftop Gift Dash &amp; Chimney Dropper</h3>
               <p>Catch falling wrapped gifts, gold stars &amp; cookies with Santa’s sleigh or drop parcels down glowing village chimneys!</p>
               <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="tools/christmas-tree-arcade.html" class="tool-card" aria-label="Christmas Tree Decorator and Memory Game" data-category="seasonal">
               <span class="tool-card-badge" style="background:#15803d;color:#fff;">3-in-1 Arcade</span>
-              <div class="tool-card-icon calc-tools">🎄</div>
+              <div class="tool-card-icon calc-tools">${getToolIconSvg('christmas-tree-arcade', 'games')}</div>
               <h3>Christmas Tree Decorator, Memory Match &amp; Snowball Pop</h3>
               <p>Match 3D holiday memory cards, decorate an illuminated tree &amp; export Greeting Card PNGs, plus 30s Snowball Target Pop</p>
               <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="tools/wheel-of-names.html" class="tool-card" aria-label="Secret Santa Wheel of Names" data-category="seasonal">
               <span class="tool-card-badge">Secret Santa</span>
-              <div class="tool-card-icon social-tools">🎡</div>
+              <div class="tool-card-icon social-tools">${getToolIconSvg('wheel-of-names', 'social')}</div>
               <h3>Secret Santa Wheel Spinner &amp; Gift Picker</h3>
               <p>Spin the festive prize wheel for office Secret Santa pairings, Christmas party giveaways &amp; random family draws</p>
               <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="tools/image-metadata-editor.html" class="tool-card" aria-label="Etsy Holiday Print Metadata Studio" data-category="seasonal">
               <span class="tool-card-badge" style="background:#059669;color:#fff;">Etsy Holiday</span>
-              <div class="tool-card-icon ecommerce-tools">🪄</div>
+              <div class="tool-card-icon ecommerce-tools">${getToolIconSvg('image-metadata-editor', 'ecommerce')}</div>
               <h3>Etsy Holiday Photo &amp; Greeting Print Studio</h3>
               <p>Prep sRGB Christmas cards, wall-art printables &amp; gift photos cleanly for Etsy listings with zero GPS metadata</p>
               <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -3271,7 +3519,7 @@
         seasonalPill.href = '#cat-seasonal';
         seasonalPill.className = 'cat-nav-pill';
         seasonalPill.dataset.filter = 'seasonal';
-        seasonalPill.innerHTML = `<span class="cat-nav-icon">🎄</span><span class="cat-nav-label">Christmas Fun</span><span class="cat-nav-count">4</span>`;
+        seasonalPill.innerHTML = `<span class="cat-nav-icon">${getUiSvg('treePine')}</span><span class="cat-nav-label">Christmas Fun</span><span class="cat-nav-count">4</span>`;
         const allPill = navScroll.querySelector('.cat-nav-pill[data-filter="all"]');
         if (allPill) allPill.insertAdjacentElement('afterend', seasonalPill);
         else navScroll.prepend(seasonalPill);
@@ -3295,8 +3543,8 @@
     const themeBtn = document.getElementById('seasonalThemeBtn');
     if (themeBtn) {
       themeBtn.innerHTML = validId === 'christmas'
-        ? `<span>🎄</span><span class="seasonal-ctrl-label">Christmas</span>`
-        : `<span>✨</span><span class="seasonal-ctrl-label">Classic</span>`;
+        ? `${getUiSvg('treePine')}<span class="seasonal-ctrl-label">Christmas</span>`
+        : `${getUiSvg('sparkles')}<span class="seasonal-ctrl-label">Classic</span>`;
       themeBtn.title = validId === 'christmas' ? 'Switch to Classic theme' : 'Enable Christmas Holiday theme';
     }
 
@@ -3305,7 +3553,7 @@
       snowBtn.style.display = themeObj.hasSnow ? 'inline-flex' : 'none';
       const on = isSnowEnabled();
       snowBtn.classList.toggle('off', !on);
-      snowBtn.innerHTML = on ? `<span>❄️</span>` : `<span>🌨️</span>`;
+      snowBtn.innerHTML = getUiSvg('snowflake');
       snowBtn.title = on ? 'Pause Snowfall' : 'Enable Snowfall';
     }
 
@@ -3324,8 +3572,8 @@
       wrap.id = 'seasonalHeaderControls';
       wrap.className = 'seasonal-header-controls';
       wrap.innerHTML = `
-        <button type="button" id="seasonalSnowBtn" class="seasonal-ctrl-btn seasonal-snow-btn" aria-label="Toggle snowfall">❄️</button>
-        <button type="button" id="seasonalThemeBtn" class="seasonal-ctrl-btn" aria-label="Switch site seasonal theme">🎄 <span class="seasonal-ctrl-label">Christmas</span></button>
+        <button type="button" id="seasonalSnowBtn" class="seasonal-ctrl-btn seasonal-snow-btn" aria-label="Toggle snowfall">${getUiSvg('snowflake')}</button>
+        <button type="button" id="seasonalThemeBtn" class="seasonal-ctrl-btn" aria-label="Switch site seasonal theme">${getUiSvg('treePine')} <span class="seasonal-ctrl-label">Christmas</span></button>
       `;
       themeBtnEl.parentNode.insertBefore(wrap, themeBtnEl);
 
@@ -3335,7 +3583,7 @@
         try { localStorage.setItem(SEASONAL_THEME_CONFIG.storageThemeKey, next); } catch (e) {}
         applySeasonalTheme(next);
         if (window.showToast) {
-          window.showToast(next === 'christmas' ? '🎄 Christmas Wonderland Theme Activated!' : '✨ Classic AllToolsInOne Theme Restored!', 'success', 2400);
+          window.showToast(next === 'christmas' ? 'Christmas Winter Night Theme Activated!' : 'Classic Theme Restored!', 'success', 2400);
         }
       });
 
@@ -3354,6 +3602,67 @@
     };
 
     applySeasonalTheme(resolveActiveSeasonalTheme());
+  }
+
+  function upgradeDomIconsToSvg() {
+    // 1. Replace raw emojis on all static .tool-card and .directory-tool-card boxes
+    document.querySelectorAll('.tool-card[href], .directory-tool-card[href]').forEach(card => {
+      const iconBox = card.querySelector('.tool-card-icon, .dir-card-icon');
+      if (!iconBox || iconBox.querySelector('svg')) return;
+      const href = card.getAttribute('href') || '';
+      const file = href.split('/').pop().split('?')[0];
+      const matched = TOOLS.find(t => (t.url || '').split('/').pop() === file || t.id === file.replace('.html', ''));
+      const cat = card.dataset.category || (matched ? matched.category : 'utility');
+      const id = matched ? matched.id : file.replace('.html', '');
+      iconBox.innerHTML = getToolIconSvg(id, cat);
+    });
+
+    // 2. Replace category section header icons
+    document.querySelectorAll('.category-section').forEach(sec => {
+      const hdrIcon = sec.querySelector('.category-header-icon');
+      if (!hdrIcon || hdrIcon.querySelector('svg')) return;
+      const cat = sec.dataset.category || sec.id.replace('cat-', '');
+      const key = cat === 'new' ? 'flame' : (cat === 'seasonal' ? 'treePine' : resolveToolIconKey('', cat));
+      hdrIcon.innerHTML = getUiSvg(key);
+    });
+
+    // 3. Replace category nav pill icons
+    const pillKeyMap = {
+      all: 'sparkles', seasonal: 'treePine', ecommerce: 'shoppingBag', new: 'flame',
+      global: 'globe', pdf: 'fileText', image: 'image', india: 'award',
+      video: 'film', seo: 'trendingUp', social: 'share', calculator: 'calculator',
+      document: 'fileText', utility: 'sliders', exam: 'keyboard'
+    };
+    document.querySelectorAll('.cat-nav-pill[data-filter]').forEach(pill => {
+      const iconEl = pill.querySelector('.cat-nav-icon');
+      if (!iconEl || iconEl.querySelector('svg')) return;
+      const k = pillKeyMap[pill.dataset.filter] || 'wrench';
+      iconEl.innerHTML = getUiSvg(k);
+    });
+
+    // 4. Replace region switcher pill emojis
+    document.querySelectorAll('#regionSwitcherBar .region-pill').forEach(btn => {
+      if (btn.querySelector('svg') || btn.querySelector('.region-flag-tag')) return;
+      if (btn.dataset.regionBtn === 'all') btn.innerHTML = `${getUiSvg('sparkles')} Show All`;
+      else if (btn.dataset.orderBtn === 'ecommerce-first') btn.innerHTML = `${getUiSvg('shoppingBag')} E-Commerce First`;
+      else if (btn.dataset.orderBtn === 'pdf-first') btn.innerHTML = `${getUiSvg('fileText')} PDF &amp; Photo First`;
+      else if (btn.dataset.regionBtn === 'global') btn.innerHTML = `${getUiSvg('globe')} Global / US`;
+      else if (btn.dataset.regionBtn === 'in') btn.innerHTML = `<span class="region-flag-tag">IN</span> India Focus`;
+    });
+
+    // 5. Replace Hero Recently Viewed & Most Used section title emojis
+    const recentTitle = document.querySelector('#heroRecentlyUsed .hero-recent-title');
+    if (recentTitle && !recentTitle.querySelector('svg')) {
+      recentTitle.innerHTML = `${getUiSvg('clock')} <span>Recently Viewed</span>`;
+    }
+    const recentMostLink = document.querySelector('.hero-recent-footer a[href="#mostUsedSidebar"]');
+    if (recentMostLink && !recentMostLink.querySelector('svg')) {
+      recentMostLink.innerHTML = `${getUiSvg('flame')} Most Used`;
+    }
+    const mostUsedTitle = document.querySelector('#mostUsedSidebar .most-used-title');
+    if (mostUsedTitle && !mostUsedTitle.querySelector('svg')) {
+      mostUsedTitle.innerHTML = `${getUiSvg('flame')} <span>Most Used Tools</span>`;
+    }
   }
 
   if (document.readyState === 'loading') {

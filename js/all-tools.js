@@ -589,10 +589,11 @@
           ? `<span class="dir-card-badge ${tool.badge.toLowerCase().includes('popular') ? 'badge-popular' : 'badge-new'}">${tool.badge}</span>`
           : '';
 
+        const iconHtml = window.ALLTOOLSINONE_TOOL_SVG ? window.ALLTOOLSINONE_TOOL_SVG(tool.id, tool.category) : (tool.icon || '');
         return `
           <a href="${url}" class="directory-list-item" aria-label="${tool.name}">
             <div class="dir-list-left">
-              <div class="dir-card-icon ${tool.iconBg}">${tool.icon}</div>
+              <div class="dir-card-icon ${tool.iconBg}">${iconHtml}</div>
               <div class="dir-list-info">
                 <div class="dir-list-name-row">
                   <span class="dir-list-name">${tool.name}</span>
@@ -617,11 +618,12 @@
           ? `<span class="dir-card-badge ${tool.badge.toLowerCase().includes('popular') ? 'badge-popular' : 'badge-new'}">${tool.badge}</span>`
           : '';
 
+        const iconHtml = window.ALLTOOLSINONE_TOOL_SVG ? window.ALLTOOLSINONE_TOOL_SVG(tool.id, tool.category) : (tool.icon || '');
         return `
           <a href="${url}" class="directory-tool-card" aria-label="${tool.name}">
             <div>
               <div class="dir-card-top">
-                <div class="dir-card-icon ${tool.iconBg}">${tool.icon}</div>
+                <div class="dir-card-icon ${tool.iconBg}">${iconHtml}</div>
                 ${badgeHtml}
               </div>
               <div class="dir-card-title">${tool.name}</div>
@@ -644,21 +646,24 @@
   }
 
   function getCategoryIcon(catId) {
-    switch (catId) {
-      case 'all': return '⚡';
-      case 'ecommerce': return '🛒';
-      case 'games': return '🎮';
-      case 'global': return '🌍';
-      case 'image': return '🖼️';
-      case 'pdf': return '📄';
-      case 'calculator': return '📅';
-      case 'exam': return '⌨️';
-      case 'document': return '📝';
-      case 'utility': return '🔐';
-      case 'video': return '🎬';
-      case 'seo': return '🚀';
-      default: return '🛠️';
+    if (window.ALLTOOLSINONE_ICON) {
+      switch (catId) {
+        case 'all': return window.ALLTOOLSINONE_ICON('sparkles');
+        case 'ecommerce': return window.ALLTOOLSINONE_ICON('shoppingBag');
+        case 'games': return window.ALLTOOLSINONE_ICON('gamepad');
+        case 'global': return window.ALLTOOLSINONE_ICON('globe');
+        case 'image': return window.ALLTOOLSINONE_ICON('image');
+        case 'pdf': return window.ALLTOOLSINONE_ICON('fileText');
+        case 'calculator': return window.ALLTOOLSINONE_ICON('calculator');
+        case 'exam': return window.ALLTOOLSINONE_ICON('keyboard');
+        case 'document': return window.ALLTOOLSINONE_ICON('fileText');
+        case 'utility': return window.ALLTOOLSINONE_ICON('sliders');
+        case 'video': return window.ALLTOOLSINONE_ICON('film');
+        case 'seo': return window.ALLTOOLSINONE_ICON('trendingUp');
+        default: return window.ALLTOOLSINONE_ICON('wrench');
+      }
     }
+    return '';
   }
 
   function syncUrl() {
