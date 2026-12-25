@@ -6,6 +6,7 @@
   'use strict';
 
   let snowAnimId = null;
+  let cursorTrailHandler = null;
 
   /* ───────── CRISP VECTOR SVG ICON SYSTEM (ZERO EMOJI CLUTTER) ───────── */
   const SVG_PATHS = {
@@ -2859,10 +2860,11 @@
   function renderRelatedInnerHtml(toolsList, categoryLabel) {
     const cardsHtml = toolsList.map(tool => {
       const hrefUrl = '/' + (tool.url || '').replace(/^\/+/, '');
+      const bgCls = tool.iconBg || 'utility-tools';
       return `
         <a href="${hrefUrl}" class="related-tool-card">
           <div class="related-tool-card-top">
-            <div class="related-tool-card-icon">${getToolIconSvg(tool.id, tool.category)}</div>
+            <div class="related-tool-card-icon ${bgCls}">${getToolIconSvg(tool.id, tool.category)}</div>
             <div class="related-tool-card-title">${tool.name}</div>
           </div>
           <p class="related-tool-card-desc">${tool.description}</p>
@@ -3002,6 +3004,30 @@
     return diffDay === 1 ? 'Yesterday' : `${diffDay}d ago`;
   }
 
+  const SHORT_TOOL_TITLES = {
+    'marketplace-profit-calculator': 'Marketplace Profit & RTO',
+    'ecommerce-image-studio': 'Product Image Studio',
+    'image-metadata-editor': 'Etsy Metadata & Color Studio',
+    'marketplace-listing-seo': 'Listing SEO & SKU Builder',
+    'product-research': 'Product Research & ROAS',
+    'pdf-compressor': 'PDF Size Compressor',
+    'bg-remover': 'AI Background Remover',
+    'ssc-photo-resizer': 'SSC & Exam Photo Resizer',
+    'tdee-calculator': 'TDEE & Macro Calculator',
+    'barcode-generator': 'Barcode & FNSKU Labels',
+    'santa-gift-dash': 'Santa Rooftop Gift Dash',
+    'christmas-tree-arcade': 'Christmas Tree & Memory',
+    'wheel-of-names': 'Secret Santa Spinner',
+    'invoice-maker': 'GST Seller Invoice Maker'
+  };
+
+  function getConciseTitle(tool) {
+    if (!tool) return '';
+    if (SHORT_TOOL_TITLES[tool.id]) return SHORT_TOOL_TITLES[tool.id];
+    const clean = (tool.name || '').split('(')[0].trim();
+    return clean.length > 30 ? clean.slice(0, 29).trim() + '…' : clean;
+  }
+
   function renderHeroRecentlyViewed() {
     const listEl = document.getElementById('heroRecentList');
     if (!listEl) return;
@@ -3029,16 +3055,17 @@
 
     if (hasHistory) {
       if (statusBadge) statusBadge.textContent = `${recentList.length} Visited`;
-      if (subEl) subEl.textContent = 'Recently opened on your browser';
+      if (subEl) subEl.textContent = 'Resume your recent tools';
       listEl.innerHTML = recentList.slice(0, 5).map(entry => {
         const tool = TOOLS.find(t => t.id === entry.id);
         if (!tool) return '';
         const rel = formatRelativeTime(entry.ts);
+        const bgCls = tool.iconBg || 'utility-tools';
         return `
           <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
-            <span class="hero-recent-icon">${getToolIconSvg(tool.id, tool.category)}</span>
+            <span class="hero-recent-icon ${bgCls}">${getToolIconSvg(tool.id, tool.category)}</span>
             <div class="hero-recent-meta">
-              <div class="hero-recent-name">${tool.name}</div>
+              <div class="hero-recent-name">${getConciseTitle(tool)}</div>
               <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}${entry.visits > 1 ? ` · ${entry.visits}×` : ''}</div>
             </div>
             <span class="hero-recent-time">${rel}</span>
@@ -3047,15 +3074,16 @@
       }).join('');
     } else {
       if (statusBadge) statusBadge.textContent = 'Quick Start';
-      if (subEl) subEl.textContent = 'Jump back into your latest tools';
+      if (subEl) subEl.textContent = 'Your visited tools appear here';
       listEl.innerHTML = STARTER_RECENT_IDS.map(id => {
         const tool = TOOLS.find(t => t.id === id);
         if (!tool) return '';
+        const bgCls = tool.iconBg || 'utility-tools';
         return `
           <a href="${getToolUrl(tool)}" class="hero-recent-item" aria-label="${tool.name}">
-            <span class="hero-recent-icon">${getToolIconSvg(tool.id, tool.category)}</span>
+            <span class="hero-recent-icon ${bgCls}">${getToolIconSvg(tool.id, tool.category)}</span>
             <div class="hero-recent-meta">
-              <div class="hero-recent-name">${tool.name}</div>
+              <div class="hero-recent-name">${getConciseTitle(tool)}</div>
               <div class="hero-recent-cat">${tool.categoryLabel || 'Utility'}</div>
             </div>
             <span class="hero-recent-time">→</span>
@@ -3075,7 +3103,6 @@
       if (raw) usageMap = JSON.parse(raw) || {};
     } catch (e) {}
 
-    // Merge curated favorites with any extra clicked tools from localStorage
     const combinedMap = new Map();
     CURATED_MOST_USED.forEach(item => {
       const tool = TOOLS.find(t => t.id === item.id);
@@ -3108,9 +3135,9 @@
     mount.innerHTML = ranked.map((entry, idx) => `
       <a href="${getToolUrl(entry.tool)}" class="most-used-item" aria-label="${entry.tool.name}">
         <span class="most-used-rank">${idx + 1}</span>
-        <span class="most-used-icon">${getToolIconSvg(entry.tool.id, entry.tool.category)}</span>
+        <span class="most-used-icon ${entry.tool.iconBg || 'utility-tools'}">${getToolIconSvg(entry.tool.id, entry.tool.category)}</span>
         <div class="most-used-meta">
-          <div class="most-used-name">${entry.tool.name}</div>
+          <div class="most-used-name">${getConciseTitle(entry.tool)}</div>
           <div class="most-used-cat">${entry.sub}</div>
         </div>
         <span class="most-used-count-badge">${entry.badge}</span>
@@ -3373,8 +3400,8 @@
           <rect x="108" y="271" width="26" height="21" rx="3" fill="#2563eb"/><rect x="119" y="271" width="4" height="21" fill="#fde047"/>
         </g>
 
-        <!-- Cozy Vector Snowman beside Right Christmas Tree (unobstructed snowy hillside) -->
-        <g transform="translate(1150, 540)">
+        <!-- Cozy Vector Snowman on Open Snowy Hillside between Center & Dock -->
+        <g transform="translate(795, 546)">
           <ellipse cx="42" cy="126" rx="38" ry="9" fill="#060913" opacity="0.45"/>
           <circle cx="42" cy="92" r="32" fill="#e2e8f0"/>
           <circle cx="42" cy="52" r="22" fill="#f1f5f9"/>
@@ -3424,7 +3451,7 @@
       sceneEl.remove();
     }
 
-    // Mount / Remove Glassmorphic Holiday Arcade Bar inside Hero
+    // Mount / Remove Slim Frosted Holiday Action Pills cleanly below Hero Search
     let heroBanner = document.getElementById('seasonalHeroBanner');
     if (isXmas && heroContent) {
       if (!heroBanner) {
@@ -3432,20 +3459,15 @@
         heroBanner.id = 'seasonalHeroBanner';
         heroBanner.className = 'seasonal-hero-banner';
         heroBanner.innerHTML = `
-          <div class="seasonal-arcade-row">
-            <div class="seasonal-arcade-copy">
-              <strong>${getUiSvg('sparkles')} Holiday Arcade &amp; Winter Theme Active</strong>
-              Play Santa Gift Dash, decorate a custom Christmas tree card, or switch theme anytime in header
-            </div>
-            <div class="seasonal-arcade-actions">
-              <a href="/tools/santa-gift-dash.html" class="seasonal-play-btn primary">${getUiSvg('gift')} Play Gift Dash</a>
-              <a href="/tools/christmas-tree-arcade.html" class="seasonal-play-btn">${getUiSvg('treePine')} Tree &amp; Memory</a>
-              <button type="button" id="btnSantaCheer" class="seasonal-play-btn">${getUiSvg('snowflake')} Snow Cheer</button>
-            </div>
+          <span class="seasonal-arcade-label">Winter Edit</span>
+          <div class="seasonal-arcade-actions">
+            <a href="/tools/santa-gift-dash.html" class="seasonal-play-btn primary">${getUiSvg('gift')} Play Gift Dash</a>
+            <a href="/tools/christmas-tree-arcade.html" class="seasonal-play-btn">${getUiSvg('treePine')} Tree &amp; Memory</a>
+            <button type="button" id="btnSantaCheer" class="seasonal-play-btn">${getUiSvg('snowflake')} Snow Cheer</button>
           </div>
         `;
-        const stats = heroContent.querySelector('.hero-stats');
-        if (stats) stats.insertAdjacentElement('afterend', heroBanner);
+        const searchBar = heroContent.querySelector('.hero-search');
+        if (searchBar) searchBar.insertAdjacentElement('afterend', heroBanner);
         else heroContent.appendChild(heroBanner);
 
         const cheerBtn = document.getElementById('btnSantaCheer');
@@ -3558,10 +3580,51 @@
     }
 
     syncChristmasLights(!!themeObj.hasLights);
+    syncHolidayFonts(validId === 'christmas');
+    syncCursorTrail(validId === 'christmas' && isSnowEnabled());
     if (themeObj.hasSnow && isSnowEnabled()) startSnowfall();
     else stopSnowfall();
 
     syncSeasonalHomepageContent(validId);
+  }
+
+  function syncHolidayFonts(enable) {
+    let link = document.getElementById('seasonalHolidayFonts');
+    if (enable) {
+      if (!link) {
+        link = document.createElement('link');
+        link.id = 'seasonalHolidayFonts';
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap';
+        document.head.appendChild(link);
+      }
+    } else if (link) {
+      link.remove();
+    }
+  }
+
+  function syncCursorTrail(enable) {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (enable && !reduced) {
+      if (cursorTrailHandler) return;
+      let lastSpawn = 0;
+      cursorTrailHandler = (e) => {
+        const now = performance.now();
+        if (now - lastSpawn < 55) return;
+        lastSpawn = now;
+        const fl = document.createElement('span');
+        fl.className = 'cursor-xmas-fleck';
+        fl.style.left = `${e.clientX}px`;
+        fl.style.top = `${e.clientY}px`;
+        fl.innerHTML = '<svg viewBox="0 0 12 12" fill="currentColor" width="9" height="9"><polygon points="6,0 7.4,4.2 12,6 7.4,7.8 6,12 4.6,7.8 0,6 4.6,4.2"/></svg>';
+        document.body.appendChild(fl);
+        setTimeout(() => fl.remove(), 660);
+      };
+      document.addEventListener('mousemove', cursorTrailHandler, { passive: true });
+    } else if (cursorTrailHandler) {
+      document.removeEventListener('mousemove', cursorTrailHandler);
+      cursorTrailHandler = null;
+    }
   }
 
   function initSeasonalThemeSystem() {
@@ -3614,6 +3677,9 @@
       const matched = TOOLS.find(t => (t.url || '').split('/').pop() === file || t.id === file.replace('.html', ''));
       const cat = card.dataset.category || (matched ? matched.category : 'utility');
       const id = matched ? matched.id : file.replace('.html', '');
+      if (matched && matched.iconBg && !iconBox.classList.contains(matched.iconBg)) {
+        iconBox.classList.add(matched.iconBg);
+      }
       iconBox.innerHTML = getToolIconSvg(id, cat);
     });
 
