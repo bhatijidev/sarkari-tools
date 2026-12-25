@@ -4253,7 +4253,12 @@
   function applySeasonalTheme(themeId) {
     const validId = SEASONAL_THEME_CONFIG.themes[themeId] ? themeId : 'classic';
     const themeObj = SEASONAL_THEME_CONFIG.themes[validId];
+    const isDarkSeasonal = validId === 'christmas';
     document.documentElement.setAttribute('data-seasonal', validId);
+    document.documentElement.classList.toggle('seasonal-dark', isDarkSeasonal);
+    if (document.body) {
+      document.body.classList.toggle('seasonal-dark', isDarkSeasonal);
+    }
 
     const themeBtn = document.getElementById('seasonalThemeBtn');
     if (themeBtn) {
