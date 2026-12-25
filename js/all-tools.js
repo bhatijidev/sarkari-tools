@@ -431,6 +431,7 @@
 
   // Chronological hierarchy of recently added tools (newest first)
   const NEWEST_TOOL_IDS = [
+    'ebay-etsy-keyword-research',
     'santa-gift-dash',
     'christmas-tree-arcade',
     'marketplace-profit-calculator',

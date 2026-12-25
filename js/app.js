@@ -5,11 +5,61 @@
 (function() {
   'use strict';
 
+  const SITE_UI_VERSION = '3.2';
   let snowAnimId = null;
   let cursorTrailHandler = null;
   let winterPlaygroundCleanup = null;
+  let globalSkyCleanup = null;
   let snowPointerCleanup = null;
   let snowPointer = { x: -999, y: -999, vx: 0, vy: 0, down: false };
+  const winterGlobalState = { cheer: 0, giftsCaught: 0, soundOn: true, audioCtx: null };
+
+  function ensureFreshUiCache() {
+    try {
+      const prevVer = localStorage.getItem('alltoolsinone_ui_version');
+      if (prevVer !== SITE_UI_VERSION) {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+        }
+        if ('caches' in window && window.caches.keys) {
+          window.caches.keys().then(keys => keys.forEach(k => window.caches.delete(k))).catch(() => {});
+        }
+        if (!prevVer || prevVer < '3.2') {
+          try { localStorage.removeItem('alltoolsinone_seasonal_theme_pref'); } catch (err) {}
+        }
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+          const href = link.getAttribute('href') || '';
+          if ((href.includes('style.css') || href.includes('tools.css')) && !href.includes(`v=${SITE_UI_VERSION}`)) {
+            link.setAttribute('href', href.split('?')[0] + `?v=${SITE_UI_VERSION}`);
+          }
+        });
+        localStorage.setItem('alltoolsinone_ui_version', SITE_UI_VERSION);
+      }
+    } catch (e) {}
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        try {
+          if (location.protocol === 'file:') return;
+          fetch(`/version.json?cb=${Date.now()}`, { cache: 'no-store' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(data => {
+              if (!data || !data.uiVersion || data.uiVersion === SITE_UI_VERSION) return;
+              if (sessionStorage.getItem('alltoolsinone_reloaded_v') === data.uiVersion) return;
+              sessionStorage.setItem('alltoolsinone_reloaded_v', data.uiVersion);
+              const finish = () => window.location.reload();
+              if ('caches' in window && window.caches.keys) {
+                window.caches.keys().then(ks => Promise.all(ks.map(k => window.caches.delete(k)))).then(finish).catch(finish);
+              } else {
+                finish();
+              }
+            })
+            .catch(() => {});
+        } catch (err) {}
+      }, 650);
+    }, { once: true });
+  }
+  ensureFreshUiCache();
 
   /* ───────── CRISP VECTOR SVG ICON SYSTEM (ZERO EMOJI CLUTTER) ───────── */
   const SVG_PATHS = {
@@ -70,6 +120,7 @@
     if (id.includes('profit') || id.includes('roas') || id.includes('research') || id.includes('gst') || id.includes('emi') || id.includes('mortgage') || id.includes('paycheck') || id.includes('tip')) return 'trendingUp';
     if (id.includes('ecommerce-image') || id.includes('studio') || id.includes('screenshot')) return 'camera';
     if (id.includes('metadata') || id.includes('enhancer')) return 'wand';
+    if (id.includes('keyword-research')) return 'search';
     if (id.includes('listing-seo') || id.includes('tag') || id.includes('utm')) return 'tag';
     if (id.includes('bg-remover') || id.includes('crop') || id.includes('slicer')) return 'scissors';
     if (id.includes('barcode')) return 'barcode';
@@ -211,6 +262,18 @@
       url: 'tools/christmas-tree-arcade.html',
       keywords: ['christmas memory match', 'decorate christmas tree', 'christmas card maker', 'snowball pop', 'holiday arcade game', 'santa game'],
       badge: 'Christmas'
+    },
+    {
+      id: 'ebay-etsy-keyword-research',
+      name: 'Etsy & eBay Keyword Research, 20 Title & 13-Tag Studio',
+      description: 'Expand live buyer keywords, score Demand vs. Competition, build 20 eBay 75–80 char titles & generate 13 Etsy tags (≤20 chars)',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce Tools',
+      icon: '🔎',
+      iconBg: 'ecommerce-tools',
+      url: 'tools/ebay-etsy-keyword-research.html',
+      keywords: ['etsy keyword research', 'ebay keyword research', 'ebay 80 char title generator', 'ebay 75 80 title studio', 'etsy 13 tag generator', 'etsy 140 char title', 'everbee alternative free', 'erank alternative free', 'cassini title optimizer', 'ecommerce keyword tool'],
+      badge: 'New'
     },
     {
       id: 'marketplace-profit-calculator',
@@ -3439,27 +3502,14 @@
   }
 
   function buildHeroWinterSceneSvg() {
-    // ViewBox 1440x740 centered over Hero: interactive Moon, Aurora, Flying Santa, Trees, Gifts & Snowman
     return `
-      <svg class="hero-winter-svg" viewBox="0 0 1440 740" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="hero-hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="xmasMoonGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
-          </radialGradient>
           <linearGradient id="xmasAuroraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
             <stop offset="28%" stop-color="#34d399" stop-opacity="0.22"/>
-            <stop offset="62%" stop-color="#38bdf8" stop-opacity="0.18"/>
+            <stop offset="62%" stop-color="#38bdf8" stop-opacity="0.16"/>
             <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#198754"/>
-            <stop offset="100%" stop-color="#0b3b24"/>
-          </linearGradient>
-          <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#22c55e"/>
-            <stop offset="100%" stop-color="#14532d"/>
           </linearGradient>
           <linearGradient id="snowHillBack" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.55"/>
@@ -3471,61 +3521,26 @@
             <stop offset="100%" stop-color="#060913" stop-opacity="0.99"/>
           </linearGradient>
         </defs>
+        <path class="xmas-aurora-ribbon" d="M40 34 Q380 4 740 34 T1400 18 L1400 60 Q1060 76 740 48 T40 62 Z" fill="url(#xmasAuroraGrad)"/>
+        <path d="M0 110 Q260 40 540 95 T1080 78 T1440 90 L1440 240 L0 240 Z" fill="url(#snowHillBack)"/>
+        <path d="M0 148 Q340 96 760 138 T1440 122 L1440 240 L0 240 Z" fill="url(#snowHillFront)"/>
+      </svg>
 
-        <!-- Shimmering Northern Lights Ribbon -->
-        <path class="xmas-aurora-ribbon" d="M60 110 Q380 28 720 92 T1380 56 L1380 130 Q1060 164 720 124 T60 156 Z" fill="url(#xmasAuroraGrad)"/>
-
-        <!-- Clickable Glowing Arctic Moon -->
-        <g id="heroMoonGroup" class="winter-hit-target" title="Click the Moon for a Shooting Star!">
-          <circle cx="175" cy="140" r="95" fill="url(#xmasMoonGlow)"/>
-          <circle id="heroMoonOrb" cx="175" cy="140" r="36" fill="#fef08a" opacity="0.95"/>
-          <circle cx="162" cy="129" r="7" fill="#fde047" opacity="0.4"/>
-        </g>
-
-        <g fill="#ffffff" opacity="0.82">
-          <circle cx="85" cy="74" r="1.8"/><circle cx="112" cy="212" r="1.4"/><circle cx="290" cy="88" r="2.2"/>
-          <circle cx="380" cy="122" r="1.5"/><circle cx="495" cy="66" r="1.9"/><circle cx="635" cy="82" r="1.5"/>
-          <circle cx="820" cy="74" r="2"/><circle cx="945" cy="108" r="1.6"/><circle cx="1090" cy="72" r="2.2"/>
-          <circle cx="1220" cy="128" r="1.7"/><circle cx="1355" cy="84" r="2"/><circle cx="1395" cy="185" r="1.5"/>
-        </g>
-
-        <!-- Interactive Flying Santa Sleigh & Reindeer High Above Hero -->
-        <g id="heroSantaGroup" class="santa-scene-flight winter-hit-target" opacity="0.96" title="Click Santa to drop a parachute gift!">
-          <rect x="6" y="42" width="192" height="60" fill="transparent"/>
-          <g transform="translate(152,64)" fill="#e2e8f0">
-            <ellipse cx="14" cy="14" rx="13" ry="6"/>
-            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
-            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-            <circle cx="35" cy="6" r="2.8" fill="#ef4444"/>
-            <path d="M5 18 L1 26 M11 18 L14 26 M20 18 L24 26" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <g transform="translate(98,68)" fill="#e2e8f0">
-            <ellipse cx="14" cy="14" rx="13" ry="6"/>
-            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
-            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
-            <path d="M5 18 L1 26 M11 18 L14 26 M20 18 L24 26" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <path d="M74 80 Q118 85 174 76" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
-          <g transform="translate(12,62)">
-            <path d="M6 26 Q32 30 56 26 Q66 24 64 16" stroke="#fbbf24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <path d="M12 22 L54 22 Q58 10 46 10 L18 12 Q8 12 12 22 Z" fill="#dc2626"/>
-            <circle cx="24" cy="7" r="6" fill="#dc2626"/>
-            <circle cx="24" cy="2" r="4" fill="#fde68a"/>
-            <path d="M21 0 L24 -6 L28 0 Z" fill="#ef4444"/>
-            <circle cx="38" cy="10" r="7" fill="#16a34a"/>
-          </g>
-        </g>
-
-        <!-- Distant Snowy Hills -->
-        <path d="M0 610 Q260 540 540 595 T1080 578 T1440 590 L1440 740 L0 740 Z" fill="url(#snowHillBack)"/>
-        <path d="M0 648 Q340 596 760 638 T1440 622 L1440 740 L0 740 Z" fill="url(#snowHillFront)"/>
-
-        <!-- Left Interactive Decorated Christmas Tree -->
-        <g id="heroTreeGroup" transform="translate(34, 375)">
+      <!-- Left Interactive Decorated Christmas Tree -->
+      <svg class="hero-prop-left-tree" viewBox="-16 -2 195 304" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pineDarkL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#198754"/><stop offset="100%" stop-color="#0b3b24"/>
+          </linearGradient>
+          <linearGradient id="pineMidL" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/>
+          </linearGradient>
+        </defs>
+        <g id="heroTreeGroup">
           <rect x="68" y="246" width="24" height="44" rx="3" fill="#78350f"/>
-          <polygon points="80,26 16,126 144,126" fill="url(#pineMid)"/>
-          <polygon points="80,84 2,188 158,188" fill="url(#pineDark)"/>
-          <polygon points="80,146 -12,250 172,250" fill="url(#pineMid)"/>
+          <polygon points="80,26 16,126 144,126" fill="url(#pineMidL)"/>
+          <polygon points="80,84 2,188 158,188" fill="url(#pineDarkL)"/>
+          <polygon points="80,146 -12,250 172,250" fill="url(#pineMidL)"/>
           <path d="M38 106 Q80 124 122 106" stroke="#fbbf24" stroke-width="2.6" fill="none" opacity="0.9"/>
           <path d="M20 168 Q80 190 140 168" stroke="#fbbf24" stroke-width="2.8" fill="none" opacity="0.9"/>
           <path d="M6 228 Q80 250 154 228" stroke="#fbbf24" stroke-width="3" fill="none" opacity="0.9"/>
@@ -3546,9 +3561,19 @@
             <rect x="108" y="271" width="26" height="21" rx="3" fill="#2563eb"/><rect x="119" y="271" width="4" height="21" fill="#fde047"/><rect x="106" y="267" width="30" height="6" rx="2" fill="#3b82f6"/>
           </g>
         </g>
+      </svg>
 
-        <!-- Cozy Interactive Snowman on Open Right Snowy Hillside -->
-        <g transform="translate(1110, 520)">
+      <!-- Right Interactive Snowman + Pine Tree -->
+      <svg class="hero-prop-right-group" viewBox="0 0 295 235" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pineDarkR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#198754"/><stop offset="100%" stop-color="#0b3b24"/>
+          </linearGradient>
+          <linearGradient id="pineMidR" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(8, 86)">
           <g id="heroSnowmanGroup" class="winter-hit-target" title="Click Snowman to throw snowballs & switch scarf!">
             <ellipse cx="42" cy="126" rx="38" ry="9" fill="#060913" opacity="0.45"/>
             <circle cx="42" cy="92" r="32" fill="#e2e8f0"/>
@@ -3565,13 +3590,11 @@
             <path d="M20 52 L2 40 M64 52 L82 38" stroke="#92400e" stroke-width="2.8" stroke-linecap="round"/>
           </g>
         </g>
-
-        <!-- Secondary Pine Tree on Right Hillside -->
-        <g id="heroRightTreeGroup" transform="translate(1285, 468)" opacity="0.92">
+        <g id="heroRightTreeGroup" transform="translate(155, 18)" opacity="0.94">
           <rect x="52" y="176" width="18" height="32" rx="2" fill="#78350f"/>
-          <polygon points="61,20 12,102 110,102" fill="url(#pineMid)"/>
-          <polygon points="61,66 2,148 120,148" fill="url(#pineDark)"/>
-          <polygon points="61,112 -8,182 130,182" fill="url(#pineMid)"/>
+          <polygon points="61,20 12,102 110,102" fill="url(#pineMidR)"/>
+          <polygon points="61,66 2,148 120,148" fill="url(#pineDarkR)"/>
+          <polygon points="61,112 -8,182 130,182" fill="url(#pineMidR)"/>
           <polygon points="61,2 65,13 77,13 67,20 71,31 61,24 51,31 55,20 45,13 57,13" fill="#fde047"/>
           <circle class="hero-tree-ornament lit" cx="46" cy="84" r="5" fill="#fde047" data-note="783.99"/>
           <circle class="hero-tree-ornament lit" cx="78" cy="88" r="5" fill="#ef4444" data-note="880.00"/>
@@ -3585,6 +3608,447 @@
     `;
   }
 
+  function playHolidayChime(freq, duration = 0.22, wave = 'sine') {
+    if (!winterGlobalState.soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!winterGlobalState.audioCtx) winterGlobalState.audioCtx = new AC();
+      if (winterGlobalState.audioCtx.state === 'suspended') winterGlobalState.audioCtx.resume();
+      const osc = winterGlobalState.audioCtx.createOscillator();
+      const gain = winterGlobalState.audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq || 659.25, winterGlobalState.audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, winterGlobalState.audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, winterGlobalState.audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(winterGlobalState.audioCtx.destination);
+      osc.start();
+      osc.stop(winterGlobalState.audioCtx.currentTime + duration + 0.02);
+    } catch (e) {}
+  }
+
+  function updateGlobalCheerHud(pts, giftDelta = 0, showToastMsg = '') {
+    winterGlobalState.cheer += pts;
+    winterGlobalState.giftsCaught += giftDelta;
+    const scoreHud = document.getElementById('winterPlayScore');
+    if (scoreHud) {
+      scoreHud.style.display = 'inline-flex';
+      scoreHud.textContent = winterGlobalState.giftsCaught > 0
+        ? `${winterGlobalState.giftsCaught} Gifts · ${winterGlobalState.cheer} Cheer`
+        : `${winterGlobalState.cheer} Cheer`;
+    } else if (showToastMsg && window.showToast) {
+      window.showToast(showToastMsg, 'success', 2200);
+    }
+  }
+
+  function syncGlobalWinterSky(enable) {
+    if (!enable) {
+      if (globalSkyCleanup) {
+        globalSkyCleanup();
+        globalSkyCleanup = null;
+      }
+      const existing = document.getElementById('globalWinterSky');
+      if (existing) existing.remove();
+      window.ALLTOOLSINONE_WINTER_API = null;
+      return;
+    }
+
+    if (document.getElementById('globalWinterSky') && globalSkyCleanup) return;
+
+    const skyLayer = document.createElement('div');
+    skyLayer.id = 'globalWinterSky';
+    skyLayer.setAttribute('aria-hidden', 'true');
+    skyLayer.innerHTML = `
+      <canvas id="globalSkyInteractiveCanvas"></canvas>
+      <div id="globalWinterMoon" role="button" tabindex="0" title="Click for Shooting Stars · Drag anywhere!">
+        <svg viewBox="0 0 80 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="gMoonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#fef9c3" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gMoonFace" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fffbeb"/>
+              <stop offset="65%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#d4af37"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="39" fill="url(#gMoonHalo)"/>
+          <circle id="gMoonOrbDisc" cx="40" cy="40" r="21" fill="url(#gMoonFace)"/>
+          <circle cx="33" cy="33" r="3.6" fill="#ca8a04" opacity="0.28"/>
+          <circle cx="46" cy="44" r="4.5" fill="#ca8a04" opacity="0.22"/>
+          <circle cx="45" cy="31" r="2.2" fill="#ca8a04" opacity="0.24"/>
+          <polygon points="65,18 66.8,22.2 71,24 66.8,25.8 65,30 63.2,25.8 59,24 63.2,22.2" fill="#fef08a" opacity="0.92"/>
+        </svg>
+      </div>
+      <div id="globalSantaSleigh" role="button" tabindex="0" title="Click Santa for Turbo Dash &amp; Gift Drop!">
+        <svg viewBox="0 0 185 72" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68 46 Q106 50 156 42" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2" fill="none"/>
+          <g transform="translate(142,26)" fill="#e2e8f0">
+            <ellipse cx="14" cy="14" rx="13" ry="6"/>
+            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
+            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#e2e8f0" stroke-width="1.6" fill="none"/>
+            <circle cx="35" cy="6" r="3.2" fill="#ef4444"/>
+            <circle cx="35" cy="6" r="6" fill="#ef4444" opacity="0.35"/>
+            <path d="M5 18 L1 27 M11 18 L15 27 M20 18 L25 26" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(96,30)" fill="#cbd5e1">
+            <ellipse cx="14" cy="14" rx="13" ry="6"/>
+            <path d="M22 12 L28 3 L34 6 L29 14 Z"/>
+            <path d="M27 3 L24 -5 M28 3 L32 -4" stroke="#cbd5e1" stroke-width="1.6" fill="none"/>
+            <path d="M5 18 L1 27 M11 18 L15 27 M20 18 L25 26" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(8,26)">
+            <path d="M4 28 Q32 33 60 28 Q70 25 68 17" stroke="#fbbf24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <path d="M12 24 L56 24 Q60 11 47 11 L18 13 Q7 13 12 24 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.1"/>
+            <circle cx="24" cy="8" r="6.2" fill="#dc2626"/>
+            <circle cx="24" cy="2.5" r="4.2" fill="#fde68a"/>
+            <path d="M20 0 L24 -7 L28 0 Z" fill="#ef4444"/>
+            <circle cx="24" cy="-7" r="2" fill="#ffffff"/>
+            <circle cx="38" cy="11" r="7.5" fill="#16a34a"/>
+            <rect x="44" y="6" width="8" height="8" rx="1.5" fill="#fbbf24"/>
+          </g>
+        </svg>
+      </div>
+    `;
+    document.body.appendChild(skyLayer);
+
+    const canvas = document.getElementById('globalSkyInteractiveCanvas');
+    const moonEl = document.getElementById('globalWinterMoon');
+    const santaEl = document.getElementById('globalSantaSleigh');
+    const ctx = canvas.getContext('2d');
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    function resizeSky() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSky();
+
+    const particles = [];
+    const stars = [];
+    const gifts = [];
+    const giftPalette = ['#dc2626', '#16a34a', '#2563eb', '#D4AF37'];
+    const moonGlowPalette = ['#fef08a', '#bae6fd', '#86efac', '#fbcfe8'];
+    let moonGlowIdx = 0;
+
+    function spawnBurst(cx, cy, vxDir = 0, count = 12, color = '#ffffff', gravity = 185) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 14,
+          y: cy + (Math.random() - 0.5) * 8,
+          vx: vxDir * (45 + Math.random() * 85) + (Math.random() - 0.5) * 85,
+          vy: -40 - Math.random() * 85,
+          g: gravity,
+          r: 2 + Math.random() * 2.6,
+          life: 0.75 + Math.random() * 0.45,
+          maxLife: 1.2,
+          color
+        });
+      }
+    }
+
+    function spawnShootingStar(tx = Math.random() * W * 0.8 + W * 0.1, ty = 90 + Math.random() * Math.max(120, H * 0.45)) {
+      const fromLeft = Math.random() > 0.4;
+      stars.push({
+        x: fromLeft ? Math.max(10, tx - 140) : Math.min(W - 10, tx + 140),
+        y: Math.max(60, ty - 70),
+        vx: fromLeft ? 500 : -500,
+        vy: 150,
+        life: 0.72
+      });
+    }
+
+    function spawnParachuteGift(xPos, yPos) {
+      const sx = typeof xPos === 'number' ? xPos : (0.12 + Math.random() * 0.76) * W;
+      const sy = typeof yPos === 'number' ? yPos : 78;
+      gifts.push({
+        x: Math.max(36, Math.min(W - 36, sx)),
+        y: Math.max(70, Math.min(H - 120, sy)),
+        vy: 42 + Math.random() * 14,
+        phase: Math.random() * Math.PI * 2,
+        color: giftPalette[Math.floor(Math.random() * giftPalette.length)],
+        wobble: 0.9 + Math.random() * 0.5
+      });
+    }
+
+    let moonDrag = { active: false, moved: false, startX: 0, startY: 0, curX: 90, curY: 110, freeTimer: 0, vx: 0, vy: 0 };
+    let santaTime = 2.4;
+    let santaTurboTimer = 0;
+    let prevSantaX = 120;
+    let prevSantaY = 120;
+    let santaTrailAccum = 0;
+    let nextAutoGiftAt = 11;
+
+    const earlyGiftTimer = setTimeout(() => {
+      if (document.getElementById('globalWinterSky') && gifts.length === 0) {
+        spawnParachuteGift(prevSantaX + 40, prevSantaY + 40);
+      }
+    }, 2400);
+
+    const onMoonDown = (e) => {
+      e.stopPropagation();
+      moonDrag.active = true;
+      moonDrag.moved = false;
+      moonDrag.startX = e.clientX;
+      moonDrag.startY = e.clientY;
+      moonDrag.vx = 0;
+      moonDrag.vy = 0;
+      if (moonEl.setPointerCapture && e.pointerId !== undefined) {
+        try { moonEl.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    };
+    const onMoonMove = (e) => {
+      if (!moonDrag.active) return;
+      const dx = e.clientX - moonDrag.curX - 37;
+      const dy = e.clientY - moonDrag.curY - 37;
+      if (Math.hypot(e.clientX - moonDrag.startX, e.clientY - moonDrag.startY) > 6) {
+        moonDrag.moved = true;
+      }
+      moonDrag.vx = Math.max(-28, Math.min(28, dx));
+      moonDrag.vy = Math.max(-28, Math.min(28, dy));
+      moonDrag.curX = Math.max(8, Math.min(W - 82, e.clientX - 37));
+      moonDrag.curY = Math.max(72, Math.min(H - 82, e.clientY - 37));
+      moonDrag.freeTimer = 5.5;
+    };
+    const onMoonUp = () => {
+      if (!moonDrag.active) return;
+      moonDrag.active = false;
+      if (!moonDrag.moved) {
+        moonGlowIdx = (moonGlowIdx + 1) % moonGlowPalette.length;
+        const nextC = moonGlowPalette[moonGlowIdx];
+        moonEl.style.filter = `drop-shadow(0 0 26px ${nextC})`;
+        const mr = moonEl.getBoundingClientRect();
+        const cx = mr.left + mr.width / 2;
+        const cy = mr.top + mr.height / 2;
+        spawnShootingStar(cx, cy);
+        spawnShootingStar(W * 0.28 + Math.random() * W * 0.5, 90 + Math.random() * H * 0.35);
+        spawnShootingStar(W * 0.18 + Math.random() * W * 0.65, 110 + Math.random() * H * 0.45);
+        spawnBurst(cx, cy, 0, 14, nextC, 90);
+        playHolidayChime(987.77, 0.34, 'triangle');
+        updateGlobalCheerHud(5, 0, 'Shooting Star Wish! +5 Cheer');
+      }
+    };
+    moonEl.addEventListener('pointerdown', onMoonDown);
+    window.addEventListener('pointermove', onMoonMove, { passive: true });
+    window.addEventListener('pointerup', onMoonUp, { passive: true });
+
+    const onSantaClick = (e) => {
+      e.stopPropagation();
+      santaTurboTimer = 2.6;
+      const sr = santaEl.getBoundingClientRect();
+      const sx = sr.left + sr.width * 0.5;
+      const sy = sr.top + sr.height * 0.65;
+      spawnParachuteGift(sx - 18, sy);
+      spawnParachuteGift(sx + 22, sy + 8);
+      spawnBurst(sx, sy, 0, 16, '#FDE047', 120);
+      playHolidayChime(783.99, 0.22, 'triangle');
+      setTimeout(() => playHolidayChime(1046.5, 0.25, 'sine'), 85);
+      updateGlobalCheerHud(5, 0, 'Santa Dropped Gifts! Click falling gifts to catch (+10 Cheer)');
+    };
+    santaEl.addEventListener('click', onSantaClick);
+
+    const onGlobalGiftCatch = (e) => {
+      if (e.target.closest('a, button, input, select, textarea, label, [role="button"], .hero-recent-dock')) return;
+      const cx = e.clientX;
+      const cy = e.clientY;
+      for (let i = gifts.length - 1; i >= 0; i--) {
+        const g = gifts[i];
+        if (Math.hypot(g.x - cx, g.y - cy) < 44) {
+          gifts.splice(i, 1);
+          playHolidayChime(880, 0.24, 'triangle');
+          setTimeout(() => playHolidayChime(1174.66, 0.28, 'sine'), 80);
+          spawnBurst(cx, cy, 0, 18, '#FDE047', 190);
+          spawnBurst(cx, cy, 0, 10, g.color, 190);
+          updateGlobalCheerHud(10, 1, `Caught Santa's Gift! (${winterGlobalState.giftsCaught + 1} caught · +10 Cheer)`);
+          return;
+        }
+      }
+    };
+    document.addEventListener('pointerdown', onGlobalGiftCatch);
+
+    let skyAnimId = null;
+    let lastTs = 0;
+    let totalTime = 0;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function tickGlobalSky(ts) {
+      if (!document.getElementById('globalWinterSky')) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      if (!document.hidden) {
+        totalTime += dt;
+        const speedMult = reduced ? 0.15 : (santaTurboTimer > 0 ? 2.15 : 1);
+        if (santaTurboTimer > 0) santaTurboTimer = Math.max(0, santaTurboTimer - dt);
+        santaTime += dt * speedMult;
+
+        const moonSize = W < 640 ? 52 : 74;
+        const scrollRatio = Math.min(1, (window.scrollY || 0) / Math.max(1200, document.documentElement.scrollHeight - H || 1200));
+        const orbitX = Math.max(16, (W - moonSize - 32) * (0.14 + 0.38 * (1 - Math.cos(totalTime * 0.14))));
+        const minMoonY = 84;
+        const maxMoonY = Math.max(170, H - moonSize - 80);
+        const orbitY = minMoonY + (maxMoonY - minMoonY) * (0.18 + 0.34 * (1 - Math.cos(totalTime * 0.24)) + scrollRatio * 0.22);
+
+        if (!moonDrag.active) {
+          if (moonDrag.freeTimer > 0) {
+            moonDrag.curX += moonDrag.vx;
+            moonDrag.curY += moonDrag.vy;
+            moonDrag.vx *= 0.92;
+            moonDrag.vy *= 0.92;
+            if (moonDrag.curX < 10 || moonDrag.curX > W - moonSize - 10) moonDrag.vx *= -0.7;
+            if (moonDrag.curY < 72 || moonDrag.curY > H - moonSize - 20) moonDrag.vy *= -0.7;
+            moonDrag.curX = Math.max(10, Math.min(W - moonSize - 10, moonDrag.curX));
+            moonDrag.curY = Math.max(72, Math.min(H - moonSize - 20, moonDrag.curY));
+            moonDrag.freeTimer -= dt;
+          } else {
+            moonDrag.curX += (orbitX - moonDrag.curX) * Math.min(1, dt * 3.5);
+            moonDrag.curY += (orbitY - moonDrag.curY) * Math.min(1, dt * 3.5);
+          }
+        }
+        moonEl.style.transform = `translate3d(${moonDrag.curX.toFixed(1)}px, ${moonDrag.curY.toFixed(1)}px, 0)`;
+
+        const sleighW = W < 640 ? 126 : 176;
+        const sleighH = W < 640 ? 50 : 68;
+        const minSantaY = 84;
+        const maxSantaY = Math.max(210, H - sleighH - 80);
+        const nextSantaX = 14 + (Math.max(120, W - sleighW - 28)) * (0.5 + 0.48 * Math.sin(santaTime * 0.22));
+        const nextSantaY = minSantaY + (maxSantaY - minSantaY) * (0.48 + 0.44 * Math.sin(santaTime * 0.41 + 0.6));
+        const dx = nextSantaX - prevSantaX;
+        const dy = nextSantaY - prevSantaY;
+        const facing = dx >= 0 ? 1 : -1;
+        const tilt = Math.max(-15, Math.min(15, (dy / Math.max(0.5, Math.abs(dx))) * 28));
+        santaEl.style.transform = `translate3d(${nextSantaX.toFixed(1)}px, ${nextSantaY.toFixed(1)}px, 0) scaleX(${facing}) rotate(${tilt.toFixed(1)}deg)`;
+
+        santaTrailAccum += dt;
+        if (santaTrailAccum > 0.08 && !reduced) {
+          santaTrailAccum = 0;
+          const tailX = nextSantaX + (facing > 0 ? 16 : sleighW - 16);
+          const tailY = nextSantaY + sleighH * 0.68;
+          particles.push({
+            x: tailX,
+            y: tailY + (Math.random() - 0.5) * 6,
+            vx: -facing * (18 + Math.random() * 20),
+            vy: -6 + (Math.random() - 0.5) * 14,
+            g: 18,
+            r: 1.6 + Math.random() * 1.4,
+            life: 0.7,
+            maxLife: 0.7,
+            color: Math.random() > 0.35 ? '#fde047' : '#bae6fd'
+          });
+        }
+        prevSantaX = nextSantaX;
+        prevSantaY = nextSantaY;
+
+        ctx.clearRect(0, 0, W, H);
+        nextAutoGiftAt -= dt;
+        if (nextAutoGiftAt <= 0) {
+          nextAutoGiftAt = 14;
+          if (gifts.length < 2) spawnParachuteGift(prevSantaX + sleighW * 0.5, prevSantaY + sleighH * 0.7);
+        }
+
+        for (let i = stars.length - 1; i >= 0; i--) {
+          const st = stars[i];
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          st.life -= dt;
+          if (st.life <= 0) { stars.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(254, 240, 138, ${Math.min(1, st.life * 1.5)})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 0.09, st.y - st.vy * 0.09);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = gifts.length - 1; i >= 0; i--) {
+          const g = gifts[i];
+          g.phase += dt * g.wobble * 2;
+          g.y += g.vy * dt;
+          g.x += Math.sin(g.phase) * 26 * dt;
+          if (g.y > H - 24) {
+            gifts.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(g.x, g.y);
+          ctx.rotate(Math.sin(g.phase) * 0.09);
+          ctx.fillStyle = '#FFF8EE';
+          ctx.beginPath();
+          ctx.arc(0, -14, 15, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = g.color;
+          ctx.beginPath();
+          ctx.arc(0, -14, 15, Math.PI * 1.25, Math.PI * 1.75);
+          ctx.lineTo(0, -14);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-13, -14); ctx.lineTo(-5, 2);
+          ctx.moveTo(13, -14); ctx.lineTo(5, 2);
+          ctx.stroke();
+          ctx.fillStyle = g.color;
+          ctx.fillRect(-10, 2, 20, 17);
+          ctx.fillStyle = '#FDE047';
+          ctx.fillRect(-2, 2, 4, 17);
+          ctx.fillRect(-10, 9, 20, 3);
+          ctx.restore();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vy += p.g * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color || '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      skyAnimId = requestAnimationFrame(tickGlobalSky);
+    }
+    skyAnimId = requestAnimationFrame(tickGlobalSky);
+
+    window.ALLTOOLSINONE_WINTER_API = {
+      spawnGift: spawnParachuteGift,
+      spawnStar: spawnShootingStar,
+      spawnBurst,
+      bumpCheer: updateGlobalCheerHud
+    };
+
+    globalSkyCleanup = () => {
+      clearTimeout(earlyGiftTimer);
+      if (skyAnimId) cancelAnimationFrame(skyAnimId);
+      moonEl.removeEventListener('pointerdown', onMoonDown);
+      window.removeEventListener('pointermove', onMoonMove);
+      window.removeEventListener('pointerup', onMoonUp);
+      santaEl.removeEventListener('click', onSantaClick);
+      document.removeEventListener('pointerdown', onGlobalGiftCatch);
+      window.removeEventListener('resize', resizeSky);
+      skyLayer.remove();
+      window.ALLTOOLSINONE_WINTER_API = null;
+    };
+    window.addEventListener('resize', resizeSky, { passive: true });
+  }
+
   function initHeroWinterPlayground() {
     if (winterPlaygroundCleanup) {
       winterPlaygroundCleanup();
@@ -3596,44 +4060,22 @@
     const heroSearchInput = document.getElementById('heroSearchInput');
     if (!heroSec) return;
 
-    // Gentle non-autoplay Web Audio Holiday Bell Chimes (only on direct click interactions)
-    let soundOn = true;
-    let audioCtx = null;
-    function playChime(freq, duration = 0.22, wave = 'sine') {
-      if (!soundOn) return;
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = wave;
-        osc.frequency.setValueAtTime(freq || 659.25, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration + 0.02);
-      } catch (e) {}
+    function skyApi() { return window.ALLTOOLSINONE_WINTER_API; }
+
+    function spawnPowderPuffs(pageClientX, pageClientY, vxDir, count = 8, color = '#ffffff') {
+      const api = skyApi();
+      if (api) api.spawnBurst(pageClientX, pageClientY, vxDir, count, color, 185);
     }
 
-    let giftsCaught = 0;
-    let snowSweptCount = 0;
-    let cheerScore = 0;
-    const scoreHud = document.getElementById('winterPlayScore');
-    function bumpCheer(pts, giftDelta = 0, sweepDelta = 0) {
-      cheerScore += pts;
-      giftsCaught += giftDelta;
-      snowSweptCount += sweepDelta;
-      if (scoreHud) {
-        scoreHud.style.display = 'inline-flex';
-        scoreHud.textContent = giftsCaught > 0 ? `${giftsCaught} Gifts · ${cheerScore} Cheer` : `${cheerScore} Cheer`;
-      }
+    function spawnSnowballVolley() {
+      const api = skyApi();
+      if (!api) return;
+      const hr = heroSec.getBoundingClientRect();
+      const ox = Math.min(window.innerWidth - 60, hr.right - 140);
+      const oy = Math.min(window.innerHeight - 60, hr.bottom - 120);
+      api.spawnBurst(ox, oy, -2.5, 10, '#f8fafc', 320);
     }
 
-    // 1. Mount Search Bar Snow Accumulation & Wipe Physics Canvas (#searchSnowDriftCanvas)
     let driftCanvas = document.getElementById('searchSnowDriftCanvas');
     let driftCtx = null;
     let driftHeights = new Float32Array(0);
@@ -3646,7 +4088,6 @@
       driftW = w;
       const cols = Math.max(40, Math.ceil(w / 2));
       driftHeights = new Float32Array(cols);
-      // Seed a cozy soft starter winter snow crest right on load
       for (let i = 0; i < cols; i++) {
         const edgeFade = Math.sin((i / (cols - 1)) * Math.PI);
         const mound = 5.2 + Math.sin(i * 0.14) * 2.1 + Math.cos(i * 0.27) * 1.2;
@@ -3667,101 +4108,6 @@
       driftCanvas.setAttribute('aria-hidden', 'true');
       heroSearch.appendChild(driftCanvas);
       initDriftArray();
-    }
-
-    // 2. Mount Full-Hero Interactive Canvas (#winterInteractiveCanvas)
-    let skyCanvas = document.getElementById('winterInteractiveCanvas');
-    if (!skyCanvas) {
-      skyCanvas = document.createElement('canvas');
-      skyCanvas.id = 'winterInteractiveCanvas';
-      skyCanvas.setAttribute('aria-hidden', 'true');
-      heroSec.appendChild(skyCanvas);
-    }
-    const skyCtx = skyCanvas.getContext('2d');
-    let skyW = heroSec.clientWidth;
-    let skyH = heroSec.clientHeight;
-    function resizeSkyCanvas() {
-      skyW = heroSec.clientWidth;
-      skyH = heroSec.clientHeight;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      skyCanvas.width = skyW * dpr;
-      skyCanvas.height = skyH * dpr;
-      skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initDriftArray();
-    }
-    resizeSkyCanvas();
-
-    const particles = [];
-    const stars = [];
-    const parachuteGifts = [];
-    const giftPalette = ['#dc2626', '#16a34a', '#2563eb', '#D4AF37'];
-
-    function spawnPowderPuffs(pageClientX, pageClientY, vxDir, count = 8, color = '#ffffff') {
-      const hr = heroSec.getBoundingClientRect();
-      const sx = pageClientX - hr.left;
-      const sy = pageClientY - hr.top;
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: sx + (Math.random() - 0.5) * 14,
-          y: sy + (Math.random() - 0.5) * 8,
-          vx: vxDir * (45 + Math.random() * 85) + (Math.random() - 0.5) * 60,
-          vy: -40 - Math.random() * 75,
-          g: 185,
-          r: 2 + Math.random() * 2.5,
-          life: 0.75 + Math.random() * 0.4,
-          maxLife: 1.15,
-          color
-        });
-      }
-    }
-
-    function spawnShootingStar(tx = Math.random() * skyW * 0.8 + skyW * 0.1, ty = 30 + Math.random() * 90) {
-      const fromLeft = Math.random() > 0.35;
-      stars.push({
-        x: fromLeft ? tx - 140 : tx + 140,
-        y: Math.max(10, ty - 75),
-        vx: fromLeft ? 480 : -480,
-        vy: 155,
-        life: 0.65
-      });
-    }
-
-    function spawnParachuteGift(xPos, yPos) {
-      const startX = typeof xPos === 'number' ? xPos : (0.18 + Math.random() * 0.64) * skyW;
-      const startY = typeof yPos === 'number' ? yPos : 48;
-      parachuteGifts.push({
-        x: Math.max(46, Math.min(skyW - 46, startX)),
-        y: startY,
-        vy: 38 + Math.random() * 14,
-        phase: Math.random() * Math.PI * 2,
-        color: giftPalette[Math.floor(Math.random() * giftPalette.length)],
-        wobble: 0.9 + Math.random() * 0.5
-      });
-    }
-
-    // Drop 1 cheerful starter Parachute Gift gently 2.2s after Hero loads
-    const starterGiftTimer = setTimeout(() => {
-      if (document.getElementById('winterInteractiveCanvas') && parachuteGifts.length === 0) {
-        spawnParachuteGift();
-      }
-    }, 2200);
-
-    function spawnSnowballVolley() {
-      const originX = skyW > 1100 ? skyW * 0.79 : skyW * 0.72;
-      const originY = Math.max(180, skyH - 135);
-      for (let i = 0; i < 4; i++) {
-        particles.push({
-          x: originX,
-          y: originY,
-          vx: -180 - Math.random() * 240,
-          vy: -210 - Math.random() * 120,
-          g: 390,
-          r: 4.5 + Math.random() * 2.5,
-          life: 1.5,
-          maxLife: 1.5,
-          color: '#f8fafc'
-        });
-      }
     }
 
     function wipeSnowAt(clientX, clientY, forceSwipe = false) {
@@ -3789,7 +4135,7 @@
       }
       if (clearedAmount > 1.8) {
         spawnPowderPuffs(clientX, r.top - 2, dir, Math.min(9, Math.ceil(clearedAmount / 2)));
-        bumpCheer(1, 0, 1);
+        updateGlobalCheerHud(1);
       }
     }
 
@@ -3814,7 +4160,6 @@
       heroSearchInput.addEventListener('keydown', onHeroKeyJostle);
     }
 
-    // Wire Interactive SVG Elements (Moon, Santa Sleigh, Tree Star, Bulbs, Presents, Snowman)
     const ornamentPalette = ['#ef4444', '#fbbf24', '#38bdf8', '#22c55e', '#f472b6'];
     const treeModes = ['warm', 'cascade', 'aurora', 'festive'];
     let treeModeIdx = 0;
@@ -3826,36 +4171,12 @@
     let scarfIdx = 0;
 
     const onSceneClick = (e) => {
-      const moon = e.target.closest('#heroMoonGroup');
-      if (moon) {
-        e.stopPropagation();
-        playChime(987.77, 0.35, 'triangle');
-        spawnShootingStar(skyW * 0.25, 95);
-        spawnShootingStar(skyW * 0.65, 65);
-        const r = moon.getBoundingClientRect();
-        spawnPowderPuffs(r.left + r.width / 2, r.top + r.height / 2, 0, 14, '#fde047');
-        bumpCheer(5);
-        return;
-      }
-
-      const santa = e.target.closest('#heroSantaGroup');
-      if (santa) {
-        e.stopPropagation();
-        playChime(783.99, 0.28, 'triangle');
-        const sr = santa.getBoundingClientRect();
-        const hr = heroSec.getBoundingClientRect();
-        spawnParachuteGift(sr.left + sr.width * 0.5 - hr.left, sr.top + sr.height * 0.7 - hr.top);
-        spawnPowderPuffs(sr.left + 30, sr.top + 20, -1, 10, '#F3D97C');
-        bumpCheer(5);
-        return;
-      }
-
       const starBtn = e.target.closest('#heroTreeStar');
       if (starBtn) {
         e.stopPropagation();
         treeModeIdx = (treeModeIdx + 1) % treeModes.length;
         const mode = treeModes[treeModeIdx];
-        playChime(1046.5, 0.32, 'sine');
+        playHolidayChime(1046.5, 0.32, 'sine');
         document.querySelectorAll('.hero-tree-ornament').forEach((bulb, bi) => {
           bulb.classList.add('lit');
           const c = mode === 'aurora' ? (bi % 2 === 0 ? '#34d399' : '#38bdf8')
@@ -3865,7 +4186,7 @@
         });
         const br = starBtn.getBoundingClientRect();
         spawnPowderPuffs(br.left + br.width / 2, br.top + br.height / 2, 0, 16, '#FDE047');
-        bumpCheer(5);
+        updateGlobalCheerHud(5);
         return;
       }
 
@@ -3873,14 +4194,14 @@
       if (ornament) {
         e.stopPropagation();
         const freq = parseFloat(ornament.dataset.note) || 659.25;
-        playChime(freq, 0.28, 'sine');
+        playHolidayChime(freq, 0.28, 'sine');
         const curFill = ornament.getAttribute('fill');
         const nextC = ornamentPalette[(ornamentPalette.indexOf(curFill) + 1) % ornamentPalette.length];
         ornament.setAttribute('fill', nextC);
         ornament.classList.add('lit');
         const or = ornament.getBoundingClientRect();
         spawnPowderPuffs(or.left + or.width / 2, or.top + or.height / 2, 0, 8, nextC);
-        bumpCheer(3);
+        updateGlobalCheerHud(3);
         return;
       }
 
@@ -3890,11 +4211,12 @@
         giftBox.classList.remove('popped');
         void giftBox.offsetWidth;
         giftBox.classList.add('popped');
-        playChime(880, 0.3, 'triangle');
+        playHolidayChime(880, 0.3, 'triangle');
         const gr = giftBox.getBoundingClientRect();
         spawnPowderPuffs(gr.left + gr.width / 2, gr.top, 0, 16, '#fbbf24');
-        spawnParachuteGift();
-        bumpCheer(10, 1);
+        const api = skyApi();
+        if (api) api.spawnGift();
+        updateGlobalCheerHud(10, 1);
         return;
       }
 
@@ -3908,213 +4230,95 @@
         const sc = scarfColors[scarfIdx];
         snowman.querySelectorAll('[data-snowman-scarf]').forEach(el => el.setAttribute('fill', sc.main));
         snowman.querySelectorAll('[data-snowman-scarf-tail]').forEach(el => el.setAttribute('fill', sc.tail));
-        playChime(587.33, 0.24, 'triangle');
+        playHolidayChime(587.33, 0.24, 'triangle');
         spawnSnowballVolley();
-        bumpCheer(5);
+        updateGlobalCheerHud(5);
         return;
       }
     };
     heroSec.addEventListener('click', onSceneClick);
 
-    // Click Sky / Falling Parachute Gift Handler
-    const onHeroSkyClick = (e) => {
-      if (e.target.closest('a, button, input, select, .hero-recent-dock, #heroTreeStar, .hero-tree-ornament, .hero-tree-gift, #heroSnowmanGroup, #heroMoonGroup, #heroSantaGroup')) return;
-      const hr = heroSec.getBoundingClientRect();
-      const x = e.clientX - hr.left;
-      const y = e.clientY - hr.top;
-
-      // Check Parachute Gift hit
-      for (let i = parachuteGifts.length - 1; i >= 0; i--) {
-        const g = parachuteGifts[i];
-        if (Math.hypot(g.x - x, g.y - y) < 42) {
-          parachuteGifts.splice(i, 1);
-          playChime(880, 0.25, 'triangle');
-          setTimeout(() => playChime(1174.66, 0.28, 'sine'), 80);
-          spawnPowderPuffs(e.clientX, e.clientY, 0, 18, '#FDE047');
-          spawnPowderPuffs(e.clientX, e.clientY, 0, 10, g.color);
-          bumpCheer(10, 1);
-          return;
-        }
-      }
-
-      // Click empty upper sky -> shooting star + sparkle
-      if (y < hr.height * 0.6) {
-        spawnShootingStar(x, y);
-        spawnPowderPuffs(e.clientX, e.clientY, 0, 7, '#bae6fd');
-        playChime(1318.5, 0.14, 'sine');
-        bumpCheer(2);
-      }
-    };
-    heroSec.addEventListener('pointerdown', onHeroSkyClick);
-
-    // Wire Frosted Pill Controls (Drop Gift & Sound Toggle)
     const dropGiftBtn = document.getElementById('btnDropHeroGift');
     if (dropGiftBtn) {
       dropGiftBtn.addEventListener('click', () => {
-        playChime(783.99, 0.2, 'triangle');
-        spawnParachuteGift();
+        playHolidayChime(783.99, 0.2, 'triangle');
+        const api = skyApi();
+        if (api) api.spawnGift();
       });
     }
     const soundBtn = document.getElementById('btnWinterSound');
     if (soundBtn) {
       soundBtn.addEventListener('click', () => {
-        soundOn = !soundOn;
-        soundBtn.classList.toggle('muted', !soundOn);
-        soundBtn.innerHTML = soundOn ? getUiSvg('volume2') : getUiSvg('volumeX');
-        soundBtn.title = soundOn ? 'Mute festive chimes' : 'Enable festive chimes';
+        winterGlobalState.soundOn = !winterGlobalState.soundOn;
+        soundBtn.classList.toggle('muted', !winterGlobalState.soundOn);
+        soundBtn.innerHTML = winterGlobalState.soundOn ? getUiSvg('volume2') : getUiSvg('volumeX');
+        soundBtn.title = winterGlobalState.soundOn ? 'Mute festive chimes' : 'Enable festive chimes';
       });
     }
 
-    let animId = null;
+    let driftAnimId = null;
     let lastTs = 0;
-    let nextAutoGiftAt = 13;
     let driftAccumTimer = 0;
 
-    function renderLoop(ts) {
-      if (!document.getElementById('winterInteractiveCanvas')) return;
+    function driftLoop(ts) {
+      if (!document.getElementById('searchSnowDriftCanvas')) return;
       if (!lastTs) lastTs = ts;
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
 
-      if (!document.hidden) {
-        // A. Accumulate & Smooth Search Bar Snow Drift
-        if (driftCtx && driftHeights.length > 0 && isSnowEnabled()) {
-          driftAccumTimer += dt;
-          if (driftAccumTimer > 0.09) {
-            driftAccumTimer = 0;
-            const dropCol = 4 + Math.floor(Math.random() * Math.max(1, driftHeights.length - 8));
-            const edgeFade = Math.sin((dropCol / (driftHeights.length - 1)) * Math.PI);
-            if (driftHeights[dropCol] < 13 * edgeFade) {
-              driftHeights[dropCol] += 0.9 * edgeFade;
-            }
+      if (!document.hidden && driftCtx && driftHeights.length > 0 && isSnowEnabled()) {
+        driftAccumTimer += dt;
+        if (driftAccumTimer > 0.09) {
+          driftAccumTimer = 0;
+          const dropCol = 4 + Math.floor(Math.random() * Math.max(1, driftHeights.length - 8));
+          const edgeFade = Math.sin((dropCol / (driftHeights.length - 1)) * Math.PI);
+          if (driftHeights[dropCol] < 13 * edgeFade) {
+            driftHeights[dropCol] += 0.9 * edgeFade;
           }
-          // Smooth diffusion pass for velvety snow mound contour
-          for (let i = 1; i < driftHeights.length - 1; i++) {
-            driftHeights[i] = driftHeights[i] * 0.84 + (driftHeights[i - 1] + driftHeights[i + 1]) * 0.08;
-          }
-          driftCtx.clearRect(0, 0, driftW, 24);
-          driftCtx.beginPath();
-          const lastIdx = driftHeights.length - 1;
-          for (let i = 0; i <= lastIdx; i++) {
-            const x = i * 2;
-            const edgeDrop = Math.pow(Math.abs(i / lastIdx - 0.5) * 2, 3.2) * 3.5;
-            const topY = Math.max(2, 18 + edgeDrop - driftHeights[i]);
-            if (i === 0) driftCtx.moveTo(x, topY);
-            else driftCtx.lineTo(x, topY);
-          }
-          for (let i = lastIdx; i >= 0; i--) {
-            const x = i * 2;
-            const edgeDrop = Math.pow(Math.abs(i / lastIdx - 0.5) * 2, 3.2) * 3.5;
-            driftCtx.lineTo(x, 18 + edgeDrop + 1.5);
-          }
-          driftCtx.closePath();
-          const grad = driftCtx.createLinearGradient(0, 4, 0, 22);
-          grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
-          grad.addColorStop(1, 'rgba(186, 230, 253, 0.78)');
-          driftCtx.fillStyle = grad;
-          driftCtx.fill();
         }
-
-        // B. Render Interactive Sky Elements (Parachute Gifts, Shooting Stars, Swept Snow Puffs)
-        skyCtx.clearRect(0, 0, skyW, skyH);
-
-        nextAutoGiftAt -= dt;
-        if (nextAutoGiftAt <= 0) {
-          nextAutoGiftAt = 13;
-          if (parachuteGifts.length < 2) spawnParachuteGift();
+        for (let i = 1; i < driftHeights.length - 1; i++) {
+          driftHeights[i] = driftHeights[i] * 0.84 + (driftHeights[i - 1] + driftHeights[i + 1]) * 0.08;
         }
-
-        for (let i = stars.length - 1; i >= 0; i--) {
-          const st = stars[i];
-          st.x += st.vx * dt;
-          st.y += st.vy * dt;
-          st.life -= dt;
-          if (st.life <= 0) { stars.splice(i, 1); continue; }
-          skyCtx.strokeStyle = `rgba(254, 240, 138, ${Math.min(1, st.life * 1.5)})`;
-          skyCtx.lineWidth = 2.2;
-          skyCtx.beginPath();
-          skyCtx.moveTo(st.x, st.y);
-          skyCtx.lineTo(st.x - st.vx * 0.09, st.y - st.vy * 0.09);
-          skyCtx.stroke();
-          skyCtx.fillStyle = '#ffffff';
-          skyCtx.beginPath();
-          skyCtx.arc(st.x, st.y, 2.2, 0, Math.PI * 2);
-          skyCtx.fill();
+        driftCtx.clearRect(0, 0, driftW, 24);
+        driftCtx.beginPath();
+        const lastIdx = driftHeights.length - 1;
+        for (let i = 0; i <= lastIdx; i++) {
+          const x = i * 2;
+          const edgeDrop = Math.pow(Math.abs(i / lastIdx - 0.5) * 2, 3.2) * 3.5;
+          const topY = Math.max(2, 18 + edgeDrop - driftHeights[i]);
+          if (i === 0) driftCtx.moveTo(x, topY);
+          else driftCtx.lineTo(x, topY);
         }
-
-        for (let i = parachuteGifts.length - 1; i >= 0; i--) {
-          const g = parachuteGifts[i];
-          g.phase += dt * g.wobble * 2;
-          g.y += g.vy * dt;
-          g.x += Math.sin(g.phase) * 26 * dt;
-          if (g.y > skyH - 26) {
-            parachuteGifts.splice(i, 1);
-            continue;
-          }
-          skyCtx.save();
-          skyCtx.translate(g.x, g.y);
-          skyCtx.rotate(Math.sin(g.phase) * 0.09);
-          // Canopy
-          skyCtx.fillStyle = '#FFF8EE';
-          skyCtx.beginPath();
-          skyCtx.arc(0, -14, 15, Math.PI, 0);
-          skyCtx.fill();
-          skyCtx.fillStyle = g.color;
-          skyCtx.beginPath();
-          skyCtx.arc(0, -14, 15, Math.PI * 1.25, Math.PI * 1.75);
-          skyCtx.lineTo(0, -14);
-          skyCtx.closePath();
-          skyCtx.fill();
-          // Strings
-          skyCtx.strokeStyle = 'rgba(253, 224, 71, 0.8)';
-          skyCtx.lineWidth = 1.1;
-          skyCtx.beginPath();
-          skyCtx.moveTo(-13, -14); skyCtx.lineTo(-5, 2);
-          skyCtx.moveTo(13, -14); skyCtx.lineTo(5, 2);
-          skyCtx.stroke();
-          // Gift Box
-          skyCtx.fillStyle = g.color;
-          skyCtx.fillRect(-10, 2, 20, 17);
-          skyCtx.fillStyle = '#FDE047';
-          skyCtx.fillRect(-2, 2, 4, 17);
-          skyCtx.fillRect(-10, 9, 20, 3);
-          skyCtx.restore();
+        for (let i = lastIdx; i >= 0; i--) {
+          const x = i * 2;
+          const edgeDrop = Math.pow(Math.abs(i / lastIdx - 0.5) * 2, 3.2) * 3.5;
+          driftCtx.lineTo(x, 18 + edgeDrop + 1.5);
         }
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.vy += p.g * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.life -= dt;
-          if (p.life <= 0) { particles.splice(i, 1); continue; }
-          skyCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
-          skyCtx.fillStyle = p.color || '#ffffff';
-          skyCtx.beginPath();
-          skyCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          skyCtx.fill();
-        }
-        skyCtx.globalAlpha = 1;
+        driftCtx.closePath();
+        const grad = driftCtx.createLinearGradient(0, 4, 0, 22);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        grad.addColorStop(1, 'rgba(186, 230, 253, 0.78)');
+        driftCtx.fillStyle = grad;
+        driftCtx.fill();
       }
-      animId = requestAnimationFrame(renderLoop);
+      driftAnimId = requestAnimationFrame(driftLoop);
     }
-    animId = requestAnimationFrame(renderLoop);
+    driftAnimId = requestAnimationFrame(driftLoop);
+
+    const onResizeDrift = () => initDriftArray();
+    window.addEventListener('resize', onResizeDrift, { passive: true });
 
     winterPlaygroundCleanup = () => {
-      clearTimeout(starterGiftTimer);
-      if (animId) cancelAnimationFrame(animId);
+      if (driftAnimId) cancelAnimationFrame(driftAnimId);
       if (heroSearch) {
         heroSearch.removeEventListener('mousemove', onHeroSearchMove);
         heroSearch.removeEventListener('touchmove', onHeroSearchMove);
       }
       if (heroSearchInput) heroSearchInput.removeEventListener('keydown', onHeroKeyJostle);
       heroSec.removeEventListener('click', onSceneClick);
-      heroSec.removeEventListener('pointerdown', onHeroSkyClick);
-      window.removeEventListener('resize', resizeSkyCanvas);
+      window.removeEventListener('resize', onResizeDrift);
       if (driftCanvas) driftCanvas.remove();
-      if (skyCanvas) skyCanvas.remove();
     };
-    window.addEventListener('resize', resizeSkyCanvas, { passive: true });
   }
 
   function syncSeasonalHomepageContent(themeId) {
@@ -4283,6 +4487,7 @@
     if (themeObj.hasSnow && isSnowEnabled()) startSnowfall();
     else stopSnowfall();
 
+    syncGlobalWinterSky(validId === 'christmas');
     syncSeasonalHomepageContent(validId);
   }
 

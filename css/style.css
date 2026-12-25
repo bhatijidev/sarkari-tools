@@ -2214,38 +2214,38 @@ body.dark .preview-panel strong, body.seasonal-dark .preview-panel strong {
 }
 
 /* Overriding inline-styled white and light surfaces inside workspaces */
-body.dark .tool-workspace div[style*="#fff"],
-body.seasonal-dark .tool-workspace div[style*="#fff"],
-body.dark .tool-workspace div[style*="#ffffff"],
-body.seasonal-dark .tool-workspace div[style*="#ffffff"],
-body.dark .tool-workspace div[style*="255, 255, 255"],
-body.seasonal-dark .tool-workspace div[style*="255, 255, 255"],
-body.dark .tool-workspace div[style*="#f8fafc"],
-body.seasonal-dark .tool-workspace div[style*="#f8fafc"],
-body.dark .tool-workspace div[style*="#f0fdf4"],
-body.seasonal-dark .tool-workspace div[style*="#f0fdf4"],
-body.dark .tool-workspace div[style*="#f1f5f9"],
-body.seasonal-dark .tool-workspace div[style*="#f1f5f9"],
-body.dark .tool-workspace div[style*="#eff6ff"],
-body.seasonal-dark .tool-workspace div[style*="#eff6ff"],
-body.dark .tool-workspace div[style*="#eef2ff"],
-body.seasonal-dark .tool-workspace div[style*="#eef2ff"],
-body.dark .tool-workspace div[style*="#faf5ff"],
-body.seasonal-dark .tool-workspace div[style*="#faf5ff"],
-body.dark .tool-workspace div[style*="#fdfaf5"],
-body.seasonal-dark .tool-workspace div[style*="#fdfaf5"],
-body.dark .tool-workspace div[style*="#fffcf8"],
-body.seasonal-dark .tool-workspace div[style*="#fffcf8"],
-body.dark .tool-workspace div[style*="#fef3c7"],
-body.seasonal-dark .tool-workspace div[style*="#fef3c7"],
-body.dark .tool-workspace div[style*="background: white"],
-body.seasonal-dark .tool-workspace div[style*="background: white"],
-body.dark .tool-workspace div[style*="background:white"],
-body.seasonal-dark .tool-workspace div[style*="background:white"],
-body.dark .tool-workspace div[style*="background: #fff;"],
-body.seasonal-dark .tool-workspace div[style*="background: #fff;"],
-body.dark .tool-workspace div[style*="background: #ffffff;"],
-body.seasonal-dark .tool-workspace div[style*="background: #ffffff;"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fff"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fff"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#ffffff"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#ffffff"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="255, 255, 255"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="255, 255, 255"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f8fafc"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f8fafc"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f0fdf4"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f0fdf4"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f1f5f9"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#f1f5f9"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#eff6ff"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#eff6ff"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#eef2ff"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#eef2ff"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#faf5ff"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#faf5ff"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fdfaf5"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fdfaf5"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fffcf8"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fffcf8"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fef3c7"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="#fef3c7"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: white"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: white"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background:white"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background:white"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: #fff;"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: #fff;"],
+body.dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: #ffffff;"],
+body.seasonal-dark .tool-workspace div:not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage)[style*="background: #ffffff;"],
 body.dark .tool-workspace label[style*="#eef2ff"],
 body.seasonal-dark .tool-workspace label[style*="#eef2ff"],
 body.dark .tool-workspace label[style*="#eff6ff"],
@@ -4459,9 +4459,10 @@ body.dark .most-used-item, body.seasonal-dark .most-used-item {
   background: #1B2436;
   border-color: #2D3C56;
 }
-html.dark .most-used-icon,
-html.seasonal-dark .most-used-icon,
-body.dark .most-used-icon, body.seasonal-dark .most-used-icon {
+html.dark .most-used-icon:not([class*="-tools"]),
+html.seasonal-dark .most-used-icon:not([class*="-tools"]),
+body.dark .most-used-icon:not([class*="-tools"]),
+body.seasonal-dark .most-used-icon:not([class*="-tools"]) {
   background: #0F172A;
   border-color: #2D3C56;
 }
@@ -4879,9 +4880,10 @@ body.dark .hero-recent-item, body.seasonal-dark .hero-recent-item {
   background: #1B2436;
   border-color: #2D3C56;
 }
-html.dark .hero-recent-icon,
-html.seasonal-dark .hero-recent-icon,
-body.dark .hero-recent-icon, body.seasonal-dark .hero-recent-icon {
+html.dark .hero-recent-icon:not([class*="-tools"]),
+html.seasonal-dark .hero-recent-icon:not([class*="-tools"]),
+body.dark .hero-recent-icon:not([class*="-tools"]),
+body.seasonal-dark .hero-recent-icon:not([class*="-tools"]) {
   background: #0F172A;
   border-color: #2D3C56;
 }
@@ -5285,7 +5287,7 @@ html[data-seasonal="christmas"] .hero {
   padding-bottom: var(--space-20);
 }
 
-/* Illustrated Winter Scene Overlay (Moon, Aurora, Interactive Trees, Snowman, Snowy Hills, Santa) */
+/* Illustrated Winter Horizon Scene (Snowy Hills, Interactive Trees & Snowman on Home) */
 .hero-winter-scene {
   position: absolute;
   inset: 0;
@@ -5303,6 +5305,129 @@ html[data-seasonal="christmas"] .hero {
   height: 100%;
   display: block;
   pointer-events: none;
+}
+
+.hero-hills-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 220px;
+  pointer-events: none;
+}
+
+.hero-prop-left-tree {
+  position: absolute;
+  left: clamp(12px, 3vw, 58px);
+  bottom: 14px;
+  width: clamp(132px, 13vw, 198px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-prop-right-group {
+  position: absolute;
+  right: clamp(12px, 3vw, 60px);
+  bottom: 14px;
+  width: clamp(195px, 19vw, 290px);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .hero-prop-left-tree {
+    width: 108px;
+    left: 6px;
+    bottom: 8px;
+    opacity: 0.55;
+  }
+  .hero-prop-right-group {
+    width: 146px;
+    right: 6px;
+    bottom: 8px;
+    opacity: 0.55;
+  }
+}
+
+/* Global Interactive Moving Moon, Flying Santa & Parachute Gifts Layer (ALL PAGES) */
+#globalWinterSky {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 960;
+  overflow: hidden;
+}
+
+#globalSkyInteractiveCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#globalWinterMoon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 962;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 18px rgba(254, 240, 138, 0.55));
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+#globalWinterMoon:hover {
+  filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.92));
+}
+
+#globalWinterMoon:active {
+  cursor: grabbing;
+}
+
+#globalSantaSleigh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 176px;
+  height: 68px;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 963;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+#globalSantaSleigh:hover {
+  filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.9));
+}
+
+@media (max-width: 640px) {
+  #globalWinterMoon {
+    width: 52px;
+    height: 52px;
+  }
+  #globalSantaSleigh {
+    width: 126px;
+    height: 50px;
+  }
 }
 
 .winter-hit-target {
@@ -5379,12 +5504,6 @@ html[data-seasonal="christmas"] .hero {
   animation-delay: -5.5s;
 }
 
-@keyframes santaSceneFly {
-  0% { transform: translate(-220px, 24px); opacity: 0.96; }
-  50% { transform: translate(620px, 12px); opacity: 1; }
-  100% { transform: translate(1520px, 22px); opacity: 0.96; }
-}
-
 /* Search Bar Interactive Snow Drift Layer */
 #searchSnowDriftCanvas {
   position: absolute;
@@ -5394,16 +5513,6 @@ html[data-seasonal="christmas"] .hero {
   height: 24px;
   pointer-events: none;
   z-index: 120;
-}
-
-/* Interactive Sky Overlay Canvas (Parachute Gifts, Shooting Stars, Swept Snow Puffs) */
-#winterInteractiveCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9;
 }
 
 /* Sleek Interactive Winter HUD Counter Pill */
@@ -5947,12 +6056,12 @@ html.dark body .flag-btn {
 }
 
 /* Broad exact light-neutral background override across ALL pages (excludes printable sheets, badges & canvases) */
-html.dark main :not(.resume-a4-sheet):not(.biodata-sheet):not(.bill-paper):not(#billPaper):not(.letter-a4-sheet):not(.handwriting-sheet):not(.fb-card-preview):not(.tw-card-preview):not(.serp-card):not(.tweet-card-preview):not(.ig-card):not(.color-swatch):not(canvas):is([style*="#f8fafc"],[style*="#f1f5f9"],[style*="#f9fafb"],[style*="#f0fdf4"],[style*="#f3e8ff"],[style*="#f5f3ff"],[style*="#faf5ff"],[style*="#fafafa"],[style*="#fafbfc"],[style*="#fdfaf5"],[style*="#fdf2f8"],[style*="#fee2e2"],[style*="#fef2f2"],[style*="#fef3c7"],[style*="#fef9c3"],[style*="#eff6ff"],[style*="#ecfdf5"],[style*="#e0e7ff"],[style*="#e0f2fe"],[style*="#e2e8f0"],[style*="#ede9fe"],[style*="#eef2ff"],[style*="#fff7ed"],[style*="#fff8f0"],[style*="#fff9f2"],[style*="#fffbeb"],[style*="#fffbf5"],[style*="#fffcf8"],[style*="#fffdfa"],[style*="#ffffff"],[style*="background: #fff;"],[style*="background:#fff;"],[style*="background: white"]),
-html.seasonal-dark main :not(.resume-a4-sheet):not(.biodata-sheet):not(.bill-paper):not(#billPaper):not(.letter-a4-sheet):not(.handwriting-sheet):not(.fb-card-preview):not(.tw-card-preview):not(.serp-card):not(.tweet-card-preview):not(.ig-card):not(.color-swatch):not(canvas):is([style*="#f8fafc"],[style*="#f1f5f9"],[style*="#f9fafb"],[style*="#f0fdf4"],[style*="#f3e8ff"],[style*="#f5f3ff"],[style*="#faf5ff"],[style*="#fafafa"],[style*="#fafbfc"],[style*="#fdfaf5"],[style*="#fdf2f8"],[style*="#fee2e2"],[style*="#fef2f2"],[style*="#fef3c7"],[style*="#fef9c3"],[style*="#eff6ff"],[style*="#ecfdf5"],[style*="#e0e7ff"],[style*="#e0f2fe"],[style*="#e2e8f0"],[style*="#ede9fe"],[style*="#eef2ff"],[style*="#fff7ed"],[style*="#fff8f0"],[style*="#fff9f2"],[style*="#fffbeb"],[style*="#fffbf5"],[style*="#fffcf8"],[style*="#fffdfa"],[style*="#ffffff"],[style*="background: #fff;"],[style*="background:#fff;"],[style*="background: white"]),
-html.seasonal-dark main [style*="linear-gradient"][style*="#eff6ff"],
-html.seasonal-dark main [style*="linear-gradient"][style*="#f0fdf4"],
-html.dark main [style*="linear-gradient"][style*="#eff6ff"],
-html.dark main [style*="linear-gradient"][style*="#f0fdf4"] {
+html.dark main :not(.resume-a4-sheet):not(.biodata-sheet):not(.bill-paper):not(#billPaper):not(.letter-a4-sheet):not(.handwriting-sheet):not(.fb-card-preview):not(.tw-card-preview):not(.serp-card):not(.tweet-card-preview):not(.ig-card):not(.color-swatch):not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage):not(canvas):is([style*="#f8fafc"],[style*="#f1f5f9"],[style*="#f9fafb"],[style*="#f0fdf4"],[style*="#f3e8ff"],[style*="#f5f3ff"],[style*="#faf5ff"],[style*="#fafafa"],[style*="#fafbfc"],[style*="#fdfaf5"],[style*="#fdf2f8"],[style*="#fee2e2"],[style*="#fef2f2"],[style*="#fef3c7"],[style*="#fef9c3"],[style*="#eff6ff"],[style*="#ecfdf5"],[style*="#e0e7ff"],[style*="#e0f2fe"],[style*="#e2e8f0"],[style*="#ede9fe"],[style*="#eef2ff"],[style*="#fff7ed"],[style*="#fff8f0"],[style*="#fff9f2"],[style*="#fffbeb"],[style*="#fffbf5"],[style*="#fffcf8"],[style*="#fffdfa"],[style*="#ffffff"],[style*="background: #fff;"],[style*="background:#fff;"],[style*="background: white"]),
+html.seasonal-dark main :not(.resume-a4-sheet):not(.biodata-sheet):not(.bill-paper):not(#billPaper):not(.letter-a4-sheet):not(.handwriting-sheet):not(.fb-card-preview):not(.tw-card-preview):not(.serp-card):not(.tweet-card-preview):not(.ig-card):not(.color-swatch):not(.shadow-stage):not(.shadow-stage-box):not(.grad-stage):not(canvas):is([style*="#f8fafc"],[style*="#f1f5f9"],[style*="#f9fafb"],[style*="#f0fdf4"],[style*="#f3e8ff"],[style*="#f5f3ff"],[style*="#faf5ff"],[style*="#fafafa"],[style*="#fafbfc"],[style*="#fdfaf5"],[style*="#fdf2f8"],[style*="#fee2e2"],[style*="#fef2f2"],[style*="#fef3c7"],[style*="#fef9c3"],[style*="#eff6ff"],[style*="#ecfdf5"],[style*="#e0e7ff"],[style*="#e0f2fe"],[style*="#e2e8f0"],[style*="#ede9fe"],[style*="#eef2ff"],[style*="#fff7ed"],[style*="#fff8f0"],[style*="#fff9f2"],[style*="#fffbeb"],[style*="#fffbf5"],[style*="#fffcf8"],[style*="#fffdfa"],[style*="#ffffff"],[style*="background: #fff;"],[style*="background:#fff;"],[style*="background: white"]),
+html.seasonal-dark main :not(.grad-stage)[style*="linear-gradient"][style*="#eff6ff"],
+html.seasonal-dark main :not(.grad-stage)[style*="linear-gradient"][style*="#f0fdf4"],
+html.dark main :not(.grad-stage)[style*="linear-gradient"][style*="#eff6ff"],
+html.dark main :not(.grad-stage)[style*="linear-gradient"][style*="#f0fdf4"] {
   background: #121A2D !important;
   border-color: #24324B !important;
   color: #E2E8F0 !important;

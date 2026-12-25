@@ -367,33 +367,6 @@
     });
   }
 
-  async function fetchEbayAutosugProxy(seed, timeoutMs) {
-    const target = `https://autosug.ebay.com/autosug?kwd=${encodeURIComponent(seed)}&sId=0&fmt=osr`;
-    const proxyUrls = [
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-      `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
-    ];
-    for (const pUrl of proxyUrls) {
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const t = controller ? setTimeout(() => controller.abort(), timeoutMs || 2600) : null;
-      try {
-        const resp = await fetch(pUrl, controller ? { signal: controller.signal } : undefined);
-        if (t) clearTimeout(t);
-        if (!resp.ok) continue;
-        const data = await resp.json();
-        if (data && typeof data === 'object' && Array.isArray(data.res)) {
-          return data.res.map(x => String(x || '').trim()).filter(Boolean);
-        }
-        if (Array.isArray(data) && Array.isArray(data[1])) {
-          return data[1].map(x => String(x || '').trim()).filter(Boolean);
-        }
-      } catch (_) {
-        if (t) clearTimeout(t);
-      }
-    }
-    return [];
-  }
-
   function cleanSuggestion(raw, stripPlatformWords) {
     let s = String(raw || '').toLowerCase().trim();
     if (stripPlatformWords) {
@@ -500,8 +473,8 @@
         })
       );
       tasks.push(
-        fetchEbayAutosugProxy(cleanSeed, 2800).then(arr => {
-          if (arr.length) sources.add('eBay Autosug Live');
+        fetchGoogleSuggestJsonp(`${cleanSeed} ebay`, true, 2800).then(arr => {
+          if (arr.length) sources.add('eBay Shopping Live');
           arr.forEach((kw, i) => record(kw, 'ebay', i, true));
         })
       );
@@ -933,13 +906,14 @@
 
     const etsyTitle = finalParts.join(' | ');
 
-    // 2. Etsy 13 Tags (strictly <= 20 chars, refined cross-combinations + stop-word cleanup)
-    const candidates = [];
+    // 2. Etsy 13 Tags (strictly <= 20 chars, multi-word buyer phrases prioritized first)
+    const multiCandidates = [];
+    const singleCandidates = [];
     const pushCand = (raw) => {
       const trimmed = trimEdgeStopWords(raw);
-      if (trimmed.length >= 3 && trimmed.length <= 20) {
-        candidates.push(trimmed);
-      }
+      if (trimmed.length < 3 || trimmed.length > 20) return;
+      if (trimmed.includes(' ')) multiCandidates.push(trimmed);
+      else singleCandidates.push(trimmed);
     };
 
     if (pn) pushCand(pn);
@@ -947,48 +921,53 @@
     if (feat && pn) pushCand(`${feat} ${pn}`);
     if (occ && pn) pushCand(`${occ} ${pn}`);
 
-    // Sub-phrases from Product Name
+    // Sub-phrases from Product Name (multi-word combos before single nouns)
     const pnWords = pn.split(' ').filter(Boolean);
     if (pnWords.length >= 2) {
-      for (let i = 0; i < pnWords.length; i++) {
-        for (let j = i + 1; j <= pnWords.length; j++) {
-          const sub = pnWords.slice(i, j).join(' ');
-          if (sub.toLowerCase() !== pn.toLowerCase() && sub.length >= 4) {
-            pushCand(sub);
-          }
+      for (let len = pnWords.length; len >= 2; len--) {
+        for (let i = 0; i <= pnWords.length - len; i++) {
+          const sub = pnWords.slice(i, i + len).join(' ');
+          if (sub.toLowerCase() !== pn.toLowerCase()) pushCand(sub);
         }
       }
     }
 
-    // Cross combinations with core noun (refined Step 744 logic)
+    // Cross combinations with core noun: only pair true descriptors (material & feature) — not pronouns/occasions
     const coreNoun = pnWords.length ? pnWords[pnWords.length - 1] : '';
-    [mat, feat, occ, cat].forEach(prefix => {
-      if (!prefix) return;
-      if (coreNoun) {
-        pushCand(`${prefix} ${coreNoun}`);
-        const firstWord = prefix.split(' ')[0];
-        if (firstWord && firstWord.toLowerCase() !== coreNoun.toLowerCase()) {
-          pushCand(`${firstWord} ${coreNoun}`);
-        }
-      }
-      pushCand(prefix);
+    const skipJoin = new Set(['him', 'her', 'men', 'mens', 'women', 'womens', 'gift', 'gifts', 'for', 'and', 'with', 'the', 'birthday', 'anniversary', 'christmas', 'wedding', 'bridal', 'housewarming', 'holiday', 'lining', 'zipper', 'closure', 'burn', 'jar', 'hour', 'size', 'band', 'filter', 'mount', 'set', 'pack']);
+    [mat, feat].forEach(prefix => {
+      if (!prefix || !coreNoun) return;
+      pushCand(`${prefix} ${coreNoun}`);
+      prefix.split(' ')
+        .filter(w => w.length >= 4 && !STOP_WORDS.has(w.toLowerCase()) && !skipJoin.has(w.toLowerCase()) && w.toLowerCase() !== coreNoun.toLowerCase())
+        .slice(0, 3)
+        .forEach(pw => pushCand(`${pw} ${coreNoun}`));
     });
 
-    // Meaningful adjacent word pairs across inputs (skipping stop-words-only junk)
-    const featOccWords = `${mat} ${feat} ${occ} ${cat}`.split(' ').filter(w => w.length > 2 && !STOP_WORDS.has(w.toLowerCase()));
-    for (let i = 0; i < featOccWords.length - 1; i++) {
-      pushCand(`${featOccWords[i]} ${featOccWords[i + 1]}`);
-    }
+    // Natural phrases from occasion/recipient, category & material/feature attributes
+    [occ, cat, mat, feat].forEach(full => {
+      if (!full) return;
+      pushCand(full);
+      const words = full.split(' ').filter(w => w.length >= 2);
+      // Capture 2-3 word natural buyer sub-phrases (e.g. "Gift For Him", "Motorcycle Riding", "Men Outerwear")
+      for (let len = Math.min(3, words.length); len >= 2; len--) {
+        for (let i = 0; i <= words.length - len; i++) {
+          const phrase = words.slice(i, i + len).join(' ');
+          if (phrase.toLowerCase() !== full.toLowerCase()) pushCand(phrase);
+        }
+      }
+    });
 
-    // Extra user keywords
+    // Meaningful adjacent multi-word pairs across extra inputs
     extraList.forEach(pushCand);
-
-    // High-converting evergreen Etsy tags
     ETSY_UNIVERSAL_TAGS.forEach(pushCand);
+
+    // Single words strictly as last-resort fallback after all multi-word phrases
+    pnWords.forEach(pushCand);
 
     const seen = new Set();
     const allUnique = [];
-    for (const raw of candidates) {
+    for (const raw of [...multiCandidates, ...singleCandidates]) {
       const t = toTitleCase(raw);
       const lower = t.toLowerCase();
       if (t && t.length <= 20 && !seen.has(lower)) {

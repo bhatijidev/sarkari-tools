@@ -103,6 +103,7 @@
         <button type="button" class="btn btn-outline btn-sm stop-del" style="padding:3px 7px; color:#dc2626;" ${stops.length <= 2 ? 'disabled' : ''}>✕</button>
       </div>
     `).join('');
+    btnAddGradStop.disabled = stops.length >= 6;
   }
 
   gradStopsContainer.addEventListener('input', (e) => {
@@ -155,10 +156,15 @@
     return parts.join(',\n    ');
   }
 
+  function getGradientAngle() {
+    const parsed = parseInt(gradAngle.value, 10);
+    return Number.isNaN(parsed) ? 135 : parsed;
+  }
+
   function buildGradientCss() {
     const sorted = stops.slice().sort((a, b) => a.pos - b.pos);
     const stopsStr = sorted.map(s => `${s.color} ${s.pos}%`).join(', ');
-    const deg = parseInt(gradAngle.value, 10) || 135;
+    const deg = getGradientAngle();
     if (gradType.value === 'radial') return `radial-gradient(circle, ${stopsStr})`;
     if (gradType.value === 'conic') return `conic-gradient(from ${deg}deg, ${stopsStr})`;
     return `linear-gradient(${deg}deg, ${stopsStr})`;
@@ -171,6 +177,7 @@
     document.getElementById('vShBlur').textContent = shBlur.value + 'px';
     document.getElementById('vShAlpha').textContent = (parseInt(shAlpha.value, 10) / 100).toFixed(2);
     document.getElementById('vGradAngle').textContent = gradAngle.value + '°';
+    gradAngle.disabled = gradType.value === 'radial';
 
     if (mode === 'shadow') {
       const shVal = buildSmoothShadowCss();
@@ -180,9 +187,10 @@
       shadowPreviewBox.style.boxShadow = shVal.replace(/\n\s+/g, ' ');
       cssOutputBlock.textContent = `.card-elevated {\n  box-shadow:\n    ${shVal};\n}`;
     } else {
+      const sorted = stops.slice().sort((a, b) => a.pos - b.pos);
       const gVal = buildGradientCss();
       gradientStage.style.background = gVal;
-      cssOutputBlock.textContent = `.gradient-surface {\n  background: ${stops[0].color};\n  background: ${gVal};\n}`;
+      cssOutputBlock.textContent = `.gradient-surface {\n  background: ${sorted[0].color};\n  background: ${gVal};\n}`;
     }
   }
 
@@ -191,10 +199,41 @@
     el.addEventListener('change', render);
   });
 
-  btnCopyCssMain.addEventListener('click', () => {
-    navigator.clipboard?.writeText(cssOutputBlock.textContent).then(() => {
+  function copyCssFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  function showCopyFeedback(ok) {
+    if (ok) {
+      const orig = btnCopyCssMain.textContent;
+      btnCopyCssMain.textContent = '✅ Copied!';
+      setTimeout(() => { btnCopyCssMain.textContent = orig; }, 1600);
       if (window.showToast) window.showToast('CSS code copied to clipboard!', 'success');
-    });
+    } else if (window.showToast) {
+      window.showToast('Unable to copy automatically. Select and copy manually.', 'error');
+    }
+  }
+
+  btnCopyCssMain.addEventListener('click', () => {
+    const text = cssOutputBlock.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showCopyFeedback(true),
+        () => showCopyFeedback(copyCssFallback(text))
+      );
+    } else {
+      showCopyFeedback(copyCssFallback(text));
+    }
   });
 
   btnDownloadGradPng.addEventListener('click', () => {
@@ -202,13 +241,21 @@
     c.width = 1920; c.height = 1080;
     const g = c.getContext('2d');
     const sorted = stops.slice().sort((a, b) => a.pos - b.pos);
+    const deg = getGradientAngle();
     let fillGrad;
     if (gradType.value === 'radial') {
-      fillGrad = g.createRadialGradient(960, 540, 20, 960, 540, 960);
+      fillGrad = g.createRadialGradient(960, 540, 0, 960, 540, Math.hypot(960, 540));
+    } else if (gradType.value === 'conic') {
+      if (typeof g.createConicGradient !== 'function') {
+        if (window.showToast) window.showToast('Your browser does not support conic gradient PNG export.', 'error');
+        return;
+      }
+      fillGrad = g.createConicGradient((deg - 90) * Math.PI / 180, 960, 540);
     } else {
-      const rad = ((parseInt(gradAngle.value, 10) || 135) - 90) * Math.PI / 180;
-      const dx = Math.cos(rad) * 960;
-      const dy = Math.sin(rad) * 540;
+      const rad = (deg - 90) * Math.PI / 180;
+      const halfLen = Math.abs(960 * Math.cos(rad)) + Math.abs(540 * Math.sin(rad));
+      const dx = Math.cos(rad) * halfLen;
+      const dy = Math.sin(rad) * halfLen;
       fillGrad = g.createLinearGradient(960 - dx, 540 - dy, 960 + dx, 540 + dy);
     }
     sorted.forEach(s => fillGrad.addColorStop(Math.max(0, Math.min(1, s.pos / 100)), s.color));
@@ -217,7 +264,15 @@
 
     c.toBlob((blob) => {
       if (!blob) return;
-      if (window.downloadFile) window.downloadFile(blob, 'gradient_1080p.png');
+      if (window.downloadFile) {
+        window.downloadFile(blob, 'gradient_1080p.png');
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gradient_1080p.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
       if (window.showToast) window.showToast('1920x1080 Gradient PNG downloaded!', 'success');
     }, 'image/png');
   });

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
   <title>CSS Box Shadow &amp; Gradient Generator (Smooth Layered Shadows) | AllToolsInOne</title>
   <meta name="description" content="Create smooth multi-layer CSS box shadows and linear, radial, or conic CSS gradients interactively. Copy pure CSS code or download HD gradient wallpapers.">
   <meta name="keywords" content="css box shadow generator, smooth shadow css, css gradient generator, conic gradient builder, layered box shadow css">
@@ -26,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="../css/style.css?v=3.1">
-  <link rel="stylesheet" href="../css/tools.css?v=3.1">
+  <link rel="stylesheet" href="../css/style.css?v=3.2">
+  <link rel="stylesheet" href="../css/tools.css?v=3.2">
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -114,8 +116,13 @@
     }
     .chip-btn { padding: 6px 11px; border-radius: 99px; border: 1.5px solid var(--gray-200); background: var(--white); font-size: 12px; font-weight: 600; cursor: pointer; }
     .chip-btn:hover { border-color: var(--saffron); }
-    body.dark .css-tab-btn, body.dark .chip-btn { background: #16202F; border-color: #24324B; color: #E4EAF4; }
-    body.dark .css-tab-btn.active { background: #2A1F0D; border-color: var(--saffron); color: #FFC97E; }
+    body.dark .css-tab-btn, body.dark .chip-btn,
+    body.seasonal-dark .css-tab-btn, body.seasonal-dark .chip-btn { background: #16202F; border-color: #24324B; color: #E4EAF4; }
+    body.dark .css-tab-btn.active,
+    body.seasonal-dark .css-tab-btn.active { background: #2A1F0D; border-color: var(--saffron); color: #FFC97E; }
+    body.dark .shadow-stage, body.seasonal-dark .shadow-stage,
+    body.dark .grad-stage, body.seasonal-dark .grad-stage,
+    body.dark .code-pre-out, body.seasonal-dark .code-pre-out { border-color: #24324B; }
   </style>
 </head>
 <body>
@@ -230,9 +237,9 @@
               <div id="gradientStage" class="grad-stage" style="display: none;"></div>
 
               <div class="code-pre-out" id="cssOutputBlock"></div>
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
-                <button type="button" class="btn btn-primary" id="btnCopyCssMain" style="font-weight: 700;">📋 Copy CSS Code</button>
-                <button type="button" class="btn btn-outline" id="btnDownloadGradPng" style="display: none; font-weight: 700;">⬇ 1080p Wallpaper PNG</button>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="button" class="btn btn-primary" id="btnCopyCssMain" style="flex: 1; font-weight: 700;">📋 Copy CSS Code</button>
+                <button type="button" class="btn btn-outline" id="btnDownloadGradPng" style="flex: 1; display: none; font-weight: 700;">⬇ 1080p Wallpaper PNG</button>
               </div>
             </div>
           </div>
@@ -317,7 +324,7 @@
   </main>
 
   <div id="footer-placeholder"></div>
-  <script src="../js/app.js?v=3.1" defer></script>
-  <script src="../js/tools/css-shadow-gradient-generator.js" defer></script>
+  <script src="../js/app.js?v=3.2" defer></script>
+  <script src="../js/tools/css-shadow-gradient-generator.js?v=3.2" defer></script>
 </body>
 </html>
