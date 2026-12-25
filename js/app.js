@@ -2574,74 +2574,169 @@
   }
 
 
-  /* ───────── AUTOMATIC CROSS-PROMOTION: RELATED TOOLS SECTION ───────── */
-  function initRelatedToolsSection() {
-    if (!window.location.pathname.includes('/tools/') || window.location.search.includes('embed=true')) return;
-    if (document.getElementById('dynamicRelatedTools')) return;
+  /* ───────── AUTOMATIC CROSS-PROMOTION: DYNAMIC CATEGORY RELATED TOOLS ───────── */
+  const CATEGORY_AFFINITY = {
+    ecommerce: ['image', 'seo', 'calculator', 'document'],
+    image: ['ecommerce', 'pdf', 'video'],
+    pdf: ['document', 'image'],
+    calculator: ['global', 'ecommerce'],
+    global: ['calculator', 'utility'],
+    video: ['image', 'social'],
+    seo: ['ecommerce', 'utility', 'social'],
+    social: ['image', 'video', 'seo'],
+    document: ['pdf', 'utility'],
+    utility: ['seo', 'document', 'global'],
+    exam: ['image', 'pdf', 'document']
+  };
 
-    const currentPath = window.location.pathname;
-    const currentFile = currentPath.substring(currentPath.lastIndexOf('/') + 1);
-
-    // Find current tool
-    const currentTool = TOOLS.find(t => t.url.endsWith(currentFile) || t.id === currentFile.replace('.html', ''));
-    const currentCategory = currentTool ? currentTool.category : 'utilities';
-
-    // Pick 4 related tools in same category or popular utilities
-    let related = TOOLS.filter(t => !t.url.endsWith(currentFile) && t.category === currentCategory);
-    if (related.length < 4) {
-      const others = TOOLS.filter(t => !t.url.endsWith(currentFile) && t.category !== currentCategory);
-      related = related.concat(others);
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
     }
-    related = related.slice(0, 4);
+    return copy;
+  }
 
-    if (related.length === 0) return;
+  function pickDynamicRelatedTools(currentTool, currentFile) {
+    const currentCategory = currentTool ? currentTool.category : 'utility';
+    const isSelf = (t) => (t.url || '').split('/').pop() === currentFile || (currentTool && t.id === currentTool.id);
 
-    const cardsHtml = related.map(tool => {
-      const cleanUrl = tool.url.startsWith('../') ? tool.url : (tool.url.startsWith('tools/') ? tool.url.replace('tools/', '') : tool.url);
+    const sameCategory = TOOLS.filter(t => !isSelf(t) && t.category === currentCategory);
+    const ecomExtraIds = currentCategory === 'ecommerce'
+      ? new Set(['bg-remover', 'barcode-generator', 'invoice-maker', 'gst-calculator', 'image-enhancer', 'image-resizer'])
+      : new Set();
+
+    let primaryPool = sameCategory.slice();
+    if (ecomExtraIds.size) {
+      TOOLS.forEach(t => {
+        if (!isSelf(t) && ecomExtraIds.has(t.id) && !primaryPool.some(p => p.id === t.id)) {
+          primaryPool.push(t);
+        }
+      });
+    }
+
+    // Ensure rich variety for rotation (>= 8 candidates when available)
+    if (primaryPool.length < 8) {
+      const affinityCats = CATEGORY_AFFINITY[currentCategory] || [];
+      affinityCats.forEach(cat => {
+        TOOLS.forEach(t => {
+          if (!isSelf(t) && t.category === cat && !primaryPool.some(p => p.id === t.id)) {
+            primaryPool.push(t);
+          }
+        });
+      });
+    }
+
+    // Filter down to Tier-1 if Tier-1 itself already has >= 7 distinct tools so strictly same-category rotates cleanly
+    let candidatePool = sameCategory.length >= 7 ? sameCategory : primaryPool;
+    if (candidatePool.length < 4) {
+      candidatePool = candidatePool.concat(TOOLS.filter(t => !isSelf(t) && !candidatePool.some(p => p.id === t.id)));
+    }
+
+    const storageKey = `alltoolsinone_prev_rel_${currentTool ? currentTool.id : currentFile}`;
+    let prevIds = [];
+    try {
+      const raw = sessionStorage.getItem(storageKey);
+      if (raw) prevIds = JSON.parse(raw) || [];
+    } catch (e) {}
+
+    let chosen = [];
+    if (candidatePool.length > 4 && prevIds.length) {
+      const prevSet = new Set(prevIds);
+      const freshPool = candidatePool.filter(t => !prevSet.has(t.id));
+      const oldPool = candidatePool.filter(t => prevSet.has(t.id));
+      chosen = shuffleArray(freshPool).concat(shuffleArray(oldPool)).slice(0, 4);
+    } else {
+      chosen = shuffleArray(candidatePool).slice(0, 4);
+    }
+
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(chosen.map(t => t.id)));
+    } catch (e) {}
+
+    return chosen;
+  }
+
+  function renderRelatedInnerHtml(toolsList, categoryLabel) {
+    const cardsHtml = toolsList.map(tool => {
+      const hrefUrl = '/' + (tool.url || '').replace(/^\/+/, '');
       return `
-        <a href="${cleanUrl}" class="related-tool-card" style="display: flex; flex-direction: column; padding: 18px; background: var(--white, #ffffff); border: 1px solid var(--gray-200, #e2e8f0); border-radius: 14px; text-decoration: none; color: inherit; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-            <div style="font-size: 24px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 10px;">${tool.icon || '🛠️'}</div>
-            <div style="font-size: 14px; font-weight: 700; color: var(--navy, #0f172a); line-height: 1.3;">${tool.name}</div>
+        <a href="${hrefUrl}" class="related-tool-card">
+          <div class="related-tool-card-top">
+            <div class="related-tool-card-icon">${tool.icon || '🛠️'}</div>
+            <div class="related-tool-card-title">${tool.name}</div>
           </div>
-          <p style="font-size: 12px; color: var(--gray-500, #64748b); margin: 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${tool.description}</p>
-          <div style="margin-top: 12px; font-size: 11px; font-weight: 600; color: #4f46e5; display: flex; align-items: center; gap: 4px;">
-            <span>Open Tool</span> <span>&rarr;</span>
+          <p class="related-tool-card-desc">${tool.description}</p>
+          <div class="related-tool-card-foot">
+            <span>${tool.categoryLabel || 'Utility'}</span>
+            <span>Open Tool &rarr;</span>
           </div>
         </a>
       `;
     }).join('');
 
-    const sectionHtml = `
-      <!-- Related Tools Cross-Promotion Section -->
-      <section id="dynamicRelatedTools" class="related-tools-section" style="margin-top: 48px; margin-bottom: 32px; padding-top: 32px; border-top: 1px solid var(--gray-200, #e2e8f0);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-          <div>
-            <h3 style="font-size: 20px; font-weight: 700; color: var(--navy, #0f172a); margin: 0; display: flex; align-items: center; gap: 8px;">
-              <span>⚡</span> <span>Related &amp; Popular Utilities</span>
-            </h3>
-            <p style="font-size: 13px; color: var(--gray-500, #64748b); margin: 4px 0 0;">Users working with this utility also frequently use these tools</p>
-          </div>
-          <a href="../tools.html" style="font-size: 13px; font-weight: 600; color: #4f46e5; text-decoration: none; display: flex; align-items: center; gap: 4px;">
-            <span>Explore all free tools</span> <span>&rarr;</span>
-          </a>
+    return `
+      <div class="related-tools-header">
+        <div>
+          <h3 class="related-tools-heading">
+            <span>⚡</span> <span>Related ${categoryLabel ? categoryLabel + ' ' : ''}Suggestions</span>
+          </h3>
+          <p class="related-tools-sub">Dynamically matched from the same category — refreshes with new picks on each visit</p>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-          ${cardsHtml}
+        <div class="related-tools-actions">
+          <button type="button" class="btn-refresh-related" id="btnRefreshRelated" title="Show different tools in this category">🔄 Shuffle Suggestions</button>
+          <a href="/tools.html${toolsList[0]?.category ? `?category=${toolsList[0].category}` : ''}" class="related-explore-link">Explore All &rarr;</a>
         </div>
-      </section>
+      </div>
+      <div class="related-tools-grid">
+        ${cardsHtml}
+      </div>
     `;
+  }
 
-    // Inject before FAQ section or before footer
-    const faqSection = document.querySelector('.faq-section');
-    const footerEl = document.getElementById('footer-placeholder');
-    if (faqSection) {
-      faqSection.insertAdjacentHTML('beforebegin', sectionHtml);
-    } else if (footerEl) {
-      footerEl.insertAdjacentHTML('beforebegin', sectionHtml);
+  function initRelatedToolsSection() {
+    if (!window.location.pathname.includes('/tools/') || window.location.search.includes('embed=true')) return;
+
+    const currentPath = window.location.pathname;
+    const currentFile = currentPath.substring(currentPath.lastIndexOf('/') + 1);
+    const currentTool = TOOLS.find(t => (t.url || '').split('/').pop() === currentFile || t.id === currentFile.replace('.html', ''));
+    const categoryLabel = currentTool ? (currentTool.categoryLabel || 'Category') : 'Utility';
+
+    let sectionEl = document.getElementById('dynamicRelatedTools');
+    if (!sectionEl) {
+      sectionEl = document.createElement('section');
+      sectionEl.id = 'dynamicRelatedTools';
+      sectionEl.className = 'related-tools-section';
+      const faqSection = document.querySelector('.faq-section');
+      const containerEl = document.querySelector('main .tool-container') || document.querySelector('main');
+      const footerEl = document.getElementById('footer-placeholder');
+      if (faqSection && faqSection.parentNode) {
+        faqSection.parentNode.insertBefore(sectionEl, faqSection);
+      } else if (containerEl) {
+        containerEl.appendChild(sectionEl);
+      } else if (footerEl && footerEl.parentNode) {
+        footerEl.parentNode.insertBefore(sectionEl, footerEl);
+      } else {
+        document.body.appendChild(sectionEl);
+      }
     } else {
-      document.body.insertAdjacentHTML('beforeend', sectionHtml);
+      sectionEl.className = 'related-tools-section';
     }
+
+    const renderDynamic = () => {
+      const picks = pickDynamicRelatedTools(currentTool, currentFile);
+      if (!picks.length) return;
+      sectionEl.innerHTML = renderRelatedInnerHtml(picks, categoryLabel);
+      const refreshBtn = document.getElementById('btnRefreshRelated');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', renderDynamic);
+      }
+    };
+
+    renderDynamic();
   }
 
 
