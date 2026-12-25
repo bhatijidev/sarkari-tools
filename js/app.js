@@ -3373,8 +3373,8 @@
           <rect x="108" y="271" width="26" height="21" rx="3" fill="#2563eb"/><rect x="119" y="271" width="4" height="21" fill="#fde047"/>
         </g>
 
-        <!-- Cozy Vector Snowman beside Left Christmas Tree -->
-        <g transform="translate(212, 560)">
+        <!-- Cozy Vector Snowman beside Right Christmas Tree (unobstructed snowy hillside) -->
+        <g transform="translate(1150, 540)">
           <ellipse cx="42" cy="126" rx="38" ry="9" fill="#060913" opacity="0.45"/>
           <circle cx="42" cy="92" r="32" fill="#e2e8f0"/>
           <circle cx="42" cy="52" r="22" fill="#f1f5f9"/>
