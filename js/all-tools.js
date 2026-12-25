@@ -38,7 +38,7 @@
 
   // Curated Popular Tags
   const POPULAR_TAGS = [
-    'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR', 'Calculator',
+    'Christmas', 'Games', 'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR',
     'Image', 'EMI', 'Typing', 'Whois', 'Video', 'Barcode'
   ];
 
@@ -94,7 +94,7 @@
     // Also support hash like #image or #seo
     if (window.location.hash) {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      const validCats = ['ecommerce', 'global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
+      const validCats = ['ecommerce', 'games', 'global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
       if (validCats.includes(hash)) {
         state.category = hash;
       }
@@ -431,6 +431,8 @@
 
   // Chronological hierarchy of recently added tools (newest first)
   const NEWEST_TOOL_IDS = [
+    'santa-gift-dash',
+    'christmas-tree-arcade',
     'marketplace-profit-calculator',
     'ecommerce-image-studio',
     'marketplace-listing-seo',
@@ -645,6 +647,7 @@
     switch (catId) {
       case 'all': return '⚡';
       case 'ecommerce': return '🛒';
+      case 'games': return '🎮';
       case 'global': return '🌍';
       case 'image': return '🖼️';
       case 'pdf': return '📄';

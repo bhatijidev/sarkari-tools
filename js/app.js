@@ -5,7 +5,69 @@
 (function() {
   'use strict';
 
-  /* ───────── THEME (DARK MODE) — applied before first paint ───────── */
+  let snowAnimId = null;
+
+  /* ───────── DYNAMIC SEASONAL THEME CONFIG ENGINE ───────── */
+  // Change ONLY this config (or toggle in header) to switch themes across all 125+ pages!
+  const SEASONAL_THEME_CONFIG = {
+    mode: 'auto', // 'auto' (uses calendar schedule), 'christmas', 'classic'
+    storageThemeKey: 'alltoolsinone_seasonal_theme_pref',
+    storageSnowKey: 'alltoolsinone_snow_enabled',
+    themes: {
+      christmas: {
+        id: 'christmas',
+        label: 'Christmas',
+        icon: '🎄',
+        startMD: '12-15',
+        endMD: '01-05',
+        hasSnow: true,
+        hasLights: true,
+        hasSantaHero: true
+      },
+      classic: {
+        id: 'classic',
+        label: 'Classic',
+        icon: '✨',
+        hasSnow: false,
+        hasLights: false,
+        hasSantaHero: false
+      }
+    }
+  };
+
+  function isMonthDayInRange(md, startMD, endMD) {
+    if (!startMD || !endMD) return false;
+    if (startMD <= endMD) return md >= startMD && md <= endMD;
+    return md >= startMD || md <= endMD; // handles Dec->Jan wraparound
+  }
+
+  function resolveActiveSeasonalTheme() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = (params.get('seasonal') || params.get('theme') || '').toLowerCase();
+      if (qTheme && SEASONAL_THEME_CONFIG.themes[qTheme]) return qTheme;
+      const saved = localStorage.getItem(SEASONAL_THEME_CONFIG.storageThemeKey);
+      if (saved && saved !== 'auto' && SEASONAL_THEME_CONFIG.themes[saved]) return saved;
+    } catch (e) {}
+
+    if (SEASONAL_THEME_CONFIG.mode !== 'auto' && SEASONAL_THEME_CONFIG.themes[SEASONAL_THEME_CONFIG.mode]) {
+      return SEASONAL_THEME_CONFIG.mode;
+    }
+
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const todayMD = `${mm}-${dd}`;
+    for (const key of Object.keys(SEASONAL_THEME_CONFIG.themes)) {
+      const t = SEASONAL_THEME_CONFIG.themes[key];
+      if (t.startMD && isMonthDayInRange(todayMD, t.startMD, t.endMD)) {
+        return t.id;
+      }
+    }
+    return 'classic';
+  }
+
+  /* ───────── THEME (DARK MODE + SEASONAL) — applied before first paint ───────── */
   (function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem('skt-theme'); } catch (e) { /* private mode */ }
@@ -14,10 +76,35 @@
       document.body.classList.add('dark');
       document.documentElement.classList.add('dark');
     }
+    document.documentElement.setAttribute('data-seasonal', resolveActiveSeasonalTheme());
   })();
 
   /* ───────── TOOL REGISTRY ───────── */
   const TOOLS = [
+    {
+      id: 'santa-gift-dash',
+      name: "Santa's Rooftop Gift Dash & Chimney Dropper",
+      description: 'Steer Santa sleigh in snowy night skies to catch falling gifts & gold stars or drop presents down village chimneys — playable browser arcade',
+      category: 'games',
+      categoryLabel: 'Games & Holiday',
+      icon: '🎅',
+      iconBg: 'social-tools',
+      url: 'tools/santa-gift-dash.html',
+      keywords: ['santa game', 'christmas game', 'gift catcher', 'chimney dropper', 'reindeer sleigh arcade', 'holiday game', 'snow game'],
+      badge: 'Christmas'
+    },
+    {
+      id: 'christmas-tree-arcade',
+      name: 'Christmas Tree Decorator, Memory Match & Snowball Pop',
+      description: '3 festive games in one: flip holiday memory cards, decorate an animated pine tree with ornaments & export card PNG, and play 30s Snowball Pop',
+      category: 'games',
+      categoryLabel: 'Games & Holiday',
+      icon: '🎄',
+      iconBg: 'calc-tools',
+      url: 'tools/christmas-tree-arcade.html',
+      keywords: ['christmas memory match', 'decorate christmas tree', 'christmas card maker', 'snowball pop', 'holiday arcade game', 'santa game'],
+      badge: 'Christmas'
+    },
     {
       id: 'marketplace-profit-calculator',
       name: 'Meesho, Flipkart, Amazon, Etsy & eBay Profit Calculator',
@@ -1318,6 +1405,7 @@
   const CATEGORIES = [
     { id: 'all', label: 'All Tools', count: TOOLS.length },
     { id: 'ecommerce', label: 'E-Commerce & Sellers', count: TOOLS.filter(t => t.category === 'ecommerce').length },
+    { id: 'games', label: 'Games & Holiday', count: TOOLS.filter(t => t.category === 'games').length },
     { id: 'pdf', label: 'PDF Tools', count: TOOLS.filter(t => t.category === 'pdf').length },
     { id: 'image', label: 'Image Tools', count: TOOLS.filter(t => t.category === 'image').length },
     { id: 'exam', label: 'Exam & India Tools', count: TOOLS.filter(t => t.category === 'exam').length },
@@ -1852,8 +1940,8 @@
     const sectionsMount = document.getElementById('homeCategorySectionsMount') || document.getElementById('tools');
     const navScroll = document.getElementById('categoryNavScroll');
     const orderIds = mode === 'pdf-first'
-      ? ['cat-pdf', 'cat-image', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
-      : ['cat-ecommerce', 'cat-new', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
+      ? ['cat-seasonal', 'cat-pdf', 'cat-image', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
+      : ['cat-seasonal', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
 
     const filterKeyMap = { 'cat-calc': 'calculator', 'cat-doc': 'document' };
 
@@ -2411,6 +2499,9 @@
       });
     }
 
+    // Dynamic Seasonal Theme UI, Snowfall, Lights & Holiday Arcade
+    initSeasonalThemeSystem();
+
     // Initialize all modules
     initHeaderScroll();
     initMobileMenu();
@@ -2586,7 +2677,8 @@
     social: ['image', 'video', 'seo'],
     document: ['pdf', 'utility'],
     utility: ['seo', 'document', 'global'],
-    exam: ['image', 'pdf', 'document']
+    exam: ['image', 'pdf', 'document'],
+    games: ['social', 'global', 'image']
   };
 
   function shuffleArray(arr) {
@@ -2955,6 +3047,313 @@
 
     renderHeroRecentlyViewed();
     renderMostUsedSidebar();
+  }
+
+  /* ───────── DYNAMIC SEASONAL CONTROLLER (LIGHTS, SNOWFALL, SANTA & ARCADE) ───────── */
+
+  function isSnowEnabled() {
+    try {
+      const saved = localStorage.getItem(SEASONAL_THEME_CONFIG.storageSnowKey);
+      if (saved === 'off') return false;
+      if (saved === 'on') return true;
+    } catch (e) {}
+    return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function stopSnowfall() {
+    if (snowAnimId) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    }
+    const old = document.getElementById('seasonalSnowCanvas');
+    if (old) old.remove();
+  }
+
+  function startSnowfall() {
+    stopSnowfall();
+    if (!isSnowEnabled()) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'seasonalSnowCanvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    const flakeCount = W < 640 ? 28 : 54;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.6 + Math.random() * 2.8,
+      vy: 26 + Math.random() * 44,
+      vx: -14 + Math.random() * 28,
+      alpha: 0.45 + Math.random() * 0.45,
+      sway: Math.random() * Math.PI * 2
+    }));
+
+    let lastTs = 0;
+    const resizeHandler = () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+    };
+    window.addEventListener('resize', resizeHandler, { passive: true });
+
+    function tick(ts) {
+      if (!document.getElementById('seasonalSnowCanvas')) {
+        window.removeEventListener('resize', resizeHandler);
+        return;
+      }
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        const isDark = document.documentElement.classList.contains('dark');
+        flakes.forEach(f => {
+          f.sway += dt * 1.4;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.sway) * 14) * dt;
+          if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          if (f.x < -8) f.x = W + 8;
+          if (f.x > W + 8) f.x = -8;
+          ctx.fillStyle = isDark ? `rgba(255, 255, 255, ${f.alpha})` : `rgba(186, 230, 253, ${Math.min(0.95, f.alpha + 0.12)})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      snowAnimId = requestAnimationFrame(tick);
+    }
+    snowAnimId = requestAnimationFrame(tick);
+  }
+
+  function spawnCheerBurst(originEl) {
+    const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: 180, width: 40, height: 20 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const icons = ['🎁', '❄️', '🌟', '🔔', '🎅', '🎄'];
+    for (let i = 0; i < 16; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'cheer-sparkle';
+      sp.textContent = icons[i % icons.length];
+      sp.style.left = `${cx}px`;
+      sp.style.top = `${cy}px`;
+      sp.style.setProperty('--tx', `${Math.round((Math.random() - 0.5) * 260)}px`);
+      sp.style.setProperty('--ty', `${Math.round(-60 - Math.random() * 140)}px`);
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 1450);
+    }
+    if (window.showToast) window.showToast('🎅 Ho Ho Ho! Wishing you a Merry Christmas & Happy Holidays!', 'success', 3200);
+  }
+
+  function syncChristmasLights(enable) {
+    let strand = document.getElementById('christmasLightsStrand');
+    if (enable) {
+      if (!strand) {
+        strand = document.createElement('div');
+        strand.id = 'christmasLightsStrand';
+        strand.className = 'christmas-lights-strand';
+        strand.setAttribute('aria-hidden', 'true');
+        const bulbCount = window.innerWidth < 640 ? 14 : 28;
+        strand.innerHTML = Array.from({ length: bulbCount }, () => '<span class="xmas-bulb"></span>').join('');
+        document.body.appendChild(strand);
+      }
+    } else if (strand) {
+      strand.remove();
+    }
+  }
+
+  function syncSeasonalHomepageContent(themeId) {
+    const isXmas = themeId === 'christmas';
+    const heroContent = document.querySelector('.hero .hero-content');
+    let heroBanner = document.getElementById('seasonalHeroBanner');
+
+    if (isXmas && heroContent) {
+      if (!heroBanner) {
+        heroBanner = document.createElement('div');
+        heroBanner.id = 'seasonalHeroBanner';
+        heroBanner.className = 'seasonal-hero-banner';
+        heroBanner.innerHTML = `
+          <div class="santa-fly-track" aria-hidden="true">
+            <span class="santa-sleigh-runner">🦌🦌🛷🎅🎁✨ Delivering Free Tools &amp; Holiday Cheer ✨</span>
+          </div>
+          <div class="seasonal-arcade-row">
+            <div class="seasonal-arcade-copy">
+              <strong>🎄 Merry Christmas! Play Santa’s Holiday Arcade</strong>
+              Catch falling gifts, drop presents down chimneys, decorate pine trees &amp; enjoy snowfall
+            </div>
+            <div class="seasonal-arcade-actions">
+              <a href="/tools/santa-gift-dash.html" class="seasonal-play-btn primary">🎅 Play Gift Dash</a>
+              <a href="/tools/christmas-tree-arcade.html" class="seasonal-play-btn">🎄 Tree &amp; Memory Game</a>
+              <button type="button" id="btnSantaCheer" class="seasonal-play-btn">🎁 Drop Cheer</button>
+            </div>
+          </div>
+        `;
+        const stats = heroContent.querySelector('.hero-stats');
+        if (stats) stats.insertAdjacentElement('afterend', heroBanner);
+        else heroContent.appendChild(heroBanner);
+
+        const cheerBtn = document.getElementById('btnSantaCheer');
+        if (cheerBtn) cheerBtn.addEventListener('click', () => spawnCheerBurst(cheerBtn));
+      }
+    } else if (heroBanner) {
+      heroBanner.remove();
+    }
+
+    // Dynamically mount / unmount #cat-seasonal section + pill on homepage
+    const mount = document.getElementById('homeCategorySectionsMount');
+    const navScroll = document.getElementById('categoryNavScroll');
+    let seasonalSec = document.getElementById('cat-seasonal');
+    let seasonalPill = navScroll ? navScroll.querySelector('.cat-nav-pill[data-filter="seasonal"]') : null;
+
+    if (isXmas && mount) {
+      if (!seasonalSec) {
+        seasonalSec = document.createElement('section');
+        seasonalSec.className = 'category-section';
+        seasonalSec.id = 'cat-seasonal';
+        seasonalSec.dataset.category = 'seasonal';
+        seasonalSec.innerHTML = `
+          <div class="category-header">
+            <div class="category-header-main">
+              <div class="category-header-icon" style="background:linear-gradient(135deg,#dc2626,#15803d);color:#fff;">🎅</div>
+              <div>
+                <h2 class="category-heading">🎄 Christmas Wonderland &amp; Interactive Holiday Games</h2>
+                <p class="category-subheading">Dynamic Christmas special: steer Santa’s sleigh, decorate your tree &amp; spin Secret Santa giveaways (toggle theme anytime in header)</p>
+              </div>
+            </div>
+            <div class="category-header-meta">
+              <span class="category-badge-pill">4 Games &amp; Fun</span>
+              <a href="tools.html?category=games" class="category-top-link">All Games →</a>
+            </div>
+          </div>
+          <div class="tools-grid visible">
+            <a href="tools/santa-gift-dash.html" class="tool-card" aria-label="Santa Rooftop Gift Dash Game" data-category="seasonal">
+              <span class="tool-card-badge" style="background:#dc2626;color:#fff;">Christmas Game</span>
+              <div class="tool-card-icon social-tools">🎅</div>
+              <h3>Santa’s Rooftop Gift Dash &amp; Chimney Dropper</h3>
+              <p>Catch falling wrapped gifts, gold stars &amp; cookies with Santa’s sleigh or drop parcels down glowing village chimneys!</p>
+              <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="tools/christmas-tree-arcade.html" class="tool-card" aria-label="Christmas Tree Decorator and Memory Game" data-category="seasonal">
+              <span class="tool-card-badge" style="background:#15803d;color:#fff;">3-in-1 Arcade</span>
+              <div class="tool-card-icon calc-tools">🎄</div>
+              <h3>Christmas Tree Decorator, Memory Match &amp; Snowball Pop</h3>
+              <p>Match 3D holiday memory cards, decorate an illuminated tree &amp; export Greeting Card PNGs, plus 30s Snowball Target Pop</p>
+              <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="tools/wheel-of-names.html" class="tool-card" aria-label="Secret Santa Wheel of Names" data-category="seasonal">
+              <span class="tool-card-badge">Secret Santa</span>
+              <div class="tool-card-icon social-tools">🎡</div>
+              <h3>Secret Santa Wheel Spinner &amp; Gift Picker</h3>
+              <p>Spin the festive prize wheel for office Secret Santa pairings, Christmas party giveaways &amp; random family draws</p>
+              <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="tools/image-metadata-editor.html" class="tool-card" aria-label="Etsy Holiday Print Metadata Studio" data-category="seasonal">
+              <span class="tool-card-badge" style="background:#059669;color:#fff;">Etsy Holiday</span>
+              <div class="tool-card-icon ecommerce-tools">🪄</div>
+              <h3>Etsy Holiday Photo &amp; Greeting Print Studio</h3>
+              <p>Prep sRGB Christmas cards, wall-art printables &amp; gift photos cleanly for Etsy listings with zero GPS metadata</p>
+              <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        `;
+        mount.insertBefore(seasonalSec, mount.firstChild);
+      }
+      if (navScroll && !seasonalPill) {
+        seasonalPill = document.createElement('a');
+        seasonalPill.href = '#cat-seasonal';
+        seasonalPill.className = 'cat-nav-pill';
+        seasonalPill.dataset.filter = 'seasonal';
+        seasonalPill.innerHTML = `<span class="cat-nav-icon">🎄</span><span class="cat-nav-label">Christmas Fun</span><span class="cat-nav-count">4</span>`;
+        const allPill = navScroll.querySelector('.cat-nav-pill[data-filter="all"]');
+        if (allPill) allPill.insertAdjacentElement('afterend', seasonalPill);
+        else navScroll.prepend(seasonalPill);
+        seasonalPill.addEventListener('click', () => {
+          navScroll.querySelectorAll('.cat-nav-pill').forEach(p => p.classList.remove('active'));
+          seasonalPill.classList.add('active');
+        });
+      }
+      applyHomepageOrder(getActiveOrder());
+    } else {
+      if (seasonalSec) seasonalSec.remove();
+      if (seasonalPill) seasonalPill.remove();
+    }
+  }
+
+  function applySeasonalTheme(themeId) {
+    const validId = SEASONAL_THEME_CONFIG.themes[themeId] ? themeId : 'classic';
+    const themeObj = SEASONAL_THEME_CONFIG.themes[validId];
+    document.documentElement.setAttribute('data-seasonal', validId);
+
+    const themeBtn = document.getElementById('seasonalThemeBtn');
+    if (themeBtn) {
+      themeBtn.innerHTML = validId === 'christmas'
+        ? `<span>🎄</span><span class="seasonal-ctrl-label">Christmas</span>`
+        : `<span>✨</span><span class="seasonal-ctrl-label">Classic</span>`;
+      themeBtn.title = validId === 'christmas' ? 'Switch to Classic theme' : 'Enable Christmas Holiday theme';
+    }
+
+    const snowBtn = document.getElementById('seasonalSnowBtn');
+    if (snowBtn) {
+      snowBtn.style.display = themeObj.hasSnow ? 'inline-flex' : 'none';
+      const on = isSnowEnabled();
+      snowBtn.classList.toggle('off', !on);
+      snowBtn.innerHTML = on ? `<span>❄️</span>` : `<span>🌨️</span>`;
+      snowBtn.title = on ? 'Pause Snowfall' : 'Enable Snowfall';
+    }
+
+    syncChristmasLights(!!themeObj.hasLights);
+    if (themeObj.hasSnow && isSnowEnabled()) startSnowfall();
+    else stopSnowfall();
+
+    syncSeasonalHomepageContent(validId);
+  }
+
+  function initSeasonalThemeSystem() {
+    const headerInner = document.querySelector('#siteHeader .header-inner');
+    const themeBtnEl = document.getElementById('themeToggle');
+    if (headerInner && themeBtnEl && !document.getElementById('seasonalHeaderControls')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'seasonalHeaderControls';
+      wrap.className = 'seasonal-header-controls';
+      wrap.innerHTML = `
+        <button type="button" id="seasonalSnowBtn" class="seasonal-ctrl-btn seasonal-snow-btn" aria-label="Toggle snowfall">❄️</button>
+        <button type="button" id="seasonalThemeBtn" class="seasonal-ctrl-btn" aria-label="Switch site seasonal theme">🎄 <span class="seasonal-ctrl-label">Christmas</span></button>
+      `;
+      themeBtnEl.parentNode.insertBefore(wrap, themeBtnEl);
+
+      document.getElementById('seasonalThemeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-seasonal') || 'classic';
+        const next = cur === 'christmas' ? 'classic' : 'christmas';
+        try { localStorage.setItem(SEASONAL_THEME_CONFIG.storageThemeKey, next); } catch (e) {}
+        applySeasonalTheme(next);
+        if (window.showToast) {
+          window.showToast(next === 'christmas' ? '🎄 Christmas Wonderland Theme Activated!' : '✨ Classic AllToolsInOne Theme Restored!', 'success', 2400);
+        }
+      });
+
+      document.getElementById('seasonalSnowBtn').addEventListener('click', () => {
+        const nextOn = !isSnowEnabled();
+        try { localStorage.setItem(SEASONAL_THEME_CONFIG.storageSnowKey, nextOn ? 'on' : 'off'); } catch (e) {}
+        applySeasonalTheme(document.documentElement.getAttribute('data-seasonal') || resolveActiveSeasonalTheme());
+      });
+    }
+
+    window.ALLTOOLSINONE_SEASONAL_CONFIG = SEASONAL_THEME_CONFIG;
+    window.ALLTOOLSINONE_GET_SEASONAL = () => document.documentElement.getAttribute('data-seasonal') || 'classic';
+    window.ALLTOOLSINONE_SET_SEASONAL = (id) => {
+      try { localStorage.setItem(SEASONAL_THEME_CONFIG.storageThemeKey, id); } catch (e) {}
+      applySeasonalTheme(id);
+    };
+
+    applySeasonalTheme(resolveActiveSeasonalTheme());
   }
 
   if (document.readyState === 'loading') {

@@ -1380,6 +1380,11 @@ body.home-page.scrolled-past-hero .header-search {
     --header-height: 56px;
   }
 
+  .header-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
   .header-search {
     display: none;
   }
@@ -4580,6 +4585,331 @@ body.dark .btn-refresh-related {
 html.dark .related-tool-card-icon,
 body.dark .related-tool-card-icon {
   background: #0F172A;
+}
+
+/* ═══════════════════════════════════════════════════
+   DYNAMIC SEASONAL THEME ENGINE (CHRISTMAS & FUTURE FESTIVALS)
+   Controlled via html[data-seasonal="<id>"] with zero HTML edits
+   ═══════════════════════════════════════════════════ */
+
+/* Header Compact Seasonal Controls */
+.seasonal-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.seasonal-ctrl-btn {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gray-200);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.seasonal-ctrl-btn:hover {
+  border-color: var(--saffron);
+  transform: translateY(-1px);
+}
+
+.seasonal-snow-btn {
+  padding: 0 9px;
+}
+
+.seasonal-snow-btn.off {
+  opacity: 0.6;
+}
+
+@media (max-width: 680px) {
+  .seasonal-ctrl-label {
+    display: none;
+  }
+  .seasonal-ctrl-btn {
+    padding: 0 9px;
+    height: 34px;
+  }
+}
+
+/* Non-blocking Snowfall Layer */
+#seasonalSnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 950;
+}
+
+/* Festive String Lights Bar at Very Top (when active) */
+.christmas-lights-strand {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 1002;
+  overflow: hidden;
+}
+
+.xmas-bulb {
+  width: 8px;
+  height: 11px;
+  border-radius: 40% 40% 55% 55%;
+  display: inline-block;
+  transform-origin: top center;
+  animation: xmasTwinkle 2.1s infinite ease-in-out alternate;
+}
+
+.xmas-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.85); animation-delay: 0s; }
+.xmas-bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 3px 10px rgba(34, 197, 94, 0.85); animation-delay: 0.45s; }
+.xmas-bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 3px 10px rgba(251, 191, 36, 0.9); animation-delay: 0.9s; }
+.xmas-bulb:nth-child(4n)   { background: #38bdf8; box-shadow: 0 3px 10px rgba(56, 189, 248, 0.85); animation-delay: 1.35s; }
+
+@keyframes xmasTwinkle {
+  0% { opacity: 0.55; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .santa-fly-track .santa-sleigh-runner {
+    animation: none !important;
+  }
+}
+
+/* ─── CHRISTMAS THEME TOKENS (LIGHT MODE) ─── */
+html[data-seasonal="christmas"] {
+  --saffron: #DC2626;
+  --saffron-light: #EF4444;
+  --saffron-dark: #B91C1C;
+  --navy: #0F3D2E;
+  --navy-light: #15803D;
+  --navy-dark: #07291E;
+  --cream: #FFF7F7;
+}
+
+html[data-seasonal="christmas"] .tricolor-stripe {
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0 14px,
+    #ffffff 14px 26px,
+    #15803d 26px 40px,
+    #fbbf24 40px 46px
+  );
+}
+
+html[data-seasonal="christmas"] .hero {
+  background: radial-gradient(circle at 18% 12%, rgba(220, 38, 38, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 82% 18%, rgba(21, 128, 61, 0.09) 0%, transparent 46%),
+              linear-gradient(180deg, #fff5f5 0%, #f0fdfa 58%, #fafafa 100%);
+}
+
+html[data-seasonal="christmas"] .hero-badge {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(21, 128, 61, 0.1));
+  border-color: rgba(220, 38, 38, 0.28);
+  color: #B91C1C;
+}
+
+html[data-seasonal="christmas"] .tool-card:hover,
+html[data-seasonal="christmas"] .hero-recent-card,
+html[data-seasonal="christmas"] .most-used-sidebar {
+  border-color: rgba(21, 128, 61, 0.28);
+}
+
+html[data-seasonal="christmas"] .tool-card::before {
+  background: linear-gradient(90deg, #dc2626, #fbbf24, #15803d);
+}
+
+html[data-seasonal="christmas"] .btn-primary {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+html[data-seasonal="christmas"] .btn-primary:hover {
+  background: linear-gradient(135deg, #15803d, #166534);
+  border-color: #166534;
+}
+
+html[data-seasonal="christmas"] .cat-nav-pill.active,
+html[data-seasonal="christmas"] .region-pill.active {
+  background: linear-gradient(135deg, #dc2626, #15803d);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+html[data-seasonal="christmas"] .features-section {
+  background: linear-gradient(135deg, #0b291f 0%, #162b2b 55%, #3b0d0c 100%);
+}
+
+/* ─── CHRISTMAS THEME TOKENS (DARK MODE) ─── */
+html.dark[data-seasonal="christmas"],
+html[data-seasonal="christmas"] body.dark {
+  --off-white: #081211;
+  --white: #0F201E;
+  --cream: #0B1917;
+  --gray-50: #112523;
+  --gray-100: #152D2B;
+  --gray-200: #21423E;
+  --navy: #F8FAFC;
+  --navy-light: #E2E8F0;
+  --saffron: #F87171;
+  --saffron-light: #FCA5A5;
+  --saffron-dark: #FBBF24;
+  --bg-card: #10211F;
+  --border-color: #21423E;
+}
+
+html.dark[data-seasonal="christmas"] .hero,
+html[data-seasonal="christmas"] body.dark .hero {
+  background: radial-gradient(circle at 18% 15%, rgba(239, 68, 68, 0.14) 0%, transparent 48%),
+              radial-gradient(circle at 82% 20%, rgba(34, 197, 94, 0.14) 0%, transparent 50%),
+              linear-gradient(180deg, #091817 0%, #071110 100%);
+}
+
+html.dark[data-seasonal="christmas"] .site-header,
+html[data-seasonal="christmas"] body.dark .site-header {
+  background: rgba(8, 19, 18, 0.94);
+  border-bottom-color: #21423E;
+}
+
+html.dark[data-seasonal="christmas"] .tool-card,
+html[data-seasonal="christmas"] body.dark .tool-card,
+html.dark[data-seasonal="christmas"] .region-switcher-bar,
+html[data-seasonal="christmas"] body.dark .region-switcher-bar {
+  background: #10211F;
+  border-color: #21423E;
+}
+
+html.dark[data-seasonal="christmas"] .seasonal-ctrl-btn,
+html[data-seasonal="christmas"] body.dark .seasonal-ctrl-btn {
+  background: #152D2B;
+  border-color: #2B524C;
+  color: #FEF08A;
+}
+
+/* ─── HERO SANTA FLIGHT & INTERACTIVE ARCADE STRIP ─── */
+.seasonal-hero-banner {
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #091f2e 0%, #14332a 52%, #4a1219 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.42);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.santa-fly-track {
+  position: relative;
+  height: 28px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.santa-sleigh-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fef08a;
+  animation: santaGlide 14s linear infinite;
+}
+
+@keyframes santaGlide {
+  0% { transform: translateX(-220px) translateY(1px); }
+  50% { transform: translateX(360px) translateY(-2px); }
+  100% { transform: translateX(760px) translateY(1px); }
+}
+
+.seasonal-arcade-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.seasonal-arcade-copy {
+  font-size: 13px;
+  color: #f1f5f9;
+  line-height: 1.4;
+}
+
+.seasonal-arcade-copy strong {
+  color: #fde047;
+  display: block;
+  font-size: 14px;
+}
+
+.seasonal-arcade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.seasonal-play-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.seasonal-play-btn.primary {
+  background: #dc2626;
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.seasonal-play-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.seasonal-play-btn.primary:hover {
+  background: #16a34a;
+}
+
+/* Cheer Sparkle Burst Particle */
+.cheer-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1200;
+  font-size: 22px;
+  animation: cheerFall 1.4s ease-out forwards;
+}
+
+@keyframes cheerFall {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.8) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--tx, 20px), var(--ty, -120px)) scale(1.25) rotate(180deg); }
 }
 
 
