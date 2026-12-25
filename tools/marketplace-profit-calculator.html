@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meesho, Flipkart, Amazon, Etsy &amp; eBay Profit Calculator | AllToolsInOne</title>
+  <meta name="description" content="Calculate real net seller profit, referral fees, GST ITC, RTO/return loss, breakeven ROAS, and ideal selling price across Meesho, Flipkart, Amazon, Etsy, and eBay — 100% free & client-side.">
+  <meta name="keywords" content="meesho profit calculator, flipkart seller fee calculator, amazon seller margin calculator, etsy fee calculator, ebay final value fee calculator, ecommerce rto profit calculator, gst itc seller calculator">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://alltoolsinone.com/tools/marketplace-profit-calculator.html">
+  <meta property="og:title" content="Meesho, Flipkart, Amazon, Etsy &amp; eBay Seller Profit Calculator | AllToolsInOne">
+  <meta property="og:description" content="Compare real seller margins after marketplace fees, GST ITC, shipping, ads, and COD RTO/returns across Meesho, Flipkart, Amazon, Etsy, and eBay.">
+  <meta property="og:url" content="https://alltoolsinone.com/tools/marketplace-profit-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AllToolsInOne">
+  <meta property="og:image" content="https://alltoolsinone.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meesho, Flipkart, Amazon, Etsy &amp; eBay Profit Calculator | AllToolsInOne">
+  <meta name="twitter:description" content="Calculate real net seller profit, GST ITC, RTO loss, breakeven ROAS & ideal selling price for Meesho, Flipkart, Amazon, Etsy, and eBay.">
+  <meta name="twitter:image" content="https://alltoolsinone.com/images/og-image.png">
+  <!-- Google AdSense Verification & Official Script -->
+  <meta name="google-adsense-account" content="ca-pub-9560707690666988">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9560707690666988" crossorigin="anonymous"></script>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../css/style.css?v=2.3">
+  <link rel="stylesheet" href="../css/tools.css?v=2.3">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    (function() {
+      var loaded = false;
+      function loadScripts() {
+        if (loaded) return;
+        loaded = true;
+        var gtm = document.createElement('script');
+        gtm.async = true;
+        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T2ZZ2MP6';
+        document.head.appendChild(gtm);
+      }
+      function scheduleLoad() {
+        if (loaded) return;
+        if ('requestIdleCallback' in window) requestIdleCallback(loadScripts, { timeout: 4000 });
+        else setTimeout(loadScripts, 200);
+      }
+      ['scroll', 'touchstart', 'click'].forEach(function(ev) {
+        window.addEventListener(ev, scheduleLoad, { once: true, passive: true });
+      });
+      window.addEventListener('load', function() { setTimeout(scheduleLoad, 7000); });
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://alltoolsinone.com/tools/marketplace-profit-calculator.html#webapp",
+        "name": "Meesho, Flipkart, Amazon, Etsy & eBay Seller Profit Calculator",
+        "url": "https://alltoolsinone.com/tools/marketplace-profit-calculator.html",
+        "description": "Free client-side e-commerce seller profit, fee, GST ITC, RTO return loss, breakeven ROAS, and target margin price solver for Meesho, Flipkart, Amazon, Etsy, and eBay.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alltoolsinone.com/tools/marketplace-profit-calculator.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alltoolsinone.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://alltoolsinone.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Marketplace Profit & Fee Calculator", "item": "https://alltoolsinone.com/tools/marketplace-profit-calculator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alltoolsinone.com/tools/marketplace-profit-calculator.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Meesho 0% commission seller profit affected by RTO and returns?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While Meesho charges 0% commission on regular supplier plans, sellers absorb reverse return logistics fees when customers return items plus damaged packaging and blocked inventory from Cash-on-Delivery RTOs. Baking expected return loss per shipped order prevents underpricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do GST Input Tax Credit (ITC) and 18% fee GST affect Flipkart and Amazon IN margins?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Amazon India and Flipkart charge 18% GST on their referral, fixed/closing, and shipping fees. If your business is regular GST-registered (not Composition), you can claim ITC on both your supplier purchase GST and marketplace fee GST against output GST collected from customers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What fees does Etsy deduct from a handmade or digital order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Etsy deducts a $0.20 listing fee, a 6.5% transaction fee on item price plus buyer shipping, a payment processing fee (e.g. 3% + $0.25 in US), and an optional 12% or 15% Offsite Ads fee when an order arrives via Etsy Offsite Ads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Minimum Selling Price Solver calculate my ideal listing price?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It uses an exact algebraic / iterative solver accounting for percentage referral fees, payment fees, marketplace fee GST, GST inclusive pricing, fixed costs, COGS, and return risk so your final net margin matches your chosen target."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .mp-platform-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .mp-platform-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mp-platform-btn:hover {
+      border-color: var(--saffron);
+      transform: translateY(-1px);
+    }
+    .mp-platform-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+    }
+    .mp-sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+    .mp-sample-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-600);
+      margin-right: 4px;
+    }
+    .mp-sample-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gray-300);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mp-sample-chip:hover {
+      border-color: var(--saffron);
+      color: var(--saffron-dark);
+    }
+    .mp-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .mp-grid { grid-template-columns: 1fr; }
+    }
+    .mp-panel {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .mp-panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .mp-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .mp-form-grid { grid-template-columns: 1fr; }
+    }
+    .mp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mp-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gray-700);
+      display: block;
+      line-height: 1.35;
+    }
+    .mp-field input, .mp-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--navy);
+      box-sizing: border-box;
+    }
+    .mp-field input:focus, .mp-field select:focus {
+      outline: none;
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.14);
+    }
+    .mp-checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--gray-300);
+    }
+    .mp-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gray-700);
+      cursor: pointer;
+    }
+    .mp-kpi-hero {
+      border-radius: 16px;
+      padding: 20px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mp-kpi-hero.profit-good { background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%); }
+    .mp-kpi-hero.profit-warn { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .mp-kpi-hero.profit-loss { background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+    .mp-kpi-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .mp-kpi-big {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+    .mp-kpi-subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+    }
+    .mp-kpi-mini-label { font-size: 11px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mp-kpi-mini-val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .mp-stack-bar {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--gray-200);
+      margin: 12px 0;
+    }
+    .mp-stack-seg { height: 100%; transition: width 0.25s ease; }
+    .mp-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .mp-bk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+    }
+    .mp-bk-row.total {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .mp-solver-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1.5px solid #fed7aa;
+    }
+    .mp-solver-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-top: 10px;
+    }
+    .mp-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mp-compare-wrap {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Dark Mode Support */
+    html.dark .mp-panel, body.dark .mp-panel,
+    html.dark .mp-sample-bar, body.dark .mp-sample-bar,
+    html.dark .mp-compare-wrap, body.dark .mp-compare-wrap {
+      background: #141b2b;
+      border-color: #24324b;
+    }
+    html.dark .mp-platform-btn, body.dark .mp-platform-btn,
+    html.dark .mp-sample-chip, body.dark .mp-sample-chip,
+    html.dark .mp-field input, body.dark .mp-field input,
+    html.dark .mp-field select, body.dark .mp-field select,
+    html.dark .mp-bk-row, body.dark .mp-bk-row {
+      background: #1b2436;
+      border-color: #2d3c56;
+      color: #f1f5f9;
+    }
+    html.dark .mp-platform-btn.active, body.dark .mp-platform-btn.active {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #000000;
+    }
+    html.dark .mp-panel-title, body.dark .mp-panel-title,
+    html.dark .mp-field label, body.dark .mp-field label,
+    html.dark .mp-check, body.dark .mp-check,
+    html.dark .mp-sample-label, body.dark .mp-sample-label {
+      color: #e2e8f0;
+      border-color: #24324b;
+    }
+    html.dark .mp-bk-row.total, body.dark .mp-bk-row.total {
+      background: #1e293b;
+      border-color: #3b82f6;
+      color: #f8fafc;
+    }
+    html.dark .mp-solver-box, body.dark .mp-solver-box {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T2ZZ2MP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <div id="header-placeholder"></div>
+
+  <main class="tool-page">
+    <div class="tool-container">
+
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <a href="/tools.html?category=ecommerce">E-Commerce Tools</a>
+        <span class="separator">/</span>
+        <span class="current">Marketplace Profit Calculator</span>
+      </div>
+
+      <div class="tool-hero">
+        <div class="tool-icon" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;">🛒</div>
+        <h1>Meesho, Flipkart, Amazon, Etsy &amp; eBay Profit Calculator</h1>
+        <p class="tool-description">Calculate exact net seller payout, marketplace commissions, GST Input Tax Credit (ITC), COD RTO/return loss, breakeven ROAS, and ideal selling price — 100% free and offline in your browser.</p>
+      </div>
+
+      <div class="tool-workspace">
+        <!-- Platform Switcher -->
+        <div class="mp-platform-tabs" id="mpPlatformTabs" role="tablist" aria-label="Select Marketplace">
+          <button type="button" class="mp-platform-btn active" data-platform="meesho">🛍️ Meesho (₹)</button>
+          <button type="button" class="mp-platform-btn" data-platform="flipkart">📦 Flipkart (₹)</button>
+          <button type="button" class="mp-platform-btn" data-platform="amazon_in">🇮🇳 Amazon IN (₹)</button>
+          <button type="button" class="mp-platform-btn" data-platform="amazon_us">🇺🇸 Amazon US ($)</button>
+          <button type="button" class="mp-platform-btn" data-platform="etsy">🎨 Etsy ($)</button>
+          <button type="button" class="mp-platform-btn" data-platform="ebay">🏷️ eBay ($)</button>
+        </div>
+
+        <!-- Quick Product Samples -->
+        <div class="mp-sample-bar">
+          <span class="mp-sample-label">⚡ Quick Samples:</span>
+          <button type="button" class="mp-sample-chip" data-sample="meesho_kurti">Meesho Kurti (₹449)</button>
+          <button type="button" class="mp-sample-chip" data-sample="flipkart_earbuds">Flipkart Tech Gadget (₹699)</button>
+          <button type="button" class="mp-sample-chip" data-sample="amazon_kitchen">Amazon Kitchen Organizer (₹999)</button>
+          <button type="button" class="mp-sample-chip" data-sample="etsy_jewelry">Etsy Custom Ring ($34)</button>
+          <button type="button" class="mp-sample-chip" data-sample="ebay_camera">eBay Vintage Lens ($68)</button>
+        </div>
+
+        <div class="mp-grid">
+          <!-- LEFT: INPUTS -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="mp-panel">
+              <div class="mp-panel-title">
+                <span>1️⃣ Pricing, Sourcing &amp; Shipping</span>
+                <span id="mpPlatformBadge" style="font-size: 12px; color: var(--saffron-dark);">Meesho (0% Commission)</span>
+              </div>
+              <div class="mp-form-grid">
+                <div class="mp-field">
+                  <label for="mpSellingPrice">Selling Price (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpSellingPrice" min="0" step="any" value="449">
+                </div>
+                <div class="mp-field">
+                  <label for="mpBuyerShipping">Shipping Charged to Buyer (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpBuyerShipping" min="0" step="any" value="0">
+                </div>
+                <div class="mp-field">
+                  <label for="mpCogs">Product Sourcing Cost / COGS (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpCogs" min="0" step="any" value="185">
+                </div>
+                <div class="mp-field">
+                  <label for="mpPackaging">Packaging &amp; Label Cost (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpPackaging" min="0" step="any" value="14">
+                </div>
+                <div class="mp-field">
+                  <label for="mpShippingPaid">Actual Forward Shipping Paid (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpShippingPaid" min="0" step="any" value="65">
+                </div>
+                <div class="mp-field">
+                  <label for="mpAdCost">Ad Spend per Order (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpAdCost" min="0" step="any" value="20">
+                </div>
+              </div>
+            </div>
+
+            <div class="mp-panel">
+              <div class="mp-panel-title">
+                <span>2️⃣ Marketplace Fees, Tax &amp; Return / RTO Risk</span>
+                <select id="mpCurrencySelect" aria-label="Currency" style="padding: 4px 8px; border-radius: 8px; border: 1px solid var(--gray-300); font-size: 12px; font-weight: 700;">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+              <div class="mp-form-grid">
+                <div class="mp-field">
+                  <label for="mpCommissionPct">Referral / Transaction Fee (%)</label>
+                  <input type="number" id="mpCommissionPct" min="0" max="60" step="0.1" value="0">
+                </div>
+                <div class="mp-field">
+                  <label for="mpPaymentPct">Payment / Collection / Offsite Fee (%)</label>
+                  <input type="number" id="mpPaymentPct" min="0" max="40" step="0.1" value="0">
+                </div>
+                <div class="mp-field">
+                  <label for="mpFixedFee">Closing / Fixed / Listing Fee (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpFixedFee" min="0" step="any" value="0">
+                </div>
+                <div class="mp-field">
+                  <label for="mpProductGstPct">Product GST / Sales Tax (%)</label>
+                  <input type="number" id="mpProductGstPct" min="0" max="40" step="0.5" value="5">
+                </div>
+                <div class="mp-field">
+                  <label for="mpFeeGstPct">Tax/GST on Marketplace Fees (%)</label>
+                  <input type="number" id="mpFeeGstPct" min="0" max="30" step="0.5" value="18">
+                </div>
+                <div class="mp-field">
+                  <label for="mpReturnPct">Expected Customer Return / RTO Rate (%)</label>
+                  <input type="number" id="mpReturnPct" min="0" max="80" step="0.5" value="14">
+                </div>
+                <div class="mp-field">
+                  <label for="mpReturnLoss">Avg Reverse Shipping + Damage per Return (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpReturnLoss" min="0" step="any" value="155">
+                </div>
+                <div class="mp-field">
+                  <label for="mpOtherCost">Misc / Handling Cost (<span class="mp-curr">₹</span>)</label>
+                  <input type="number" id="mpOtherCost" min="0" step="any" value="0">
+                </div>
+              </div>
+
+              <div class="mp-checkbox-row">
+                <label class="mp-check">
+                  <input type="checkbox" id="mpPriceInclusiveGst" checked>
+                  <span>Selling price includes GST/Tax</span>
+                </label>
+                <label class="mp-check">
+                  <input type="checkbox" id="mpClaimItc" checked>
+                  <span>Claim GST ITC (on COGS + Marketplace Fees)</span>
+                </label>
+                <label class="mp-check" id="mpOffsiteAdsWrap" style="display:none;">
+                  <input type="checkbox" id="mpEtsyOffsiteAds">
+                  <span>Include Etsy Offsite Ads (+15%)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Reverse Selling Price Solver -->
+            <div class="mp-solver-box">
+              <div style="font-size: 14px; font-weight: 700; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">
+                <span>🎯 Target Margin Ideal Selling Price Solver</span>
+                <span id="mpSolvedPriceOut" style="font-size: 16px; color: #c2410c;">—</span>
+              </div>
+              <p style="font-size: 12.5px; color: var(--gray-600); margin: 4px 0 0;">Find the exact listing price required so you keep your target net profit margin after all fees, taxes, and expected returns.</p>
+              <div class="mp-solver-row">
+                <div class="mp-field" style="flex: 1; min-width: 150px;">
+                  <label for="mpTargetMargin">Desired Net Profit Margin (%)</label>
+                  <input type="number" id="mpTargetMargin" min="1" max="80" step="0.5" value="20">
+                </div>
+                <button type="button" id="btnSolvePrice" class="btn btn-primary" style="padding: 10px 16px;">⚡ Solve Price</button>
+                <button type="button" id="btnApplySolvedPrice" class="btn btn-secondary" style="padding: 10px 14px;">Apply to Price</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE RESULTS & BREAKDOWN -->
+          <div>
+            <div class="mp-kpi-hero profit-good" id="mpKpiCard">
+              <div class="mp-kpi-main-row">
+                <div>
+                  <div style="font-size: 12px; font-weight: 700; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.04em;">Expected Net Profit / Shipped Order</div>
+                  <div class="mp-kpi-big" id="outNetProfit">₹0.00</div>
+                </div>
+                <div style="text-align: right;">
+                  <div style="font-size: 12px; opacity: 0.85;">Profit Margin</div>
+                  <div style="font-size: 22px; font-weight: 800;" id="outNetMargin">0.0%</div>
+                </div>
+              </div>
+              <div class="mp-kpi-subgrid">
+                <div>
+                  <div class="mp-kpi-mini-label">Pre-Return Profit</div>
+                  <div class="mp-kpi-mini-val" id="outPreReturnProfit">₹0</div>
+                </div>
+                <div>
+                  <div class="mp-kpi-mini-label">ROI on COGS</div>
+                  <div class="mp-kpi-mini-val" id="outRoi">0%</div>
+                </div>
+                <div>
+                  <div class="mp-kpi-mini-label">Breakeven ROAS</div>
+                  <div class="mp-kpi-mini-val" id="outBreakevenRoas">—</div>
+                </div>
+                <div>
+                  <div class="mp-kpi-mini-label">Bank Settlement</div>
+                  <div class="mp-kpi-mini-val" id="outBankSettlement">₹0</div>
+                </div>
+                <div>
+                  <div class="mp-kpi-mini-label">Return Risk / Order</div>
+                  <div class="mp-kpi-mini-val" id="outReturnBuffer">₹0</div>
+                </div>
+                <div>
+                  <div class="mp-kpi-mini-label">100-Order Net</div>
+                  <div class="mp-kpi-mini-val" id="outHundredProfit">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mp-panel">
+              <div class="mp-panel-title">
+                <span>📊 Unit Economics Breakdown</span>
+                <span id="outStatusVerdict" style="font-size: 12px; font-weight: 700; color: #16a34a;">Healthy Margin</span>
+              </div>
+
+              <!-- Stacked visual bar -->
+              <div class="mp-stack-bar" id="mpStackBar" title="COGS vs Fees vs Shipping/Tax vs Profit">
+                <div class="mp-stack-seg" id="barCogs" style="background:#3b82f6; width: 40%;"></div>
+                <div class="mp-stack-seg" id="barFees" style="background:#f59e0b; width: 20%;"></div>
+                <div class="mp-stack-seg" id="barRiskTax" style="background:#ef4444; width: 20%;"></div>
+                <div class="mp-stack-seg" id="barProfit" style="background:#10b981; width: 20%;"></div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:11.5px; color:var(--gray-600); margin-bottom:14px;">
+                <span><span style="color:#3b82f6;">●</span> COGS &amp; Pkg</span>
+                <span><span style="color:#f59e0b;">●</span> Fees &amp; Shipping</span>
+                <span><span style="color:#ef4444;">●</span> Tax, Ads &amp; Return Risk</span>
+                <span><span style="color:#10b981;">●</span> Net Profit</span>
+              </div>
+
+              <div class="mp-breakdown-list" id="mpBreakdownList">
+                <!-- Populated dynamically -->
+              </div>
+
+              <div class="mp-actions-row">
+                <button type="button" id="btnCopySummary" class="btn btn-primary" style="flex: 1;">📋 Copy Report</button>
+                <button type="button" id="btnDownloadCsv" class="btn btn-secondary" style="flex: 1;">⬇️ Export CSV</button>
+                <button type="button" id="btnResetMp" class="btn btn-outline">↺ Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Marketplace Side-by-Side Comparison -->
+        <div class="mp-compare-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <h2 style="font-size: 18px; color: var(--navy); margin: 0;">⚖️ Cross-Marketplace Net Profit Comparison (Same Product)</h2>
+              <p style="font-size: 13px; color: var(--gray-500); margin: 3px 0 0;">Compares estimated unit economics across Meesho, Flipkart, Amazon IN, Amazon US, Etsy, and eBay using your COGS, selling price, and standard platform fee tiers.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px;">
+              <label for="mpUsdInrRate" style="font-weight: 600; color: var(--gray-600);">FX Rate (1 USD = ₹):</label>
+              <input type="number" id="mpUsdInrRate" min="1" step="0.5" value="85" style="width: 72px; padding: 5px 8px; border: 1px solid var(--gray-300); border-radius: 8px; font-weight: 700;">
+            </div>
+          </div>
+          <div class="guide-table-wrap" style="margin: 0;">
+            <table class="guide-spec-table" id="mpCompareTable">
+              <thead>
+                <tr>
+                  <th>Marketplace</th>
+                  <th>Est. Listing Price</th>
+                  <th>Commission + Fixed + Pay Fee</th>
+                  <th>Tax / GST Net</th>
+                  <th>Net Profit / Unit</th>
+                  <th>Margin %</th>
+                </tr>
+              </thead>
+              <tbody id="mpCompareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Educational Seller Playbook (>600 words for high-value reference) -->
+      <article class="tool-guide-section">
+        <h2>Complete Seller Guide: Calculating Real Profit Across Meesho, Flipkart, Amazon, Etsy &amp; eBay</h2>
+        <p>Most new marketplace sellers price products by subtracting wholesale purchase cost from selling price, then feel surprised when weekly settlement deposits are significantly smaller. Every major marketplace combines tiered referral percentages, fixed closing or per-order charges, reverse logistics penalties on customer returns, 18% GST on marketplace service invoices (in India), and ad spend. Modeling every deduction before uploading a catalog prevents unprofitable scaling.</p>
+
+        <h3>2026 Marketplace Fee Comparison Reference</h3>
+        <div class="guide-table-wrap">
+          <table class="guide-spec-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Commission / Referral</th>
+                <th>Closing / Fixed / Listing</th>
+                <th>Hidden Profit Leak to Watch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Meesho (India)</strong></td>
+                <td>0% on standard supplier plans</td>
+                <td>₹0 closing fee; shipping slab bundled</td>
+                <td>Customer Return reverse logistics (₹140–₹175) &amp; COD RTO damage</td>
+              </tr>
+              <tr>
+                <td><strong>Flipkart (India)</strong></td>
+                <td>~5% to 20% category dependent</td>
+                <td>Fixed Fee + Collection Fee (~2%) + Shipping Tier</td>
+                <td>18% GST on all Flipkart fees + Weight Zone National shipping jumps</td>
+              </tr>
+              <tr>
+                <td><strong>Amazon.in (India)</strong></td>
+                <td>~5% to 17% Referral Fee</td>
+                <td>Easy Ship / FBA Closing Fee + Weight Handling</td>
+                <td>Closing fee slabs + Easy Ship return handling + 18% fee GST</td>
+              </tr>
+              <tr>
+                <td><strong>Etsy (Global)</strong></td>
+                <td>6.5% Transaction Fee (on item + shipping)</td>
+                <td>$0.20 Listing + 3% + $0.25 Processing (US)</td>
+                <td>15% (or 12%) mandatory Offsite Ads fee once shop exceeds threshold</td>
+              </tr>
+              <tr>
+                <td><strong>eBay (Global)</strong></td>
+                <td>~13.25% to 13.6% Final Value Fee</td>
+                <td>$0.30 to $0.40 per order</td>
+                <td>Promoted Listings % ad rate &amp; FVF applied on total order value + shipping</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-grid-2">
+          <div>
+            <h3>How Return &amp; RTO Math Protects Cash Flow</h3>
+            <p>On Indian Cash-on-Delivery (COD) channels like Meesho and Flipkart, RTO orders (undelivered courier returns) usually exempt seller penalty fees, whereas <strong>Customer Returns (buyer opens parcel and returns)</strong> trigger reverse shipping charges. If your product experiences 14% customer returns costing ₹155 each, every 100 shipped orders effectively carry ₹2,170 in return overhead — averaging <strong>₹21.70 per order</strong> that must be deducted from gross profit.</p>
+          </div>
+          <div>
+            <h3>Understanding GST Input Tax Credit (ITC)</h3>
+            <p>For regular GST-registered Indian sellers, selling an item at ₹999 (12% GST inclusive) means ₹107.04 is outward tax liability. However, if you bought the stock with a valid GST invoice and paid 18% GST on Amazon/Flipkart commission and courier invoices, those tax credits offset your liability directly inside your monthly GSTR-3B filing. Enable the <strong>Claim GST ITC</strong> toggle above to compare Composition vs Regular GST profitability.</p>
+          </div>
+        </div>
+
+        <div class="guide-callout">
+          <strong>📸 Ready to prepare catalog photos next?</strong> Resize to exact Amazon 2000×2000 white-canvas, Flipkart 3:4 portrait, or Etsy sRGB dimensions in our <a href="ecommerce-image-studio.html">Marketplace Product Image Studio</a>, and inspect camera/sRGB profiles in our <a href="image-metadata-editor.html">Etsy &amp; Marketplace Image Metadata Studio</a>.
+        </div>
+      </article>
+
+      <!-- Static Related Seller Tools -->
+      <section id="dynamicRelatedTools" class="related-tools-section" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gray-200);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--navy); margin: 0;">🛒 More E-Commerce Seller Tools</h3>
+            <p style="font-size: 13px; color: var(--gray-500); margin: 4px 0 0;">Complete workflow tools for Meesho, Flipkart, Amazon, Etsy &amp; eBay sellers</p>
+          </div>
+          <a href="../tools.html?category=ecommerce" style="font-size: 13px; font-weight: 600; color: var(--saffron-dark); text-decoration: none;">All E-Commerce Tools →</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+          <a href="ecommerce-image-studio.html" class="related-tool-card" style="display:flex;flex-direction:column;padding:18px;background:var(--white);border:1px solid var(--gray-200);border-radius:14px;text-decoration:none;color:inherit;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#fff7ed;border-radius:10px;">📸</div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);">Marketplace Product Image Studio</div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-500);line-height:1.5;">Resize &amp; pad photos on pure white or custom studio backgrounds for Amazon, Flipkart, Meesho, Etsy &amp; eBay + batch ZIP export.</div>
+          </a>
+          <a href="marketplace-listing-seo.html" class="related-tool-card" style="display:flex;flex-direction:column;padding:18px;background:var(--white);border:1px solid var(--gray-200);border-radius:14px;text-decoration:none;color:inherit;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#eff6ff;border-radius:10px;">🏷️</div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);">Listing SEO, 13-Tag &amp; SKU Matrix Builder</div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-500);line-height:1.5;">Validate Etsy 13 tags, Amazon 249-byte backend search terms, Flipkart titles &amp; generate bulk Variant SKU CSVs.</div>
+          </a>
+          <a href="image-metadata-editor.html" class="related-tool-card" style="display:flex;flex-direction:column;padding:18px;background:var(--white);border:1px solid var(--gray-200);border-radius:14px;text-decoration:none;color:inherit;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#f0fdf4;border-radius:10px;">🪄</div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);">Etsy Image Metadata &amp; Optical Color Studio</div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-500);line-height:1.5;">Clean listing EXIF/GPS tags, preserve sRGB color fidelity, and author handmade product camera descriptions for Etsy sellers.</div>
+          </a>
+          <a href="product-research.html" class="related-tool-card" style="display:flex;flex-direction:column;padding:18px;background:var(--white);border:1px solid var(--gray-200);border-radius:14px;text-decoration:none;color:inherit;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="font-size:24px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#fefce8;border-radius:10px;">🛍️</div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);">E-Commerce Product Research &amp; ROAS Tool</div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-500);line-height:1.5;">Explore winning product benchmarks by country, launch Meta Ad Library &amp; Google Trends lookups, and check breakeven CPA.</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--gray-200);">
+        <div class="faq-header" style="text-align: center; margin-bottom: 22px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 6px;">Frequently Asked Questions</h2>
+          <p style="font-size: 14px; color: var(--gray-500);">Seller fee math, RTO return allowances, GST ITC, and cross-marketplace pricing</p>
+        </div>
+        <div class="faq-list" style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How is Meesho 0% commission profit impacted by customer returns &amp; RTO?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Meesho charges 0% commission on standard plans, but customer-initiated returns deduct reverse shipping (₹140–₹175) plus packaging wear. Entering your expected Return % spreads that loss accurately across all shipped orders.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Should I enable GST Input Tax Credit (ITC) for Flipkart and Amazon IN?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Yes if you hold a regular GST registration and receive GST tax invoices from your supplier and marketplace. If you are on a Composition scheme or buying unbilled stock, uncheck "Claim GST ITC" so the 18% fee GST and COGS tax are treated as non-recoverable expenses.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How accurate are the Etsy and eBay fee templates?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Etsy defaults to 6.5% transaction fee, 3% payment fee, and $0.45 fixed ($0.20 listing + $0.25 processing), plus an optional 15% Offsite Ads toggle. eBay defaults to 13.25% Final Value Fee + $0.30 per order. Every field remains editable for your exact region and category.</div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>How does Target Margin Ideal Selling Price Solver work?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">Type your desired Net Profit Margin % (for example 22%), click Solve Price, and the tool performs a precision binary-search solve over your exact tax, commission, fixed fee, shipping, and return settings. Click Apply to Price to load the result immediately.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../js/app.js?v=2.3" defer></script>
+  <script src="../js/tools/marketplace-profit-calculator.js?v=2.3" defer></script>
+</body>
+</html>

@@ -3904,4 +3904,252 @@ body.dark .guide-card-meta {
   border-top-color: #24324B;
 }
 
+/* ═══════════════════════════════════════════════════
+   HOMEPAGE TOOLS + RIGHT-HAND MOST USED SIDEBAR
+   ═══════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  .section#tools {
+    max-width: 1420px;
+  }
+}
+
+.home-tools-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 26px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.home-tools-main {
+  min-width: 0;
+}
+
+.tool-card-icon.ecommerce-tools {
+  background: rgba(249, 115, 22, 0.12);
+  color: #EA580C;
+}
+
+.category-header-icon.ecommerce-tools {
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.18), rgba(234, 88, 12, 0.12));
+  color: #C2410C;
+}
+
+.most-used-sidebar {
+  position: sticky;
+  top: 132px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.most-used-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--gray-100);
+}
+
+.most-used-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.most-used-subtitle {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+.most-used-live-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FDBA74;
+  white-space: nowrap;
+}
+
+.most-used-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.most-used-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.most-used-item:hover {
+  transform: translateX(3px);
+  border-color: var(--saffron);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.most-used-rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--gray-200);
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.most-used-item:nth-child(-n+3) .most-used-rank {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  color: #FFFFFF;
+}
+
+.most-used-icon {
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.most-used-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.most-used-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.most-used-cat {
+  font-size: 11px;
+  color: var(--gray-500);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.most-used-count-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--saffron-dark);
+  background: rgba(255, 153, 51, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.most-used-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.most-used-footer a {
+  color: var(--saffron-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 1120px) {
+  .home-tools-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .most-used-sidebar {
+    position: static;
+    max-height: none;
+  }
+  .most-used-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Dark mode overrides for Most Used Sidebar & E-Commerce Tools */
+html.dark .most-used-sidebar,
+body.dark .most-used-sidebar {
+  background: #141B2B;
+  border-color: #24324B;
+}
+html.dark .most-used-header,
+body.dark .most-used-header,
+html.dark .most-used-footer,
+body.dark .most-used-footer {
+  border-color: #24324B;
+}
+html.dark .most-used-title,
+body.dark .most-used-title,
+html.dark .most-used-name,
+body.dark .most-used-name {
+  color: #F8FAFC;
+}
+html.dark .most-used-subtitle,
+body.dark .most-used-subtitle,
+html.dark .most-used-cat,
+body.dark .most-used-cat {
+  color: #94A3B8;
+}
+html.dark .most-used-item,
+body.dark .most-used-item {
+  background: #1B2436;
+  border-color: #2D3C56;
+}
+html.dark .most-used-icon,
+body.dark .most-used-icon {
+  background: #0F172A;
+  border-color: #2D3C56;
+}
+html.dark .most-used-rank,
+body.dark .most-used-rank {
+  background: #24324B;
+  color: #E2E8F0;
+}
+html.dark .most-used-live-pill,
+body.dark .most-used-live-pill {
+  background: rgba(255, 153, 51, 0.15);
+  border-color: rgba(255, 153, 51, 0.35);
+  color: #FFB366;
+}
+
 

@@ -19,6 +19,42 @@
   /* ───────── TOOL REGISTRY ───────── */
   const TOOLS = [
     {
+      id: 'marketplace-profit-calculator',
+      name: 'Meesho, Flipkart, Amazon, Etsy & eBay Profit Calculator',
+      description: 'Calculate net payout, GST ITC, COD RTO & return loss, breakeven ROAS, and target margin selling price across top marketplaces',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce Tools',
+      icon: '🛒',
+      iconBg: 'ecommerce-tools',
+      url: 'tools/marketplace-profit-calculator.html',
+      keywords: ['meesho profit calculator', 'flipkart seller calculator', 'amazon seller fee calculator', 'etsy fee calculator', 'ebay final value fee', 'rto loss calculator', 'gst itc ecommerce', 'ecommerce profit'],
+      badge: 'New'
+    },
+    {
+      id: 'ecommerce-image-studio',
+      name: 'Amazon, Flipkart, Meesho, Etsy & eBay Product Image Studio',
+      description: 'Resize & pad product photos on pure white or studio backdrops (2000x2000, 3:4, 4:3), optimize KB size & export catalog ZIPs',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce Tools',
+      icon: '📸',
+      iconBg: 'ecommerce-tools',
+      url: 'tools/ecommerce-image-studio.html',
+      keywords: ['amazon product image resizer', 'flipkart photo size', 'meesho image compressor', 'etsy listing photo', 'ebay white background', 'ecommerce image studio', 'batch catalog zip'],
+      badge: 'New'
+    },
+    {
+      id: 'marketplace-listing-seo',
+      name: 'Etsy 13-Tag, Amazon 249-Byte SEO & Variant SKU Builder',
+      description: 'Validate Etsy 13 tags (20-char rule), deduplicate Amazon backend keywords, lint Flipkart/Meesho titles & export SKU CSVs',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce Tools',
+      icon: '🏷️',
+      iconBg: 'ecommerce-tools',
+      url: 'tools/marketplace-listing-seo.html',
+      keywords: ['etsy 13 tag checker', 'amazon 249 byte keywords', 'flipkart title seo', 'meesho listing optimizer', 'ebay 80 char title', 'variant sku generator csv', 'ecommerce seo'],
+      badge: 'New'
+    },
+    {
       id: 'pdf-compressor',
       name: 'PDF Compressor & Target KB Optimizer',
       description: 'Reduce PDF size cleanly to 50KB, 100KB, 200KB, 500KB, or custom targets with grayscale and lossless modes in your browser',
@@ -214,13 +250,13 @@
       id: 'image-metadata-editor',
       name: 'Etsy Image Metadata & Optical Color Studio',
       description: 'Clean EXIF & GPS tags, convert wide-gamut product shots to Etsy-safe sRGB, stamp shop copyright EXIF, and blend optical film texture privately',
-      category: 'image',
-      categoryLabel: 'Image Tools',
-      icon: '📷',
-      iconBg: 'image-tools',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce & Etsy Tools',
+      icon: '🪄',
+      iconBg: 'ecommerce-tools',
       url: 'tools/image-metadata-editor.html',
-      keywords: ['etsy image metadata', 'etsy photo exif cleaner', 'etsy srgb converter', 'image metadata', 'exif editor', 'delete exif', 'photo metadata', 'gps remover', 'camera exif', 'etsy jewelry mockup'],
-      badge: 'New'
+      keywords: ['etsy image metadata', 'etsy ai image', 'etsy photo exif cleaner', 'etsy srgb converter', 'image metadata', 'exif editor', 'delete exif', 'photo metadata', 'gps remover', 'camera exif', 'etsy jewelry mockup'],
+      badge: 'Etsy Studio'
     },
     {
       id: 'image-extractor',
@@ -708,13 +744,13 @@
       id: 'product-research',
       name: 'E-Commerce Product Research & ROAS Calculator',
       description: 'Explore curated product niches by country & category, jump to public Ad Library research, and calculate breakeven ROAS profit margins',
-      category: 'seo',
-      categoryLabel: 'E-Commerce & Marketing',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce Tools',
       icon: '🛍️',
-      iconBg: 'calc-tools',
+      iconBg: 'ecommerce-tools',
       url: 'tools/product-research.html',
       keywords: ['product research', 'ecommerce product finder', 'roas calculator', 'breakeven roas', 'profit margin calculator', 'niche benchmarks'],
-      badge: 'New'
+      badge: 'Popular'
     },
     {
       id: 'website-analyzer',
@@ -1281,6 +1317,7 @@
 
   const CATEGORIES = [
     { id: 'all', label: 'All Tools', count: TOOLS.length },
+    { id: 'ecommerce', label: 'E-Commerce & Sellers', count: TOOLS.filter(t => t.category === 'ecommerce').length },
     { id: 'pdf', label: 'PDF Tools', count: TOOLS.filter(t => t.category === 'pdf').length },
     { id: 'image', label: 'Image Tools', count: TOOLS.filter(t => t.category === 'image').length },
     { id: 'exam', label: 'Exam & India Tools', count: TOOLS.filter(t => t.category === 'exam').length },
@@ -1342,9 +1379,9 @@
     try {
       const params = new URLSearchParams(window.location.search);
       const qOrd = (params.get('order') || '').toLowerCase();
-      if (qOrd === 'pdf-first' || qOrd === 'default') return qOrd;
+      if (qOrd === 'pdf-first' || qOrd === 'ecommerce-first' || qOrd === 'default') return qOrd;
       const saved = localStorage.getItem('alltoolsinone_order');
-      if (saved === 'pdf-first' || saved === 'default') return saved;
+      if (saved === 'pdf-first' || saved === 'ecommerce-first' || saved === 'default') return saved;
     } catch (e) {}
     return 'default';
   }
@@ -1369,7 +1406,7 @@
   }
 
   function setActiveOrder(ord) {
-    const clean = ord === 'pdf-first' ? 'pdf-first' : 'default';
+    const clean = (ord === 'pdf-first' || ord === 'ecommerce-first') ? ord : 'default';
     try { localStorage.setItem('alltoolsinone_order', clean); } catch (e) {}
     applyHomepageOrder(clean);
   }
@@ -1761,21 +1798,23 @@
 
   function applyHomepageOrder(orderMode) {
     const mode = orderMode || getActiveOrder();
-    const toolsRoot = document.getElementById('tools');
+    const sectionsMount = document.getElementById('homeCategorySectionsMount') || document.getElementById('tools');
     const navScroll = document.getElementById('categoryNavScroll');
     const orderIds = mode === 'pdf-first'
-      ? ['cat-pdf', 'cat-image', 'cat-new', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
-      : ['cat-new', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
+      ? ['cat-pdf', 'cat-image', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
+      : ['cat-ecommerce', 'cat-new', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
 
-    if (toolsRoot) {
+    const filterKeyMap = { 'cat-calc': 'calculator', 'cat-doc': 'document' };
+
+    if (sectionsMount) {
       orderIds.forEach(id => {
         const sec = document.getElementById(id);
-        if (sec) toolsRoot.appendChild(sec);
+        if (sec) sectionsMount.appendChild(sec);
       });
     }
     if (navScroll) {
       orderIds.forEach(id => {
-        const key = id.replace('cat-', '');
+        const key = filterKeyMap[id] || id.replace('cat-', '');
         const pill = navScroll.querySelector(`.cat-nav-pill[data-filter="${key}"]`);
         if (pill) navScroll.appendChild(pill);
       });
@@ -1785,7 +1824,7 @@
     });
     const allBtn = document.querySelector('#regionSwitcherBar [data-region-btn="all"]');
     if (allBtn && getActiveRegion() === 'all') {
-      allBtn.classList.toggle('active', mode !== 'pdf-first');
+      allBtn.classList.toggle('active', mode !== 'pdf-first' && mode !== 'ecommerce-first');
     }
   }
 
@@ -1801,11 +1840,11 @@
     const labelEl = document.getElementById('regionDetectedLabel');
     if (labelEl) {
       if (activeReg === 'in') {
-        labelEl.innerHTML = '📍 Showing: <strong>🇮🇳 India Focus + Universal Tools</strong>';
+        labelEl.innerHTML = '📍 Showing: <strong>🇮🇳 India Focus + E-Commerce &amp; Universal Tools</strong>';
       } else if (activeReg === 'global') {
-        labelEl.innerHTML = '📍 Showing: <strong>🌍 Global / US Focus + Universal Tools</strong>';
+        labelEl.innerHTML = '📍 Showing: <strong>🌍 Global / US Focus + E-Commerce &amp; Universal Tools</strong>';
       } else {
-        labelEl.innerHTML = '📍 Showing: <strong>✨ All Tools (New + Global + PDF/Photo + India)</strong>';
+        labelEl.innerHTML = '📍 Showing: <strong>🛒 E-Commerce &amp; Sellers First + All Tools</strong>';
       }
     }
 
@@ -2555,10 +2594,109 @@
   }
 
 
+  /* ───────── MOST USED SIDEBAR + USAGE TRACKING ───────── */
+  const MOST_USED_STORAGE_KEY = 'alltoolsinone_tool_usage_v1';
+  const CURATED_MOST_USED = [
+    { id: 'marketplace-profit-calculator', sub: 'Meesho · Flipkart · Amazon · Etsy · eBay', badge: 'Top Seller', baseScore: 98 },
+    { id: 'ecommerce-image-studio', sub: '2000×2000 White · 3:4 · 4:3 Batch ZIP', badge: 'Catalog Pro', baseScore: 95 },
+    { id: 'image-metadata-editor', sub: 'Etsy AI-Safe · Optical sRGB & EXIF', badge: 'Etsy AI Studio', baseScore: 94 },
+    { id: 'marketplace-listing-seo', sub: 'Etsy 13 Tags · Amazon 249B · SKU CSV', badge: 'SEO + SKU', baseScore: 90 },
+    { id: 'product-research', sub: 'Winning Niches · Breakeven ROAS', badge: 'Trending', baseScore: 87 },
+    { id: 'pdf-compressor', sub: 'Shrink PDFs to 50KB / 100KB / 200KB', badge: 'Most Used', baseScore: 86 },
+    { id: 'bg-remover', sub: 'Instant Clean Cutout for Catalogs', badge: 'Seller Pick', baseScore: 84 },
+    { id: 'ssc-photo-resizer', sub: 'SSC / UPSC Exam Photo & Signature', badge: 'Popular', baseScore: 82 },
+    { id: 'tdee-calculator', sub: 'Calories, Deficit & Protein Macros', badge: 'Health', baseScore: 79 },
+    { id: 'barcode-generator', sub: 'EAN-13 · CODE128 · FNSKU Labels', badge: 'Warehouse', baseScore: 77 }
+  ];
+
+  function recordToolUsage(toolId) {
+    if (!toolId) return;
+    try {
+      const raw = localStorage.getItem(MOST_USED_STORAGE_KEY);
+      const map = raw ? JSON.parse(raw) : {};
+      map[toolId] = (parseInt(map[toolId], 10) || 0) + 1;
+      localStorage.setItem(MOST_USED_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function initMostUsedSidebar() {
+    // Track current tool page visit
+    if (window.location.pathname.includes('/tools/')) {
+      const currentFile = window.location.pathname.split('/').pop();
+      const matchedTool = TOOLS.find(t => t.url.endsWith(currentFile) || t.id === currentFile.replace('.html', ''));
+      if (matchedTool) recordToolUsage(matchedTool.id);
+    }
+
+    // Track clicks on any tool card / link
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="tools/"]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      const file = href.split('/').pop().split('?')[0].split('#')[0];
+      const matched = TOOLS.find(t => t.url.endsWith(file) || t.id === file.replace('.html', ''));
+      if (matched) recordToolUsage(matched.id);
+    });
+
+    const mount = document.getElementById('mostUsedList');
+    if (!mount) return;
+
+    let usageMap = {};
+    try {
+      const raw = localStorage.getItem(MOST_USED_STORAGE_KEY);
+      if (raw) usageMap = JSON.parse(raw) || {};
+    } catch (e) {}
+
+    // Merge curated favorites with any extra clicked tools from localStorage
+    const combinedMap = new Map();
+    CURATED_MOST_USED.forEach(item => {
+      const tool = TOOLS.find(t => t.id === item.id);
+      if (!tool) return;
+      const clicks = parseInt(usageMap[item.id], 10) || 0;
+      combinedMap.set(item.id, {
+        tool,
+        sub: item.sub,
+        badge: clicks > 0 ? `${clicks} used` : item.badge,
+        score: item.baseScore + clicks * 15
+      });
+    });
+
+    Object.entries(usageMap).forEach(([id, clicks]) => {
+      if (combinedMap.has(id) || !clicks) return;
+      const tool = TOOLS.find(t => t.id === id);
+      if (!tool) return;
+      combinedMap.set(id, {
+        tool,
+        sub: tool.categoryLabel || 'Utility',
+        badge: `${clicks} used`,
+        score: 70 + clicks * 15
+      });
+    });
+
+    const ranked = Array.from(combinedMap.values())
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10);
+
+    mount.innerHTML = ranked.map((entry, idx) => `
+      <a href="${entry.tool.url}" class="most-used-item" aria-label="${entry.tool.name}">
+        <span class="most-used-rank">${idx + 1}</span>
+        <span class="most-used-icon">${entry.tool.icon || '🛠️'}</span>
+        <div class="most-used-meta">
+          <div class="most-used-name">${entry.tool.name}</div>
+          <div class="most-used-cat">${entry.sub}</div>
+        </div>
+        <span class="most-used-count-badge">${entry.badge}</span>
+      </a>
+    `).join('');
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRelatedToolsSection);
+    document.addEventListener('DOMContentLoaded', () => {
+      initRelatedToolsSection();
+      initMostUsedSidebar();
+    });
   } else {
     initRelatedToolsSection();
+    initMostUsedSidebar();
   }
 
 })();

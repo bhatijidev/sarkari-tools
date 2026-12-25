@@ -60,7 +60,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"></noscript>
 
   <!-- Core Stylesheet (Merged with keyframes) -->
-  <link rel="stylesheet" href="css/style.css?v=2.0">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -204,7 +204,7 @@
           <svg class="hero-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input type="text" class="hero-search-input" placeholder="Search tools — try 'photo', 'pdf', 'resume'..." id="heroSearchInput" autocomplete="off" aria-label="Search tools">
+          <input type="text" class="hero-search-input" placeholder="Search 109+ tools — try 'meesho', 'etsy', 'flipkart', 'pdf'..." id="heroSearchInput" autocomplete="off" aria-label="Search tools">
           <span class="hero-search-kbd">Ctrl K</span>
           <div class="search-results-dropdown" id="heroSearchResults"></div>
         </div>
@@ -212,7 +212,7 @@
         <!-- Stats -->
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-number" id="heroToolCount">106+</div>
+            <div class="hero-stat-number" id="heroToolCount">109+</div>
             <div class="hero-stat-label">Free Tools</div>
           </div>
           <div class="hero-stat">
@@ -236,27 +236,33 @@
 
       <!-- Main-Page View Options (Never hide by default; user controls focus/order) -->
       <div class="region-switcher-bar" id="regionSwitcherBar">
-        <span class="region-detected-label" id="regionDetectedLabel">📍 Showing: <strong>✨ All Tools (New + Global + PDF/Photo + India)</strong></span>
+        <span class="region-detected-label" id="regionDetectedLabel">📍 Showing: <strong>🛒 E-Commerce &amp; Sellers First + All Tools</strong></span>
         <div class="region-pills-group">
-          <button type="button" class="region-pill active" data-region-btn="all">✨ Show All (New + Global)</button>
+          <button type="button" class="region-pill active" data-region-btn="all">✨ Show All (E-Commerce + New)</button>
+          <button type="button" class="region-pill" data-order-btn="ecommerce-first">🛒 E-Commerce First</button>
           <button type="button" class="region-pill" data-order-btn="pdf-first">📄 PDF &amp; Photo First</button>
           <button type="button" class="region-pill" data-region-btn="global">🌍 Global / US Focus</button>
           <button type="button" class="region-pill" data-region-btn="in">🇮🇳 India Focus</button>
         </div>
       </div>
 
-      <!-- Sticky Category Quick-Navigation Pills (1. New -> Global -> PDF & Photo -> India -> Rest) -->
+      <!-- Sticky Category Quick-Navigation Pills (1. E-Commerce -> New -> Global -> PDF & Photo -> India -> Rest) -->
       <div class="category-nav-wrapper">
         <div class="category-nav-scroll" id="categoryNavScroll">
           <a href="#all" class="cat-nav-pill active" data-filter="all">
             <span class="cat-nav-icon">✨</span>
             <span class="cat-nav-label">All Tools</span>
-            <span class="cat-nav-count">106</span>
+            <span class="cat-nav-count">109</span>
+          </a>
+          <a href="#cat-ecommerce" class="cat-nav-pill" data-filter="ecommerce">
+            <span class="cat-nav-icon">🛒</span>
+            <span class="cat-nav-label">E-Commerce &amp; Sellers</span>
+            <span class="cat-nav-count">8</span>
           </a>
           <a href="#cat-new" class="cat-nav-pill" data-filter="new">
             <span class="cat-nav-icon">🔥</span>
             <span class="cat-nav-label">New Releases</span>
-            <span class="cat-nav-count">27</span>
+            <span class="cat-nav-count">30</span>
           </a>
           <a href="#cat-global" class="cat-nav-pill" data-filter="global" data-region="global">
             <span class="cat-nav-icon">🌍</span>
@@ -315,6 +321,84 @@
           </a>
         </div>
       </div>
+
+      <div class="home-tools-layout" id="homeToolsLayout">
+        <div class="home-tools-main" id="homeCategorySectionsMount">
+
+<!-- ═══════ 🛒 E-COMMERCE & MARKETPLACE SELLERS SECTION ═══════ -->
+    <section class="category-section" id="cat-ecommerce" data-category="ecommerce">
+      <div class="category-header">
+        <div class="category-header-main">
+          <div class="category-header-icon ecommerce-tools">🛒</div>
+          <div>
+            <h2 class="category-heading">E-Commerce &amp; Marketplace Seller Tools (Meesho, Flipkart, Amazon, Etsy &amp; eBay)</h2>
+            <p class="category-subheading">Calculate real profits with GST &amp; RTO, format pure-white catalog photos, optimize 13-tag &amp; 249-byte SEO, prep Etsy sRGB metadata &amp; export SKU CSVs</p>
+          </div>
+        </div>
+        <div class="category-header-meta">
+          <span class="category-badge-pill">8 Tools</span>
+          <a href="tools.html?category=ecommerce" class="category-top-link" title="View E-Commerce Category">View Directory →</a>
+        </div>
+      </div>
+      <div class="tools-grid visible">
+        <a href="tools/marketplace-profit-calculator.html" class="tool-card" aria-label="Meesho, Flipkart, Amazon, Etsy and eBay Profit Calculator" data-category="ecommerce" data-tags="meesho profit calculator flipkart amazon etsy ebay seller fee gst itc rto loss">
+          <span class="tool-card-badge" style="background:#ea580c; color:#fff;">Top Seller</span>
+          <div class="tool-card-icon ecommerce-tools">🛒</div>
+          <h3>Meesho, Flipkart, Amazon, Etsy &amp; eBay Profit Calculator</h3>
+          <p>Compute real seller payout, GST Input Tax Credit, COD RTO &amp; return loss buffer, breakeven ROAS &amp; ideal selling price</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/ecommerce-image-studio.html" class="tool-card" aria-label="Amazon, Flipkart, Meesho, Etsy and eBay Product Image Studio" data-category="ecommerce" data-tags="amazon 2000x2000 white background flipkart 3:4 meesho etsy ebay batch zip product photo studio">
+          <span class="tool-card-badge" style="background:#db2777; color:#fff;">Catalog Pro</span>
+          <div class="tool-card-icon ecommerce-tools">📸</div>
+          <h3>Marketplace Product Image Studio (Batch ZIP)</h3>
+          <p>Resize &amp; pad catalog photos to Amazon 2000×2000 white, Flipkart 3:4, Meesho fast KB, Etsy 4:3 &amp; eBay zoom sizes</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/marketplace-listing-seo.html" class="tool-card" aria-label="Marketplace Listing SEO, 13-Tag and Variant SKU Builder" data-category="ecommerce" data-tags="etsy 13 tags amazon 249 byte backend keywords flipkart meesho ebay seo title variant sku csv">
+          <span class="tool-card-badge" style="background:#2563eb; color:#fff;">SEO + SKU</span>
+          <div class="tool-card-icon ecommerce-tools">🏷️</div>
+          <h3>Listing SEO, Etsy 13-Tag &amp; Variant SKU Builder</h3>
+          <p>Validate Etsy 20-char tags, deduplicate Amazon 249-byte backend keywords, lint Flipkart/Meesho titles &amp; export SKU CSVs</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/image-metadata-editor.html" class="tool-card" aria-label="Etsy Image Metadata and Optical Color Studio" data-category="ecommerce" data-tags="etsy ai image metadata exif cleaner srgb converter optical film texture gps remover">
+          <span class="tool-card-badge" style="background:#059669; color:#fff;">Etsy AI Studio</span>
+          <div class="tool-card-icon ecommerce-tools">🪄</div>
+          <h3>Etsy Image Metadata &amp; Optical Color Studio</h3>
+          <p>Strip GPS &amp; XMP traces, convert wide-gamut product shots to Etsy-safe sRGB, stamp shop copyright EXIF &amp; optical camera warmth</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/product-research.html" class="tool-card" aria-label="E-Commerce Product Research and ROAS Calculator" data-category="ecommerce" data-tags="ecommerce product research dropshipping winning product niches roas breakeven cpa meta ad library">
+          <span class="tool-card-badge">Trending</span>
+          <div class="tool-card-icon ecommerce-tools">🛍️</div>
+          <h3>E-Commerce Product Research &amp; ROAS Calculator</h3>
+          <p>Discover winning product niches by country, open Meta Ad Library &amp; Google Trends shortcuts &amp; verify breakeven ROAS</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/bg-remover.html" class="tool-card" aria-label="AI Background Remover for Product Catalogs" data-category="ecommerce" data-tags="background remover transparent png cutout product photo amazon white canvas">
+          <span class="tool-card-badge">Catalog</span>
+          <div class="tool-card-icon image-tools">✂️</div>
+          <h3>AI Background Remover (Product Cutout)</h3>
+          <p>Remove messy tabletop backgrounds right inside your browser to create crisp transparent cutouts for white-canvas listings</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/barcode-generator.html" class="tool-card" aria-label="Barcode and Amazon FNSKU Sticker Generator" data-category="ecommerce" data-tags="barcode generator ean13 code128 amazon fnsku flipkart sku label print">
+          <span class="tool-card-badge">Labels</span>
+          <div class="tool-card-icon utility-tools">🖨️</div>
+          <h3>Barcode &amp; Amazon FNSKU Label Generator</h3>
+          <p>Generate printable EAN-13, UPC-A, and CODE128 SKU barcode stickers for Flipkart, Amazon FBA, Meesho &amp; warehouse boxes</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tools/invoice-maker.html" class="tool-card" aria-label="GST and Seller Invoice Maker" data-category="ecommerce" data-tags="gst invoice maker seller bill generator ecommerce tax receipt pdf">
+          <span class="tool-card-badge">Billing</span>
+          <div class="tool-card-icon doc-tools">🧾</div>
+          <h3>Marketplace GST &amp; Customer Invoice Maker</h3>
+          <p>Create itemized GST billing invoices with HSN codes, CGST/SGST splits, and custom seller branding ready to print as PDF</p>
+          <svg class="tool-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
 
 <!-- ═══════ ✨ NEW & TRENDING RELEASES SECTION ═══════ -->
     <section class="category-section" id="cat-new" data-category="new">
@@ -1547,6 +1631,116 @@
       </a>
       </div>
     </section>
+
+        </div><!-- /#homeCategorySectionsMount -->
+
+        <!-- ═══════ RIGHT-HAND SIDE: MOST USED TOOLS PANEL ═══════ -->
+        <aside class="most-used-sidebar" id="mostUsedSidebar" aria-label="Most Used Tools">
+          <div class="most-used-header">
+            <div>
+              <h2 class="most-used-title">🔥 Most Used Tools</h2>
+              <p class="most-used-subtitle">Top seller &amp; high-demand utilities</p>
+            </div>
+            <span class="most-used-live-pill">Live Top 10</span>
+          </div>
+          <div class="most-used-list" id="mostUsedList">
+            <a href="tools/marketplace-profit-calculator.html" class="most-used-item">
+              <span class="most-used-rank">1</span>
+              <span class="most-used-icon">🛒</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">Meesho, Flipkart, Amazon &amp; Etsy Profit Calculator</div>
+                <div class="most-used-cat">Fees · GST ITC · COD RTO</div>
+              </div>
+              <span class="most-used-count-badge">Top Seller</span>
+            </a>
+            <a href="tools/ecommerce-image-studio.html" class="most-used-item">
+              <span class="most-used-rank">2</span>
+              <span class="most-used-icon">📸</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">Marketplace Product Image Studio</div>
+                <div class="most-used-cat">2000×2000 White · Batch ZIP</div>
+              </div>
+              <span class="most-used-count-badge">Catalog Pro</span>
+            </a>
+            <a href="tools/image-metadata-editor.html" class="most-used-item">
+              <span class="most-used-rank">3</span>
+              <span class="most-used-icon">🪄</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">Etsy Image Metadata &amp; Optical Color Studio</div>
+                <div class="most-used-cat">Etsy AI-Safe · sRGB &amp; EXIF</div>
+              </div>
+              <span class="most-used-count-badge">Etsy Studio</span>
+            </a>
+            <a href="tools/marketplace-listing-seo.html" class="most-used-item">
+              <span class="most-used-rank">4</span>
+              <span class="most-used-icon">🏷️</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">Listing SEO, 13-Tag &amp; SKU Builder</div>
+                <div class="most-used-cat">Etsy 13 Tags · Amazon 249B</div>
+              </div>
+              <span class="most-used-count-badge">SEO + SKU</span>
+            </a>
+            <a href="tools/product-research.html" class="most-used-item">
+              <span class="most-used-rank">5</span>
+              <span class="most-used-icon">🛍️</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">E-Commerce Product Research &amp; ROAS</div>
+                <div class="most-used-cat">Niches · Breakeven ROAS</div>
+              </div>
+              <span class="most-used-count-badge">Trending</span>
+            </a>
+            <a href="tools/pdf-compressor.html" class="most-used-item">
+              <span class="most-used-rank">6</span>
+              <span class="most-used-icon">🗜️</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">PDF Compressor &amp; Target KB Optimizer</div>
+                <div class="most-used-cat">50KB / 100KB / 200KB Target</div>
+              </div>
+              <span class="most-used-count-badge">Most Used</span>
+            </a>
+            <a href="tools/bg-remover.html" class="most-used-item">
+              <span class="most-used-rank">7</span>
+              <span class="most-used-icon">✂️</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">AI Background Remover</div>
+                <div class="most-used-cat">Clean Catalog Cutouts</div>
+              </div>
+              <span class="most-used-count-badge">Seller Pick</span>
+            </a>
+            <a href="tools/ssc-photo-resizer.html" class="most-used-item">
+              <span class="most-used-rank">8</span>
+              <span class="most-used-icon">🪪</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">SSC &amp; Exam Photo Resizer</div>
+                <div class="most-used-cat">SSC / UPSC / RRB Exact KB</div>
+              </div>
+              <span class="most-used-count-badge">Popular</span>
+            </a>
+            <a href="tools/tdee-calculator.html" class="most-used-item">
+              <span class="most-used-rank">9</span>
+              <span class="most-used-icon">🥗</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">TDEE &amp; Calorie Macro Calculator</div>
+                <div class="most-used-cat">Diet · Protein &amp; Deficit</div>
+              </div>
+              <span class="most-used-count-badge">Health</span>
+            </a>
+            <a href="tools/barcode-generator.html" class="most-used-item">
+              <span class="most-used-rank">10</span>
+              <span class="most-used-icon">🖨️</span>
+              <div class="most-used-meta">
+                <div class="most-used-name">Barcode &amp; FNSKU Sticker Generator</div>
+                <div class="most-used-cat">EAN-13 · CODE128 Labels</div>
+              </div>
+              <span class="most-used-count-badge">Warehouse</span>
+            </a>
+          </div>
+          <div class="most-used-footer">
+            <span>Tracks your top clicks locally</span>
+            <a href="tools.html?sort=popular">All 109+ Tools →</a>
+          </div>
+        </aside>
+      </div><!-- /#homeToolsLayout -->
     </section><!-- /#tools -->
 
     <!-- ═══════ RANGOLI DIVIDER ═══════ -->
@@ -1827,6 +2021,6 @@
   </button>
 
   <!-- Main Scripts (Deferred to avoid blocking initial paint) -->
-  <script defer src="js/app.js?v=2.2"></script>
+  <script defer src="js/app.js?v=2.3"></script>
 </body>
 </html>

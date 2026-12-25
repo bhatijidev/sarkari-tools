@@ -38,8 +38,8 @@
 
   // Curated Popular Tags
   const POPULAR_TAGS = [
-    'Speed', 'Notes', 'EMI', 'PDF', 'Shopify', 'QR Code', 'OCR', 'Calculator', 'Resume', 
-    'Image', 'Meta Ads', 'Typing', 'Whois', 'Video', 'Barcode'
+    'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR', 'Calculator',
+    'Image', 'EMI', 'Typing', 'Whois', 'Video', 'Barcode'
   ];
 
   function init() {
@@ -94,7 +94,7 @@
     // Also support hash like #image or #seo
     if (window.location.hash) {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      const validCats = ['global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
+      const validCats = ['ecommerce', 'global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
       if (validCats.includes(hash)) {
         state.category = hash;
       }
@@ -394,6 +394,10 @@
 
   // Chronological hierarchy of recently added tools (newest first)
   const NEWEST_TOOL_IDS = [
+    'marketplace-profit-calculator',
+    'ecommerce-image-studio',
+    'marketplace-listing-seo',
+    'image-metadata-editor',
     'product-research',
     'url-safety-checker',
     'internet-speed-test',
@@ -603,6 +607,8 @@
   function getCategoryIcon(catId) {
     switch (catId) {
       case 'all': return '⚡';
+      case 'ecommerce': return '🛒';
+      case 'global': return '🌍';
       case 'image': return '🖼️';
       case 'pdf': return '📄';
       case 'calculator': return '📅';
