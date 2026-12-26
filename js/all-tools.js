@@ -12,7 +12,7 @@
     badge: 'all',
     tag: null,
     searchQuery: '',
-    sortBy: 'featured', // Default: PDF & Photo first, then New
+    sortBy: 'newest', // Default: Newly Added tools first
     viewMode: 'grid' // 'grid' | 'list'
   };
 
@@ -38,7 +38,7 @@
 
   // Curated Popular Tags
   const POPULAR_TAGS = [
-    'Christmas', 'Games', 'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR',
+    'Fun Gift', 'Love Portrait', 'Christmas', 'Games', 'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR',
     'Image', 'EMI', 'Typing', 'Whois', 'Video', 'Barcode'
   ];
 
@@ -71,6 +71,7 @@
   function getCategories() {
     return window.ALLTOOLSINONE_CATEGORIES || window.ALL_CATEGORIES || window.SARKARI_CATEGORIES || [
       { id: 'all', label: 'All Tools' },
+      { id: 'gifts', label: 'Fun Gifts & Surprises' },
       { id: 'global', label: 'US & Global Tools' },
       { id: 'image', label: 'Image Tools' },
       { id: 'pdf', label: 'PDF Tools' },
@@ -94,7 +95,7 @@
     // Also support hash like #image or #seo
     if (window.location.hash) {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      const validCats = ['ecommerce', 'games', 'global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
+      const validCats = ['gifts', 'ecommerce', 'games', 'global', 'image', 'pdf', 'calculator', 'exam', 'document', 'utility', 'video', 'seo'];
       if (validCats.includes(hash)) {
         state.category = hash;
       }
@@ -431,6 +432,7 @@
 
   // Chronological hierarchy of recently added tools (newest first)
   const NEWEST_TOOL_IDS = [
+    'love-code-image-generator',
     'ebay-etsy-keyword-research',
     'santa-gift-dash',
     'christmas-tree-arcade',
@@ -465,13 +467,23 @@
     const arr = [...tools];
     switch (sortBy) {
       case 'featured':
-      default:
         return arr.sort((a, b) => {
+          const aIdx = NEWEST_TOOL_IDS.indexOf(a.id);
+          const bIdx = NEWEST_TOOL_IDS.indexOf(b.id);
+          const aIsNew = aIdx !== -1 || (a.badge || '').toLowerCase().includes('new');
+          const bIsNew = bIdx !== -1 || (b.badge || '').toLowerCase().includes('new');
+          if (aIsNew && bIsNew) {
+            if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+            if (aIdx !== -1) return -1;
+            if (bIdx !== -1) return 1;
+            return a.name.localeCompare(b.name);
+          }
+          if (aIsNew) return -1;
+          if (bIsNew) return 1;
           function getCatRank(t) {
-            if (t.category === 'pdf') return 0;
-            if (t.category === 'image') return 1;
-            const nIdx = NEWEST_TOOL_IDS.indexOf(t.id);
-            if (nIdx !== -1 || (t.badge || '').toLowerCase().includes('new')) return 2;
+            if (t.category === 'gifts') return 0;
+            if (t.category === 'pdf') return 1;
+            if (t.category === 'image') return 2;
             if (t.category === 'exam' || t.category === 'global') return 3;
             return 4;
           }
@@ -481,6 +493,7 @@
           return a.name.localeCompare(b.name);
         });
       case 'newest':
+      default:
         return arr.sort((a, b) => {
           const aIdx = NEWEST_TOOL_IDS.indexOf(a.id);
           const bIdx = NEWEST_TOOL_IDS.indexOf(b.id);
@@ -650,6 +663,7 @@
     if (window.ALLTOOLSINONE_ICON) {
       switch (catId) {
         case 'all': return window.ALLTOOLSINONE_ICON('sparkles');
+        case 'gifts': return window.ALLTOOLSINONE_ICON('heart');
         case 'ecommerce': return window.ALLTOOLSINONE_ICON('shoppingBag');
         case 'games': return window.ALLTOOLSINONE_ICON('gamepad');
         case 'global': return window.ALLTOOLSINONE_ICON('globe');

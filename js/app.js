@@ -5,7 +5,7 @@
 (function() {
   'use strict';
 
-  const SITE_UI_VERSION = '3.2';
+  const SITE_UI_VERSION = '3.6';
   let snowAnimId = null;
   let cursorTrailHandler = null;
   let winterPlaygroundCleanup = null;
@@ -104,6 +104,7 @@
     volume2: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
     volumeX: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'
   };
 
@@ -114,6 +115,7 @@
 
   function resolveToolIconKey(toolId, cat) {
     const id = String(toolId || '').toLowerCase();
+    if (id.includes('love-code') || id.includes('girlfriend') || id.includes('romantic')) return 'heart';
     if (id.includes('santa') || id.includes('gift')) return 'gift';
     if (id.includes('christmas-tree')) return 'treePine';
     if (id.includes('wheel') || id.includes('game')) return 'gamepad';
@@ -143,6 +145,7 @@
 
     switch (cat) {
       case 'ecommerce': return 'shoppingBag';
+      case 'gifts': return 'heart';
       case 'games': case 'seasonal': return 'gamepad';
       case 'pdf': return 'fileText';
       case 'image': return 'image';
@@ -239,6 +242,18 @@
 
   /* ───────── TOOL REGISTRY ───────── */
   const TOOLS = [
+    {
+      id: 'love-code-image-generator',
+      name: 'Girlfriend Code Image Generator (62 Languages Love Portrait)',
+      description: 'Turn any photo into thousands of glowing "I love you" phrases in 62 languages with camera pull-out reveal, touch spotlight glow, PNG poster, video reel & offline HTML gift',
+      category: 'gifts',
+      categoryLabel: 'Fun Gifts & Surprises',
+      icon: '💝',
+      iconBg: 'gifts-tools',
+      url: 'tools/love-code-image-generator.html',
+      keywords: ['girlfriend code image generator', 'love code portrait', 'i love you 60 languages', 'i love you 62 languages', 'romantic text portrait', 'fun gift', 'gift link generator', 'photo text mosaic', 'valentine gift generator', 'couple gift idea'],
+      badge: 'New'
+    },
     {
       id: 'santa-gift-dash',
       name: "Santa's Rooftop Gift Dash & Chimney Dropper",
@@ -1575,6 +1590,7 @@
   const CATEGORIES = [
     { id: 'all', label: 'All Tools', count: TOOLS.length },
     { id: 'ecommerce', label: 'E-Commerce & Sellers', count: TOOLS.filter(t => t.category === 'ecommerce').length },
+    { id: 'gifts', label: 'Fun Gifts & Surprises', count: TOOLS.filter(t => t.category === 'gifts').length },
     { id: 'games', label: 'Games & Holiday', count: TOOLS.filter(t => t.category === 'games').length },
     { id: 'pdf', label: 'PDF Tools', count: TOOLS.filter(t => t.category === 'pdf').length },
     { id: 'image', label: 'Image Tools', count: TOOLS.filter(t => t.category === 'image').length },
@@ -2110,8 +2126,8 @@
     const sectionsMount = document.getElementById('homeCategorySectionsMount') || document.getElementById('tools');
     const navScroll = document.getElementById('categoryNavScroll');
     const orderIds = mode === 'pdf-first'
-      ? ['cat-seasonal', 'cat-pdf', 'cat-image', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
-      : ['cat-seasonal', 'cat-ecommerce', 'cat-new', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
+      ? ['cat-gifts', 'cat-new', 'cat-pdf', 'cat-image', 'cat-seasonal', 'cat-ecommerce', 'cat-global', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam']
+      : ['cat-gifts', 'cat-new', 'cat-seasonal', 'cat-ecommerce', 'cat-global', 'cat-pdf', 'cat-image', 'cat-india', 'cat-video', 'cat-seo', 'cat-social', 'cat-calc', 'cat-doc', 'cat-utility', 'cat-exam'];
 
     const filterKeyMap = { 'cat-calc': 'calculator', 'cat-doc': 'document' };
 
@@ -2852,7 +2868,8 @@
     document: ['pdf', 'utility'],
     utility: ['seo', 'document', 'global'],
     exam: ['image', 'pdf', 'document'],
-    games: ['social', 'global', 'image']
+    gifts: ['social', 'image', 'games'],
+    games: ['gifts', 'social', 'global', 'image']
   };
 
   function shuffleArray(arr) {
@@ -3011,23 +3028,23 @@
   const MOST_USED_STORAGE_KEY = 'alltoolsinone_tool_usage_v1';
   const RECENT_TOOLS_STORAGE_KEY = 'alltoolsinone_recent_tools_v1';
   const STARTER_RECENT_IDS = [
+    'ebay-etsy-keyword-research',
     'marketplace-profit-calculator',
     'ecommerce-image-studio',
-    'image-metadata-editor',
     'marketplace-listing-seo',
-    'pdf-compressor'
+    'image-metadata-editor'
   ];
   const CURATED_MOST_USED = [
+    { id: 'ebay-etsy-keyword-research', sub: 'Etsy & eBay Keywords · 20 Titles · 13 Tags', badge: 'New Studio', baseScore: 100 },
     { id: 'marketplace-profit-calculator', sub: 'Meesho · Flipkart · Amazon · Etsy · eBay', badge: 'Top Seller', baseScore: 98 },
-    { id: 'ecommerce-image-studio', sub: '2000×2000 White · 3:4 · 4:3 Batch ZIP', badge: 'Catalog Pro', baseScore: 95 },
-    { id: 'image-metadata-editor', sub: 'Etsy AI-Safe · Optical sRGB & EXIF', badge: 'Etsy AI Studio', baseScore: 94 },
-    { id: 'marketplace-listing-seo', sub: 'Etsy 13 Tags · Amazon 249B · SKU CSV', badge: 'SEO + SKU', baseScore: 90 },
-    { id: 'product-research', sub: 'Winning Niches · Breakeven ROAS', badge: 'Trending', baseScore: 87 },
-    { id: 'pdf-compressor', sub: 'Shrink PDFs to 50KB / 100KB / 200KB', badge: 'Most Used', baseScore: 86 },
-    { id: 'bg-remover', sub: 'Instant Clean Cutout for Catalogs', badge: 'Seller Pick', baseScore: 84 },
-    { id: 'ssc-photo-resizer', sub: 'SSC / UPSC Exam Photo & Signature', badge: 'Popular', baseScore: 82 },
-    { id: 'tdee-calculator', sub: 'Calories, Deficit & Protein Macros', badge: 'Health', baseScore: 79 },
-    { id: 'barcode-generator', sub: 'EAN-13 · CODE128 · FNSKU Labels', badge: 'Warehouse', baseScore: 77 }
+    { id: 'ecommerce-image-studio', sub: '2000×2000 White · 3:4 · 4:3 Batch ZIP', badge: 'Catalog Pro', baseScore: 96 },
+    { id: 'marketplace-listing-seo', sub: 'Etsy 13 Tags · Amazon 249B · SKU CSV', badge: 'SEO + SKU', baseScore: 94 },
+    { id: 'image-metadata-editor', sub: 'Etsy AI-Safe · Optical sRGB & EXIF', badge: 'Etsy Studio', baseScore: 92 },
+    { id: 'product-research', sub: 'Winning Niches · Breakeven ROAS', badge: 'Trending', baseScore: 90 },
+    { id: 'bg-remover', sub: 'Instant Clean Cutout for Catalogs', badge: 'Seller Pick', baseScore: 87 },
+    { id: 'barcode-generator', sub: 'EAN-13 · CODE128 · FNSKU Labels', badge: 'Warehouse', baseScore: 85 },
+    { id: 'invoice-maker', sub: 'GST Billing · HSN · PDF Receipts', badge: 'Billing', baseScore: 83 },
+    { id: 'pdf-compressor', sub: 'Shrink PDFs to 50KB / 100KB / 200KB', badge: 'Most Used', baseScore: 81 }
   ];
 
   function resolveToolIdFromHref(href) {
@@ -3074,6 +3091,7 @@
   }
 
   const SHORT_TOOL_TITLES = {
+    'ebay-etsy-keyword-research': 'eBay & Etsy Keyword Studio',
     'marketplace-profit-calculator': 'Marketplace Profit & RTO',
     'ecommerce-image-studio': 'Product Image Studio',
     'image-metadata-editor': 'Etsy Metadata & Color Studio',
@@ -4634,14 +4652,432 @@
     }
   }
 
+  /* ───────── DYNAMIC PUSH-STYLE TOOL NOTIFICATION POPUP ───────── */
+  const NOTIF_DISMISS_KEY = 'alltoolsinone_notif_snooze_v1';
+  const NOTIF_MUTE_KEY = 'alltoolsinone_notif_mute_v1';
+  const NOTIF_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;      // 7 days per tool on Later / X
+  const NOTIF_MUTE_MS = 14 * 24 * 60 * 60 * 1000;       // 14 days on bell-off Mute
+  const NOTIF_AUTOHIDE_MS = 12000;                      // 12s auto-collapse (pauses on hover)
+
+  function getVisitedToolIds() {
+    const visited = new Set();
+    try {
+      const usage = JSON.parse(localStorage.getItem(MOST_USED_STORAGE_KEY) || '{}') || {};
+      Object.keys(usage).forEach(k => { if (usage[k] > 0) visited.add(k); });
+    } catch (e) {}
+    try {
+      const recent = JSON.parse(localStorage.getItem(RECENT_TOOLS_STORAGE_KEY) || '[]') || [];
+      if (Array.isArray(recent)) recent.forEach(item => { if (item && item.id) visited.add(item.id); });
+    } catch (e) {}
+    return visited;
+  }
+
+  function isNotifMuted() {
+    try {
+      const ts = parseInt(localStorage.getItem(NOTIF_MUTE_KEY), 10) || 0;
+      if (!ts) return false;
+      if (Date.now() - ts < NOTIF_MUTE_MS) return true;
+      localStorage.removeItem(NOTIF_MUTE_KEY);
+    } catch (e) {}
+    return false;
+  }
+
+  function setNotifMuted() {
+    try { localStorage.setItem(NOTIF_MUTE_KEY, String(Date.now())); } catch (e) {}
+  }
+
+  function getSnoozedNotifsMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(NOTIF_DISMISS_KEY) || '{}') || {};
+      const now = Date.now();
+      const fresh = {};
+      Object.keys(raw).forEach(id => {
+        if (raw[id] && typeof raw[id] === 'number' && raw[id] > now) fresh[id] = raw[id];
+      });
+      return fresh;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function snoozeNotif(toolId, durationMs) {
+    if (!toolId) return;
+    const map = getSnoozedNotifsMap();
+    map[toolId] = Date.now() + (durationMs || NOTIF_SNOOZE_MS);
+    try { localStorage.setItem(NOTIF_DISMISS_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function getToolFreshnessScore(tool, index) {
+    const badge = String(tool.badge || '').toLowerCase();
+    let score = Math.max(0, TOOLS.length - index);
+    if (badge.includes('new') || badge.includes('studio') || badge.includes('christmas')) score += 1000;
+    else if (badge.includes('top') || badge.includes('trending') || badge.includes('popular')) score += 300;
+    return score;
+  }
+
+  function compactPitch(desc) {
+    const clean = String(desc || '').replace(/\s+/g, ' ').trim();
+    if (clean.length <= 116) return clean;
+    const cut = clean.slice(0, 114);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-]+$/, '') + '…';
+  }
+
+  function buildDynamicNotifCopy(tool, scope) {
+    const catShort = (tool.categoryLabel || 'Tools').replace(/\s+Tools$/i, '').trim();
+    const isNew = /new|studio|christmas/i.test(String(tool.badge || ''));
+    const shortName = getConciseTitle(tool);
+    return {
+      header: scope === 'same'
+        ? (isNew ? `New in ${catShort}` : `${catShort} Update`)
+        : (isNew ? `New · ${catShort}` : `More · ${catShort}`),
+      headline: isNew
+        ? `Have you tried our new ${shortName}?`
+        : `Have you tried ${shortName}?`,
+      pitch: compactPitch(tool.description)
+    };
+  }
+
+  /**
+   * 100% Dynamic Queue Builder from live TOOLS array:
+   *   1) Same category (excluding current tool), untried & not snoozed -> newest first
+   *   2) Other categories (excluding current tool), untried & not snoozed -> newest first
+   */
+  function buildNotificationQueue(categoryKey, currentToolId, options) {
+    const opts = options || {};
+    const visited = opts.ignoreVisited ? new Set() : getVisitedToolIds();
+    const snoozed = opts.ignoreSnooze ? {} : getSnoozedNotifsMap();
+    const isEligible = (t) => (
+      t &&
+      t.id !== currentToolId &&
+      t.url &&
+      !visited.has(t.id) &&
+      !snoozed[t.id]
+    );
+
+    const indexed = TOOLS.map((tool, idx) => ({ tool, score: getToolFreshnessScore(tool, idx) }));
+    const targetCat = String(categoryKey || '').toLowerCase();
+
+    const sameList = (targetCat && targetCat !== 'all')
+      ? indexed
+          .filter(item => String(item.tool.category || '').toLowerCase() === targetCat && isEligible(item.tool))
+          .sort((a, b) => b.score - a.score)
+          .map(item => ({ tool: item.tool, scope: 'same', copy: buildDynamicNotifCopy(item.tool, 'same') }))
+      : [];
+
+    const otherList = indexed
+      .filter(item => String(item.tool.category || '').toLowerCase() !== targetCat && isEligible(item.tool))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
+      .map(item => ({ tool: item.tool, scope: 'other', copy: buildDynamicNotifCopy(item.tool, 'other') }));
+
+    return sameList.concat(otherList).slice(0, 8);
+  }
+
+  function pickContextualNotification(categoryKey, currentToolId, options) {
+    const q = buildNotificationQueue(categoryKey, currentToolId, options);
+    return q.length ? q[0] : null;
+  }
+
+  const BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  const BELL_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+
+  let activeNotifEl = null;
+  let activeNotifBellEl = null;
+  let notifTimer = null;
+  let notifAutoTimer = null;
+  let notifQueue = [];
+  let notifIndex = 0;
+  let lastNotifContext = { cat: 'all', currentId: null };
+  let typingRetryCount = 0;
+
+  function isUserTyping() {
+    const el = document.activeElement;
+    if (!el) return false;
+    const tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+  }
+
+  function syncNotifBell() {
+    if (window.location.search.includes('embed=true')) return;
+    if (isNotifMuted()) {
+      if (activeNotifBellEl) { activeNotifBellEl.remove(); activeNotifBellEl = null; }
+      return;
+    }
+    const count = buildNotificationQueue(lastNotifContext.cat, lastNotifContext.currentId).length;
+    if (!count) {
+      if (activeNotifBellEl) { activeNotifBellEl.remove(); activeNotifBellEl = null; }
+      return;
+    }
+    if (!activeNotifBellEl) {
+      const bell = document.createElement('button');
+      bell.id = 'toolNotifBell';
+      bell.type = 'button';
+      bell.className = 'tool-notif-bell';
+      bell.setAttribute('aria-label', 'Open new tool notifications');
+      bell.innerHTML = `${BELL_SVG}<span class="tool-notif-bell-badge">${count}</span>`;
+      bell.addEventListener('click', () => {
+        showToolNotificationPopup(lastNotifContext.cat, lastNotifContext.currentId, { force: true, noAutoHide: true });
+      });
+      document.body.appendChild(bell);
+      activeNotifBellEl = bell;
+    } else {
+      const b = activeNotifBellEl.querySelector('.tool-notif-bell-badge');
+      if (b) b.textContent = String(count);
+    }
+    activeNotifBellEl.classList.toggle('is-hidden', Boolean(activeNotifEl));
+  }
+
+  function closeToolNotification(toolId, snoozeMs) {
+    clearTimeout(notifAutoTimer);
+    if (snoozeMs && toolId) snoozeNotif(toolId, snoozeMs);
+    if (activeNotifEl) {
+      const el = activeNotifEl;
+      activeNotifEl = null;
+      el.classList.remove('visible');
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 280);
+    }
+    syncNotifBell();
+  }
+
+  function renderActiveNotifContent(card, entry, idx, total, noAutoHide) {
+    const { tool, copy } = entry;
+    card.innerHTML = `
+      <div class="tool-notif-head">
+        <div class="tool-notif-head-left">
+          <span class="tool-notif-bell-mini">${BELL_SVG}<span class="tool-notif-pulse-dot" aria-hidden="true"></span></span>
+          <span class="tool-notif-label">${copy.header}</span>
+          <span class="tool-notif-time">· Just now</span>
+        </div>
+        <div class="tool-notif-head-right">
+          <button type="button" class="tool-notif-icon-btn tool-notif-mute" title="Mute notifications for 14 days" aria-label="Mute notifications">${BELL_OFF_SVG}</button>
+          <button type="button" class="tool-notif-icon-btn tool-notif-close" aria-label="Close notification">&times;</button>
+        </div>
+      </div>
+      <div class="tool-notif-body">
+        <span class="tool-notif-icon ${tool.iconBg || 'ecommerce-tools'}">${getToolIconSvg(tool.id, tool.category)}</span>
+        <div class="tool-notif-copy">
+          <div class="tool-notif-title">${copy.headline}</div>
+          <p class="tool-notif-desc">${copy.pitch}</p>
+        </div>
+      </div>
+      <div class="tool-notif-actions">
+        <a href="${getToolUrl(tool)}" class="tool-notif-cta">
+          <span>Open Tool</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="tool-notif-later">Later</button>
+        ${total > 1 ? `<button type="button" class="tool-notif-next" title="See next new tool notification">Next (${idx + 1}/${total})</button>` : ''}
+      </div>
+      <div class="tool-notif-progress" aria-hidden="true"><span></span></div>
+    `;
+
+    const closeBtn = card.querySelector('.tool-notif-close');
+    const laterBtn = card.querySelector('.tool-notif-later');
+    const muteBtn = card.querySelector('.tool-notif-mute');
+    const nextBtn = card.querySelector('.tool-notif-next');
+    const ctaLink = card.querySelector('.tool-notif-cta');
+    const barFill = card.querySelector('.tool-notif-progress > span');
+
+    if (closeBtn) closeBtn.addEventListener('click', () => closeToolNotification(tool.id, NOTIF_SNOOZE_MS));
+    if (laterBtn) laterBtn.addEventListener('click', () => closeToolNotification(tool.id, NOTIF_SNOOZE_MS));
+    if (muteBtn) muteBtn.addEventListener('click', () => {
+      setNotifMuted();
+      closeToolNotification(null, 0);
+    });
+    if (ctaLink) ctaLink.addEventListener('click', () => {
+      recordToolUsage(tool.id);
+      snoozeNotif(tool.id, NOTIF_SNOOZE_MS);
+    });
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+      clearTimeout(notifAutoTimer);
+      notifIndex = (notifIndex + 1) % notifQueue.length;
+      renderActiveNotifContent(card, notifQueue[notifIndex], notifIndex, notifQueue.length, true);
+    });
+
+    // Gentle auto-collapse with hover/focus pause
+    let remainingMs = NOTIF_AUTOHIDE_MS;
+    let startedAt = 0;
+    const startCountdown = () => {
+      if (noAutoHide) {
+        if (barFill) barFill.style.width = '0%';
+        return;
+      }
+      startedAt = Date.now();
+      if (barFill) {
+        barFill.style.transition = `width ${remainingMs}ms linear`;
+        requestAnimationFrame(() => { barFill.style.width = '0%'; });
+      }
+      clearTimeout(notifAutoTimer);
+      notifAutoTimer = setTimeout(() => closeToolNotification(null, 0), remainingMs);
+    };
+    const pauseCountdown = () => {
+      if (!startedAt) return;
+      clearTimeout(notifAutoTimer);
+      remainingMs = Math.max(1500, remainingMs - (Date.now() - startedAt));
+      startedAt = 0;
+      if (barFill) {
+        const pct = Math.max(0, (remainingMs / NOTIF_AUTOHIDE_MS) * 100);
+        barFill.style.transition = 'none';
+        barFill.style.width = `${pct.toFixed(1)}%`;
+      }
+    };
+    card.onmouseenter = pauseCountdown;
+    card.onmouseleave = startCountdown;
+    card.onfocusin = pauseCountdown;
+    card.onfocusout = startCountdown;
+    startCountdown();
+  }
+
+  function showToolNotificationPopup(categoryKey, currentToolId, options) {
+    const opts = options || {};
+    if (window.location.search.includes('embed=true')) return false;
+    if (!opts.force && isNotifMuted()) return false;
+    if (!opts.force && isUserTyping() && typingRetryCount < 3) {
+      typingRetryCount += 1;
+      scheduleNotification(categoryKey, currentToolId, 4000, opts);
+      return false;
+    }
+
+    lastNotifContext = { cat: categoryKey || 'all', currentId: currentToolId || null };
+    notifQueue = buildNotificationQueue(lastNotifContext.cat, lastNotifContext.currentId, opts);
+    if (!notifQueue.length) {
+      syncNotifBell();
+      return false;
+    }
+    notifIndex = 0;
+
+    if (activeNotifEl) {
+      clearTimeout(notifAutoTimer);
+      activeNotifEl.remove();
+      activeNotifEl = null;
+    }
+
+    const card = document.createElement('aside');
+    card.id = 'toolNotificationPopup';
+    card.className = 'tool-notif-popup';
+    card.setAttribute('role', 'alert');
+    card.setAttribute('aria-live', 'polite');
+    card.setAttribute('aria-label', 'New tool notification');
+
+    renderActiveNotifContent(card, notifQueue[0], 0, notifQueue.length, opts.noAutoHide);
+    document.body.appendChild(card);
+    activeNotifEl = card;
+    syncNotifBell();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => card.classList.add('visible'));
+    });
+    return true;
+  }
+
+  function scheduleNotification(categoryKey, currentToolId, delayMs, options) {
+    clearTimeout(notifTimer);
+    lastNotifContext = { cat: categoryKey || 'all', currentId: currentToolId || null };
+    notifTimer = setTimeout(() => {
+      showToolNotificationPopup(categoryKey, currentToolId, options);
+    }, typeof delayMs === 'number' ? delayMs : 1500);
+  }
+
+  function initNewToolNotification() {
+    if (window.location.search.includes('embed=true')) return;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeNotifEl) closeToolNotification(null, 0);
+    });
+
+    const path = (window.location.pathname || '').toLowerCase();
+    const shownCatsOnPage = new Set();
+
+    // Case 1: Tool Page (/tools/*.html) — crisp dynamic popup in 1.8s (same cat newest first -> other cat)
+    if (path.includes('/tools/')) {
+      const currentId = resolveToolIdFromHref(path);
+      const currentTool = TOOLS.find(t => t.id === currentId);
+      const cat = currentTool ? currentTool.category : 'all';
+      lastNotifContext = { cat, currentId };
+      syncNotifBell();
+      scheduleNotification(cat, currentId, 1800);
+    }
+    // Case 2: All Tools Directory (/tools.html) — immediate on category param & live filter switches
+    else if (path.includes('tools.html')) {
+      const params = new URLSearchParams(window.location.search);
+      const hashCat = (window.location.hash || '').replace('#', '').toLowerCase();
+      const urlCat = (params.get('category') || hashCat || 'all').toLowerCase();
+      shownCatsOnPage.add(urlCat);
+      lastNotifContext = { cat: urlCat, currentId: null };
+      syncNotifBell();
+      scheduleNotification(urlCat, null, 1000);
+
+      document.addEventListener('click', (e) => {
+        const catBtn = e.target.closest('.filter-category-btn[data-category]');
+        if (!catBtn) return;
+        const c = (catBtn.dataset.category || 'all').toLowerCase();
+        lastNotifContext = { cat: c, currentId: null };
+        syncNotifBell();
+        if (!shownCatsOnPage.has(c)) {
+          shownCatsOnPage.add(c);
+          scheduleNotification(c, null, 450);
+        }
+      });
+    }
+    // Case 3: Homepage — popup on scrolling into E-Commerce / Most Used or clicking any category pill
+    else {
+      lastNotifContext = { cat: 'ecommerce', currentId: null };
+      syncNotifBell();
+
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.cat-nav-pill[data-filter]');
+        if (!pill) return;
+        const f = (pill.dataset.filter || 'all').toLowerCase();
+        if (f && f !== 'all' && !shownCatsOnPage.has(f)) {
+          shownCatsOnPage.add(f);
+          scheduleNotification(f, null, 450);
+        }
+      });
+      const orderBtn = document.querySelector('[data-order-btn="ecommerce-first"]');
+      if (orderBtn) {
+        orderBtn.addEventListener('click', () => {
+          if (!shownCatsOnPage.has('ecommerce')) {
+            shownCatsOnPage.add('ecommerce');
+            scheduleNotification('ecommerce', null, 600);
+          }
+        });
+      }
+
+      const ecomSec = document.getElementById('cat-ecommerce');
+      const mostUsedSec = document.getElementById('mostUsedSidebar');
+      if ((ecomSec || mostUsedSec) && 'IntersectionObserver' in window) {
+        let triggered = false;
+        const obs = new IntersectionObserver((entries) => {
+          if (triggered) return;
+          if (entries.some(en => en.isIntersecting)) {
+            triggered = true;
+            obs.disconnect();
+            shownCatsOnPage.add('ecommerce');
+            scheduleNotification('ecommerce', null, 1000);
+          }
+        }, { threshold: 0.05 });
+        if (ecomSec) obs.observe(ecomSec);
+        if (mostUsedSec) obs.observe(mostUsedSec);
+      } else if (path === '/' || path.endsWith('/index.html') || path === '') {
+        scheduleNotification('ecommerce', null, 1800);
+      }
+    }
+
+    // Expose clean test hooks
+    window.ALLTOOLSINONE_PICK_NOTIFICATION = (cat, currentId, opts) => pickContextualNotification(cat, currentId, opts);
+    window.ALLTOOLSINONE_SHOW_NOTIFICATION = (cat, currentId, opts) => showToolNotificationPopup(cat, currentId, Object.assign({ force: true }, opts));
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       initRelatedToolsSection();
       initMostUsedSidebar();
+      initNewToolNotification();
     });
   } else {
     initRelatedToolsSection();
     initMostUsedSidebar();
+    initNewToolNotification();
   }
 
 })();
