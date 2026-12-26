@@ -5,7 +5,7 @@
 (function() {
   'use strict';
 
-  const SITE_UI_VERSION = '3.7';
+  const SITE_UI_VERSION = '3.8';
   let snowAnimId = null;
   let cursorTrailHandler = null;
   let winterPlaygroundCleanup = null;

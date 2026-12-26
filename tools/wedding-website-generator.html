@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap"></noscript>
 
-  <link rel="stylesheet" href="../css/style.css?v=3.6">
+  <link rel="stylesheet" href="../css/style.css?v=3.8">
   <link rel="stylesheet" href="../css/tools.css?v=3.2">
 
   <script>
@@ -225,8 +225,10 @@
     .wg-device-shell.mode-desktop { width: 100%; border-radius: 14px; border-width: 3px; }
     .wg-device-shell iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
     @media (max-width: 560px) {
-      .wg-frame-stage { padding: 8px; min-height: 600px; }
-      .wg-device-shell { width: 100%; height: 600px; border-radius: 20px; border-width: 5px; }
+      .wg-frame-stage { padding: 8px; min-height: 540px; }
+      .wg-device-shell { width: 100%; height: min(74svh, 620px); border-radius: 20px; border-width: 5px; }
+      .wg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wg-row, .wg-color-row { grid-template-columns: 1fr; }
     }
 
     /* Fullscreen Preview Modal + Host Guide Modal */
@@ -546,8 +548,8 @@
   <div id="footer-placeholder"></div>
   <div class="wg-toast" id="wgToast" role="status" aria-live="polite"></div>
 
-  <script src="../js/app.js?v=3.6" defer></script>
-  <script src="../js/tools/wedding-templates-engine.js?v=1.1" defer></script>
+  <script src="../js/app.js?v=3.8" defer></script>
+  <script src="../js/tools/wedding-templates-engine.js?v=1.2" defer></script>
   <script src="../js/tools/wedding-website-generator.js?v=1.0" defer></script>
 </body>
 </html>

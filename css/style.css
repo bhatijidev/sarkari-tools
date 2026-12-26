@@ -1056,11 +1056,16 @@ body.home-page.scrolled-past-hero .header-search {
 .footer-bottom p {
   font-size: var(--text-sm);
   color: #94A3B8;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .footer-bottom-links {
   display: flex;
-  gap: var(--space-6);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  max-width: 100%;
 }
 
 .footer-bottom-links a {
