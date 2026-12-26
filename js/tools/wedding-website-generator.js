@@ -105,8 +105,14 @@
   }
 
   /* ───────── NORMALIZE & LOAD DRAFT (LOCALSTORAGE + LEGACY MIGRATION) ───────── */
+  const BOOL_DEFAULTS_TRUE = [
+    'showArt', 'showMiniNav', 'showMusicFab', 'showInvite',
+    'showEvents', 'showSwatches', 'showStay', 'showGifts', 'showMap'
+  ];
   function normalizeConfig(merged) {
-    if (typeof merged.showArt !== 'boolean') merged.showArt = true;
+    BOOL_DEFAULTS_TRUE.forEach(k => {
+      if (typeof merged[k] !== 'boolean') merged[k] = true;
+    });
     if (merged.hotelName == null) merged.hotelName = '';
     if (merged.hotelCode == null) merged.hotelCode = '';
     if (merged.giftsNote == null) merged.giftsNote = '';
@@ -436,14 +442,22 @@
 
   const CHECK_MAP = [
     ['wgShowArt', 'showArt'],
+    ['wgShowMiniNav', 'showMiniNav'],
+    ['wgShowMusicFab', 'showMusicFab'],
+    ['wgShowInvite', 'showInvite'],
     ['wgScratchEnabled', 'scratchEnabled'],
     ['wgShowCalendar', 'showCalendar'],
     ['wgShowCountdown', 'showCountdown'],
     ['wgShowStory', 'showStory'],
+    ['wgShowEvents', 'showEvents'],
     ['wgShowGallery', 'showGallery'],
     ['wgShowGuestGuide', 'showGuestGuide'],
+    ['wgShowSwatches', 'showSwatches'],
+    ['wgShowStay', 'showStay'],
+    ['wgShowGifts', 'showGifts'],
     ['wgAutoPlay', 'autoPlayMusic'],
     ['wgShowRsvp', 'showRsvp'],
+    ['wgShowMap', 'showMap'],
     ['wgShowWishes', 'showWishes'],
     ['wgCreatorCredit', 'showCreatorCredit']
   ];

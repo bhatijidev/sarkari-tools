@@ -5,7 +5,7 @@
 (function() {
   'use strict';
 
-  const SITE_UI_VERSION = '3.9';
+  const SITE_UI_VERSION = '3.10';
   let snowAnimId = null;
   let cursorTrailHandler = null;
   let winterPlaygroundCleanup = null;
@@ -4942,13 +4942,19 @@
     startCountdown();
   }
 
+  function getRandomNotifDelayMs() {
+    // Natural random delay between 5s and 10s so popups never rush the user
+    const buckets = [5000, 6200, 7400, 8200, 9100, 10000];
+    return buckets[Math.floor(Math.random() * buckets.length)];
+  }
+
   function showToolNotificationPopup(categoryKey, currentToolId, options) {
     const opts = options || {};
     if (window.location.search.includes('embed=true')) return false;
     if (!opts.force && isNotifMuted()) return false;
     if (!opts.force && isUserTyping() && typingRetryCount < 3) {
       typingRetryCount += 1;
-      scheduleNotification(categoryKey, currentToolId, 4000, opts);
+      scheduleNotification(categoryKey, currentToolId, getRandomNotifDelayMs(), opts);
       return false;
     }
 
@@ -4988,7 +4994,7 @@
     lastNotifContext = { cat: categoryKey || 'all', currentId: currentToolId || null };
     notifTimer = setTimeout(() => {
       showToolNotificationPopup(categoryKey, currentToolId, options);
-    }, typeof delayMs === 'number' ? delayMs : 1500);
+    }, typeof delayMs === 'number' ? delayMs : getRandomNotifDelayMs());
   }
 
   function initNewToolNotification() {
@@ -5001,16 +5007,16 @@
     const path = (window.location.pathname || '').toLowerCase();
     const shownCatsOnPage = new Set();
 
-    // Case 1: Tool Page (/tools/*.html) — crisp dynamic popup in 1.8s (same cat newest first -> other cat)
+    // Case 1: Tool Page (/tools/*.html) — random natural delay (5s - 10s)
     if (path.includes('/tools/')) {
       const currentId = resolveToolIdFromHref(path);
       const currentTool = TOOLS.find(t => t.id === currentId);
       const cat = currentTool ? currentTool.category : 'all';
       lastNotifContext = { cat, currentId };
       syncNotifBell();
-      scheduleNotification(cat, currentId, 1800);
+      scheduleNotification(cat, currentId, getRandomNotifDelayMs());
     }
-    // Case 2: All Tools Directory (/tools.html) — immediate on category param & live filter switches
+    // Case 2: All Tools Directory (/tools.html) — random natural delay (5s - 10s)
     else if (path.includes('tools.html')) {
       const params = new URLSearchParams(window.location.search);
       const hashCat = (window.location.hash || '').replace('#', '').toLowerCase();
@@ -5018,7 +5024,7 @@
       shownCatsOnPage.add(urlCat);
       lastNotifContext = { cat: urlCat, currentId: null };
       syncNotifBell();
-      scheduleNotification(urlCat, null, 1000);
+      scheduleNotification(urlCat, null, getRandomNotifDelayMs());
 
       document.addEventListener('click', (e) => {
         const catBtn = e.target.closest('.filter-category-btn[data-category]');
@@ -5028,11 +5034,11 @@
         syncNotifBell();
         if (!shownCatsOnPage.has(c)) {
           shownCatsOnPage.add(c);
-          scheduleNotification(c, null, 450);
+          scheduleNotification(c, null, getRandomNotifDelayMs());
         }
       });
     }
-    // Case 3: Homepage — popup on scrolling into E-Commerce / Most Used or clicking any category pill
+    // Case 3: Homepage — random natural delay (5s - 10s) on scroll or category click
     else {
       lastNotifContext = { cat: 'ecommerce', currentId: null };
       syncNotifBell();
@@ -5043,7 +5049,7 @@
         const f = (pill.dataset.filter || 'all').toLowerCase();
         if (f && f !== 'all' && !shownCatsOnPage.has(f)) {
           shownCatsOnPage.add(f);
-          scheduleNotification(f, null, 450);
+          scheduleNotification(f, null, getRandomNotifDelayMs());
         }
       });
       const orderBtn = document.querySelector('[data-order-btn="ecommerce-first"]');
@@ -5051,7 +5057,7 @@
         orderBtn.addEventListener('click', () => {
           if (!shownCatsOnPage.has('ecommerce')) {
             shownCatsOnPage.add('ecommerce');
-            scheduleNotification('ecommerce', null, 600);
+            scheduleNotification('ecommerce', null, getRandomNotifDelayMs());
           }
         });
       }
@@ -5066,13 +5072,13 @@
             triggered = true;
             obs.disconnect();
             shownCatsOnPage.add('ecommerce');
-            scheduleNotification('ecommerce', null, 1000);
+            scheduleNotification('ecommerce', null, getRandomNotifDelayMs());
           }
         }, { threshold: 0.05 });
         if (ecomSec) obs.observe(ecomSec);
         if (mostUsedSec) obs.observe(mostUsedSec);
       } else if (path === '/' || path.endsWith('/index.html') || path === '') {
-        scheduleNotification('ecommerce', null, 1800);
+        scheduleNotification('ecommerce', null, getRandomNotifDelayMs());
       }
     }
 

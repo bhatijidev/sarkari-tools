@@ -225,16 +225,24 @@
         groomBio: 'यात्रा प्रेमी और टेक लवर, सादगी और अपनेपन से सबका दिल जीतने वाले राहुल।',
         gateTitle: 'शुभ विवाह',
         gateButton: 'निमंत्रण खोलने के लिए स्पर्श करें',
+        showMiniNav: true,
+        showMusicFab: true,
+        showInvite: true,
         scratchEnabled: true,
         scratchStyle: 'three_hearts',
         scratchHint: 'शुभ तिथि देखने के लिए तीनों कार्ड खुरचें',
         showCalendar: true,
         showCountdown: true,
         showStory: true,
+        showEvents: true,
         showGallery: true,
         showGuestGuide: true,
+        showSwatches: true,
+        showStay: true,
+        showGifts: true,
         showWishes: true,
         showRsvp: true,
+        showMap: true,
         showArt: true,
         showCreatorCredit: true,
         fx: 'petals',
@@ -294,16 +302,24 @@
       groomBio: 'Product designer, classical music lover, and the one who never misses a good road trip.',
       gateTitle: 'Save the Date',
       gateButton: 'Turn the Lotus to Open',
+      showMiniNav: true,
+      showMusicFab: true,
+      showInvite: true,
       scratchEnabled: true,
       scratchStyle: 'heart',
       scratchHint: 'Scratch the gold foil to reveal our wedding date',
       showCalendar: true,
       showCountdown: true,
       showStory: true,
+      showEvents: true,
       showGallery: true,
       showGuestGuide: true,
+      showSwatches: true,
+      showStay: true,
+      showGifts: true,
       showWishes: true,
       showRsvp: true,
+      showMap: true,
       showArt: true,
       showCreatorCredit: true,
       fx: 'petals',
@@ -648,28 +664,30 @@
 
     // Hanging Fabric Dress-Code Swatches (tailored palette on ALL 7 templates!)
     const pal = TEMPLATE_PALETTES[tpl.id] || TEMPLATE_PALETTES.udaipur_lake;
-    const swatchStripHtml = `
+    const swatchStripHtml = cfg.showSwatches !== false ? `
       <div class="swatch-rod-wrap">
         <div class="swatch-rod"></div>
         <div class="swatch-row">
           ${pal.map(([hex, lbl]) => `<div class="swatch-drape"><span style="background:${hex}"></span><small>${lbl}</small></div>`).join('')}
         </div>
-      </div>`;
+      </div>` : '';
 
-    // Accommodation & Gifts cards (with interactive Copy Code button!)
-    const stayGiftsHtml = (cfg.hotelName || cfg.giftsNote) ? `
+    // Accommodation & Gifts cards (each independently toggleable!)
+    const showStayCard = cfg.showStay !== false && Boolean(cfg.hotelName);
+    const showGiftsCard = cfg.showGifts !== false && Boolean(cfg.giftsNote);
+    const stayGiftsHtml = (showStayCard || showGiftsCard) ? `
       <section class="sec reveal" id="sec-stay">
         <div class="sec-kicker">${isHi ? 'आवास एवं शुभकामनाएं' : 'Details &amp; Hospitality'}</div>
         <h2 class="sec-title">${isHi ? 'ठहरने की व्यवस्था एवं उपहार' : 'Stay &amp; Blessings'}</h2>
         <div class="stay-grid">
-          ${cfg.hotelName ? `
+          ${showStayCard ? `
           <div class="stitched-card stay-card">
             <div class="guide-ic">${svgIcon('hotel', 20)}</div>
             <h3>${isHi ? 'आवास (Hotel)' : 'Accommodation'}</h3>
             <p>${esc(cfg.hotelName)}</p>
             ${cfg.hotelCode ? `<button type="button" class="promo-pill promo-copy-btn" data-copy-code="${esc(cfg.hotelCode)}">${isHi ? 'कोड:' : 'Code:'} <strong>${esc(cfg.hotelCode)}</strong> ${svgIcon('copy', 12)}</button>` : ''}
           </div>` : ''}
-          ${cfg.giftsNote ? `
+          ${showGiftsCard ? `
           <div class="stitched-card stay-card">
             <div class="guide-ic">${svgIcon('gift', 20)}</div>
             <h3>${isHi ? 'उपहार' : 'Gifts &amp; Blessings'}</h3>
@@ -793,14 +811,14 @@
       <section class="sec reveal" id="sec-rsvp">
         <div class="sec-kicker">${isHi ? 'आमंत्रण स्वीकार करें' : 'Meet Us in ' + esc(cfg.city)}</div>
         <h2 class="sec-title">${esc(cfg.rsvpHeading || (isHi ? 'अपनी उपस्थिति की पुष्टि करें' : 'RSVP & Venue'))}</h2>
-        <div class="split-rsvp">
-          <div class="map-card">
+        <div class="split-rsvp ${cfg.showMap === false ? 'rsvp-solo' : ''}">
+          ${cfg.showMap !== false ? `<div class="map-card">
             <iframe title="Wedding Venue Map" src="${mapEmbedSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <div class="map-foot">
               <div><strong>${esc(cfg.mainVenue)}</strong></div>
               <a class="pill-btn" href="${mapExternalUrl}" target="_blank" rel="noopener">${svgIcon('mapPin', 14)} ${isHi ? 'Google Maps' : 'Open Maps'}</a>
             </div>
-          </div>
+          </div>` : ''}
           <div class="stitched-card rsvp-card">
             <form id="rsvpForm" class="rsvp-form">
               <input type="text" id="rsvpName" required placeholder="${isHi ? 'आपका पूरा नाम' : 'Full Name'}">
@@ -1161,6 +1179,7 @@ ${isUdaipur ? `
 
 /* RSVP & Map */
 .split-rsvp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,24px);text-align:left;align-items:stretch}
+.split-rsvp.rsvp-solo{grid-template-columns:minmax(0,560px);justify-content:center}
 @media(max-width:820px){.split-rsvp{grid-template-columns:1fr}}
 .map-card{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(280px,42vh,380px)}
 .map-card iframe{width:100%;flex:1;min-height:220px;border:0}
@@ -1198,21 +1217,22 @@ ${mandalaSvg(0.14).replace('class="motif-mandala"', 'class="bg-mandala-fixed"')}
 
 ${buildGateMarkup(cfg, tpl)}
 
-<nav class="mini-nav" aria-label="Invitation sections">
+${cfg.showMiniNav !== false ? `<nav class="mini-nav" aria-label="Invitation sections">
   <a href="#top">${isHi ? 'प्रारंभ' : 'Home'}</a>
+  ${cfg.showInvite !== false ? `<a href="#sec-invite">${isHi ? 'निमंत्रण' : 'Invite'}</a>` : ''}
   ${cfg.showStory ? `<a href="#sec-couple">${isHi ? 'परिचय' : 'Couple'}</a>` : ''}
-  <a href="#sec-events">${isHi ? 'कार्यक्रम' : 'Events'}</a>
+  ${cfg.showEvents !== false ? `<a href="#sec-events">${isHi ? 'कार्यक्रम' : 'Events'}</a>` : ''}
   ${cfg.showGallery ? `<a href="#sec-gallery">${isHi ? 'गैलरी' : 'Gallery'}</a>` : ''}
   ${cfg.showRsvp ? `<a href="#sec-rsvp">RSVP</a>` : ''}
-</nav>
+</nav>` : ''}
 
-<button type="button" class="music-fab" id="musicFab" aria-label="Toggle music">
+${cfg.showMusicFab !== false ? `<button type="button" class="music-fab" id="musicFab" aria-label="Toggle music">
   <span class="music-disc" id="musicDiscIcon">${svgIcon('music', 14)}</span>
   <span class="music-meta">
     <span class="music-title">${esc(cfg.songTitle || 'Wedding Melody')}</span>
     <span class="music-artist" id="musicStatusText">${esc(cfg.songArtist || 'Tap to play')}</span>
   </span>
-</button>
+</button>` : ''}
 
 <main id="top">
   <section class="hero">
@@ -1233,7 +1253,7 @@ ${buildGateMarkup(cfg, tpl)}
     <div class="hero-scroll">${svgIcon('arrowDown', 13)} ${isHi ? 'नीचे स्क्रॉल करें' : 'Scroll to explore'}</div>
   </section>
 
-  <section class="sec reveal" id="sec-invite">
+  ${cfg.showInvite !== false ? `<section class="sec reveal" id="sec-invite">
     ${handsUrl ? `<img class="hands-divider" src="${handsUrl}" alt="">` : dividerSvg()}
     <div class="sec-kicker">${esc(cfg.subInvocation)}</div>
     <h2 class="sec-title">${isHi ? 'सादर निमंत्रण' : 'Our Invitation'}</h2>
@@ -1244,18 +1264,18 @@ ${buildGateMarkup(cfg, tpl)}
         <div><strong>${esc(cfg.groomName)}</strong><span>${esc(cfg.groomParents)}</span></div>
       </div>
     </div>
-  </section>
+  </section>` : ''}
 
   ${scratchHtml}
   ${calendarHtml}
   ${countdownHtml}
   ${storyHtml}
 
-  <section class="${isUdaipur ? 'events-band' : 'sec'} reveal" id="sec-events">
+  ${cfg.showEvents !== false ? `<section class="${isUdaipur ? 'events-band' : 'sec'} reveal" id="sec-events">
     <div class="sec-kicker">${isHi ? 'विवाह के शुभ आयोजन' : 'The Celebrations'}</div>
     <h2 class="sec-title">${isHi ? 'कार्यक्रम विवरण' : 'Program Timeline'}</h2>
     ${isUdaipur ? `<div class="pav-grid">${eventsHtml}</div>` : `<div class="ev-timeline">${eventsHtml}</div>`}
-  </section>
+  </section>` : ''}
 
   ${galleryHtml}
   ${guestGuideHtml}
