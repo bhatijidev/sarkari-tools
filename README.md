@@ -1,11 +1,11 @@
 # AllToolsInOne 🇮🇳 🌍
 
 [![Website](https://img.shields.io/badge/Website-alltoolsinone.com-4f46e5?style=flat&logo=google-chrome)](https://alltoolsinone.com/)
-[![Tools Count](https://img.shields.io/badge/Tools-113%2B%20Utilities-16a34a?style=flat)](https://alltoolsinone.com/tools.html)
+[![Tools Count](https://img.shields.io/badge/Tools-114%2B%20Utilities-16a34a?style=flat)](https://alltoolsinone.com/tools.html)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Client--Side-blue?style=flat)](https://alltoolsinone.com/)
 [![License](https://img.shields.io/badge/License-MIT-orange?style=flat)](LICENSE)
 
-> **A high-speed, mobile-first, privacy-first web utility suite featuring 113+ free online tools** designed for Indian government exam applicants (SSC, UPSC, Railway, State PSC, Banking), e-commerce sellers, creative gift makers, students, freelancers, cyber cafes, and global developers.
+> **A high-speed, mobile-first, privacy-first web utility suite featuring 114+ free online tools** designed for Indian government exam applicants (SSC, UPSC, Railway, State PSC, Banking), e-commerce sellers, creative gift makers, students, freelancers, cyber cafes, and global developers.
 
 ---
 
@@ -20,6 +20,7 @@ Unlike standard utility websites that upload your private documents, sensitive p
 
 | Tool Name | Key Functionality | Direct Web Link |
 | :--- | :--- | :--- |
+| **Marriage & Wedding Website Generator (5 Royal Templates)** | Fully editable scroll-triggered wedding invite builder (Pearl Curtain, Scratch Heart, 3D Peacock Temple Doors, Hindi Patrika & Palace Arc) with custom song name/audio, countdown, gallery, Google Maps, WhatsApp RSVP & standalone HTML export ready to host free | [Build Wedding Site ↗](https://alltoolsinone.com/tools/wedding-website-generator.html) |
 | **Girlfriend Code Image Generator (62 Languages)** | Turn any photo into 5,000+ glowing *"I love you"* phrases across 62 languages with camera pull-out animation, interactive hover spotlight glow, HD PNG poster, MP4 reel export, shareable `#gift=` link & offline HTML gift card (100% private in browser) | [Launch Gift Studio ↗](https://alltoolsinone.com/tools/love-code-image-generator.html) |
 | **Fun Gifts & Surprises Hub** | Curated category featuring unique interactive gifts, handwritten letters, card makers & playful digital keepsakes | [Browse Fun Gifts ↗](https://alltoolsinone.com/tools.html?category=gifts) |
 | **Santa's Rooftop Gift Dash & Chimney Dropper** | Snowy night sleigh arcade game with falling gifts, gold stars & chimney drops | [Play Free ↗](https://alltoolsinone.com/tools/santa-gift-dash.html) |

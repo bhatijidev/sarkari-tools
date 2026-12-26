@@ -5,7 +5,7 @@
 (function() {
   'use strict';
 
-  const SITE_UI_VERSION = '3.6';
+  const SITE_UI_VERSION = '3.7';
   let snowAnimId = null;
   let cursorTrailHandler = null;
   let winterPlaygroundCleanup = null;
@@ -115,6 +115,7 @@
 
   function resolveToolIconKey(toolId, cat) {
     const id = String(toolId || '').toLowerCase();
+    if (id.includes('wedding') || id.includes('marriage')) return 'sparkles';
     if (id.includes('love-code') || id.includes('girlfriend') || id.includes('romantic')) return 'heart';
     if (id.includes('santa') || id.includes('gift')) return 'gift';
     if (id.includes('christmas-tree')) return 'treePine';
@@ -242,6 +243,18 @@
 
   /* ───────── TOOL REGISTRY ───────── */
   const TOOLS = [
+    {
+      id: 'wedding-website-generator',
+      name: 'Marriage & Wedding Website Generator (5 Royal Templates)',
+      description: 'Build a scroll-triggered Indian or Western wedding invitation website with Pearl Curtain, Scratch Heart, 3D Temple Doors, Hindi Patrika & Palace Arc templates, custom song, countdown, Google Maps, WhatsApp RSVP & standalone HTML export',
+      category: 'gifts',
+      categoryLabel: 'Fun Gifts & Surprises',
+      icon: '💍',
+      iconBg: 'gifts-tools',
+      url: 'tools/wedding-website-generator.html',
+      keywords: ['wedding website generator', 'marriage website generator', 'indian wedding invitation website', 'digital shaadi card', 'hindi wedding patrika website', 'scroll trigger wedding website', 'wax seal wedding invite', 'whatsapp rsvp wedding', 'download wedding html', 'fun gift'],
+      badge: 'New'
+    },
     {
       id: 'love-code-image-generator',
       name: 'Girlfriend Code Image Generator (62 Languages Love Portrait)',

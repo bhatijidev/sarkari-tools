@@ -38,7 +38,7 @@
 
   // Curated Popular Tags
   const POPULAR_TAGS = [
-    'Fun Gift', 'Love Portrait', 'Christmas', 'Games', 'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR',
+    'Wedding', 'Fun Gift', 'Love Portrait', 'Christmas', 'Games', 'Meesho', 'Flipkart', 'Amazon', 'Etsy', 'eBay', 'SKU', 'PDF', 'QR Code', 'OCR',
     'Image', 'EMI', 'Typing', 'Whois', 'Video', 'Barcode'
   ];
 
@@ -432,6 +432,7 @@
 
   // Chronological hierarchy of recently added tools (newest first)
   const NEWEST_TOOL_IDS = [
+    'wedding-website-generator',
     'love-code-image-generator',
     'ebay-etsy-keyword-research',
     'santa-gift-dash',
