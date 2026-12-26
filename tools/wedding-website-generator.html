@@ -260,6 +260,19 @@
     .wg-photo-drop span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .wg-info-card h3 { display: flex; align-items: center; gap: 8px; }
     .wg-modal-card h3 { display: flex; align-items: center; gap: 8px; }
+    .wg-save-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 9px; background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28); font-size: 11px; color: #bbf7d0;
+    }
+    .wg-save-bar.saving { background: rgba(234, 179, 8, 0.08); border-color: rgba(234, 179, 8, 0.3); color: #fde68a; }
+    .wg-save-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
+    .wg-save-bar.saving .wg-save-dot { background: #fbbf24; }
+    .wg-export-meta {
+      font-size: 11px; color: #d8c7be; text-align: center; line-height: 1.4;
+      padding: 5px 8px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(226,187,118,0.14);
+    }
+    .wg-export-meta.warn { color: #fde68a; border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.08); }
     .wg-toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: #1a1216; color: #ffeed2; border: 1px solid rgba(228, 185, 108, 0.5); padding: 9px 18px;
@@ -298,6 +311,10 @@
       <section class="wg-studio" aria-label="Wedding Website Builder Studio">
         <!-- LEFT: EDITOR -->
         <aside class="wg-editor">
+          <div class="wg-save-bar" id="wgSaveStatus" role="status" aria-live="polite">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="wg-save-dot"></span><span id="wgSaveText">Auto-save ready (Local + IndexedDB)</span></span>
+            <span id="wgSaveTime" style="opacity:.82;">--:--</span>
+          </div>
           <div class="wg-tabs" role="tablist">
             <button type="button" class="wg-tab active" data-pane="template">1. Design</button>
             <button type="button" class="wg-tab" data-pane="couple">2. Couple</button>
@@ -466,7 +483,7 @@
               </label>
             </div>
             <div class="wg-field" id="wgAudioUrlBox" style="display:none;">
-              <label for="wgAudioUrl">Direct MP3 URL</label>
+              <label for="wgAudioUrl">Direct MP3 URL (requires internet when guests open HTML)</label>
               <input id="wgAudioUrl" class="wg-input" type="url" placeholder="https://example.com/wedding-song.mp3">
             </div>
             <label class="wg-toggle"><span>Auto-play music when guest opens gate</span><input type="checkbox" id="wgAutoPlay"></label>
@@ -492,11 +509,15 @@
               <button type="button" class="wg-btn wg-btn-ghost" id="btnExportJson"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Draft</button>
               <label class="wg-btn wg-btn-ghost" style="cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Load Draft<input type="file" id="wgImportJson" accept=".json,application/json" style="display:none;"></label>
             </div>
-            <button type="button" class="wg-mini-btn danger" id="btnResetDemo" style="padding:8px;">Reset Current Language Demo</button>
+            <div class="wg-row">
+              <button type="button" class="wg-mini-btn danger" id="btnResetDemo" style="padding:8px;">Reset Demo</button>
+              <button type="button" class="wg-mini-btn danger" id="btnClearSaved" style="padding:8px;">Clear Saved Draft</button>
+            </div>
           </div>
 
           <!-- PRIMARY EXPORT BAR -->
           <div class="wg-export-bar">
+            <div class="wg-export-meta" id="wgExportMeta">Checking embedded assets &amp; audio...</div>
             <button type="button" class="wg-btn wg-btn-gold" id="btnDownloadHtml"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Wedding Website (.html)</button>
             <div class="wg-row">
               <button type="button" class="wg-btn wg-btn-ghost" id="btnOpenNewTab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Full Preview</button>
@@ -564,7 +585,7 @@
 
   <script src="../js/app.js?v=3.9" defer></script>
   <script src="../js/tools/wedding-art-assets.js?v=2.1" defer></script>
-  <script src="../js/tools/wedding-templates-engine.js?v=2.2" defer></script>
-  <script src="../js/tools/wedding-website-generator.js?v=2.0" defer></script>
+  <script src="../js/tools/wedding-templates-engine.js?v=3.0" defer></script>
+  <script src="../js/tools/wedding-website-generator.js?v=3.1" defer></script>
 </body>
 </html>

@@ -28,7 +28,11 @@
     pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
     shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
     check: '<polyline points="20 6 9 17 4 12"/>',
-    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevL: '<polyline points="15 18 9 12 15 6"/>',
+    chevR: '<polyline points="9 18 15 12 9 6"/>'
   };
 
   function svgIcon(name, size) {
@@ -92,7 +96,7 @@
       gateLabel: 'Open Temple Doors',
       swatch: ['#64111b', '#fbf0e4', '#d4a13f'],
       frameArt: 'marigold_lotus',
-      coupleArt: 'ganesha_gold',
+      coupleArt: 'couple_pastel',
       accentArt: 'hands_mehndi',
       isDark: false,
       defaultColors: { bg: '#fcf4e8', surface: '#5f0f19', ink: '#3a0d12', muted: '#7c4940', primary: '#64111b', accent: '#c99335' },
@@ -114,7 +118,7 @@
       gateLabel: 'Break Wax Seal to Open',
       swatch: ['#7b1e24', '#faf3e6', '#c8923e'],
       frameArt: 'marigold_lotus',
-      coupleArt: 'ganesha_gold',
+      coupleArt: 'couple_pastel',
       accentArt: 'hands_mehndi',
       isDark: false,
       defaultColors: { bg: '#faf3e6', surface: '#fffaf0', ink: '#401417', muted: '#7a5248', primary: '#7b1e24', accent: '#c9883b' },
@@ -180,8 +184,8 @@
       gateLabel: 'Tap Wax Seal to Open',
       swatch: ['#0e1d3d', '#d4b679', '#f4efe6'],
       frameArt: '',
-      coupleArt: 'hands_mehndi',
-      accentArt: 'ganesha_gold',
+      coupleArt: 'couple_pastel',
+      accentArt: 'hands_mehndi',
       isDark: true,
       defaultColors: { bg: '#0e1d3d', surface: '#142850', ink: '#f7f3ea', muted: '#c7beaa', primary: '#d4b679', accent: '#e6d3a7' },
       fonts: {
@@ -409,6 +413,27 @@
       <ellipse cx="40" cy="39" rx="18" ry="2" opacity="0.3"/>
     </svg>`;
   }
+  function kalashSvg() {
+    return `<svg class="motif-kalash" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="32" cy="18" r="6" fill="currentColor" fill-opacity=".22"/>
+      <path d="M22 24 C17 18 14 14 14 12 C20 14 25 18 28 24"/>
+      <path d="M42 24 C47 18 50 14 50 12 C44 14 39 18 36 24"/>
+      <path d="M24 25 H40 C42 29 48 33 48 42 C48 51 40 56 32 56 C24 56 16 51 16 42 C16 33 22 29 24 25Z" fill="currentColor" fill-opacity=".14"/>
+      <path d="M21 25 H43"/><path d="M19 39 H45" stroke-dasharray="3 3"/><circle cx="32" cy="46" r="2" fill="currentColor"/>
+    </svg>`;
+  }
+  function dividerSvg() {
+    return `<div class="motif-divider" aria-hidden="true"><span></span>${lotusSvg()}<span></span></div>`;
+  }
+  const TEMPLATE_PALETTES = {
+    pearl_blush: [['#fdf2f6', 'Blush'], ['#631d3f', 'Plum'], ['#c98a6f', 'Rose Gold'], ['#e9d5dc', 'Pearl'], ['#3a1829', 'Wine']],
+    sage_garden: [['#f8f3e9', 'Ivory'], ['#46634b', 'Sage'], ['#b89452', 'Champagne'], ['#cad4c7', 'Eucalyptus'], ['#283329', 'Forest']],
+    temple_royal: [['#fcf4e8', 'Cream'], ['#64111b', 'Maroon'], ['#c99335', 'Temple Gold'], ['#e07a16', 'Marigold'], ['#a12832', 'Sindoor']],
+    hindi_patrika: [['#faf3e6', 'Parchment'], ['#7b1e24', 'Kumkum'], ['#c9883b', 'Antique Gold'], ['#e8962e', 'Saffron'], ['#d96b88', 'Lotus']],
+    heritage_palace: [['#f8f0e3', 'Ivory'], ['#7f1422', 'Crimson'], ['#c99742', 'Royal Gold'], ['#a67b5b', 'Sandstone'], ['#4a1219', 'Velvet']],
+    udaipur_lake: [['#f6efe4', 'Ivory'], ['#d4a64e', 'Gold'], ['#a9b5be', 'Silver'], ['#c94370', 'Rose'], ['#2b6a58', 'Emerald']],
+    midnight_navy: [['#0e1d3d', 'Midnight'], ['#1c3566', 'Royal Navy'], ['#d4b679', 'Champagne'], ['#f4efe6', 'Ivory'], ['#8fa3c4', 'Mist']]
+  };
 
   function buildGateMarkup(cfg, tpl) {
     const initials = esc(cfg.coupleInitials || `${(cfg.brideName || 'T')[0]} & ${(cfg.groomName || 'V')[0]}`);
@@ -551,7 +576,7 @@
         ];
     const clsExtra = tpl.id === 'udaipur_lake' ? 'gal-medallion' : '';
     return items.map((it, idx) => `
-      <figure class="gal-item ${clsExtra} gal-arc-${idx % 5}" style="--i:${idx}">
+      <figure class="gal-item ${clsExtra} gal-arc-${idx % 5}" style="--i:${idx}" data-lb-idx="${idx}" role="button" tabindex="0" aria-label="View ${esc(it.cap)}">
         <div class="gal-img-box ${it.isArt ? 'gal-art-box' : ''}"><img src="${it.src}" alt="${esc(it.cap)}" loading="lazy"></div>
         <figcaption>${esc(it.cap)}</figcaption>
       </figure>`).join('');
@@ -569,17 +594,17 @@
     const mapEmbedSrc = buildMapEmbedUrl(cfg.mapUrl, cfg.mainVenue || cfg.city);
     const mapExternalUrl = safeUrl(cfg.mapUrl) || ('https://maps.google.com/?q=' + encodeURIComponent(cfg.mainVenue || cfg.city || 'India'));
 
-    // Editorial Watercolor Art Assets (embedded WebP Data URLs -> 100% offline!)
+    // Editorial Watercolor Art Assets (embedded RGBA WebP Data URLs -> 100% offline!)
     const frameArtUrl = cfg.showArt ? getArt(tpl.frameArt) : '';
     const coupleArtUrl = cfg.showArt ? getArt(tpl.coupleArt) : '';
-    const accentArtUrl = cfg.showArt ? getArt(tpl.accentArt) : '';
     const ganeshaUrl = cfg.showArt ? getArt('ganesha_gold') : '';
+    const handsUrl = cfg.showArt ? getArt('hands_mehndi') : '';
 
     const brideImg = safeUrl(cfg.bridePhoto) || buildCoupleDefaultPhoto(cfg.brideName, colors, 0, isDarkTpl);
     const groomImg = safeUrl(cfg.groomPhoto) || buildCoupleDefaultPhoto(cfg.groomName, colors, 1, isDarkTpl);
     const heroPhoto = safeUrl(cfg.heroPhoto);
 
-    // Events (Curtain-lift pavilions for Udaipur Lake, arched maroon for Temple Royal, 2-col spine for others!)
+    // Events (Curtain-lift pavilions for Udaipur Lake, arched maroon for Temple Royal, 2-col spine for others + per-event .ics!)
     const events = Array.isArray(cfg.events) && cfg.events.length ? cfg.events : getDefaultConfig(cfg.language).events;
     const pavColors = ['#186048', '#5b2875', '#c88c1e', '#8c1d2b'];
     const eventsHtml = isUdaipur
@@ -596,7 +621,10 @@
               <h3 class="ev-title">${esc(ev.title)}</h3>
               <div class="ev-venue">${esc(ev.venue)}${ev.address ? ` — <span>${esc(ev.address)}</span>` : ''}</div>
               ${ev.attire ? `<div class="ev-attire"><strong>${isHi ? 'परिधान:' : 'Attire:'}</strong> ${esc(ev.attire)}</div>` : ''}
-              ${safeUrl(ev.mapUrl) ? `<a class="ev-map-btn" href="${safeUrl(ev.mapUrl)}" target="_blank" rel="noopener">${isHi ? 'दिशा देखें' : 'View Location'} ${svgIcon('arrowRight', 13)}</a>` : ''}
+              <div class="ev-actions">
+                ${safeUrl(ev.mapUrl) ? `<a class="ev-map-btn" href="${safeUrl(ev.mapUrl)}" target="_blank" rel="noopener">${isHi ? 'दिशा देखें' : 'View Location'} ${svgIcon('arrowRight', 13)}</a>` : ''}
+                <button type="button" class="ev-ics-btn" data-ev-ics="${i}">${svgIcon('calendar', 12)} ${isHi ? 'कैलेंडर' : 'Add .ics'}</button>
+              </div>
             </div>
           </div>
         </article>`).join('')
@@ -608,25 +636,27 @@
             <h3 class="ev-title">${esc(ev.title)}</h3>
             <div class="ev-venue">${esc(ev.venue)}${ev.address ? ` — <span>${esc(ev.address)}</span>` : ''}</div>
             ${ev.attire ? `<div class="ev-attire"><strong>${isHi ? 'परिधान:' : 'Attire:'}</strong> ${esc(ev.attire)}</div>` : ''}
-            ${safeUrl(ev.mapUrl) ? `<a class="ev-map-btn" href="${safeUrl(ev.mapUrl)}" target="_blank" rel="noopener">${isHi ? 'दिशा देखें' : 'View Location'} ${svgIcon('arrowRight', 13)}</a>` : ''}
+            <div class="ev-actions">
+              ${safeUrl(ev.mapUrl) ? `<a class="ev-map-btn" href="${safeUrl(ev.mapUrl)}" target="_blank" rel="noopener">${isHi ? 'दिशा देखें' : 'View Location'} ${svgIcon('arrowRight', 13)}</a>` : ''}
+              <button type="button" class="ev-ics-btn" data-ev-ics="${i}">${svgIcon('calendar', 12)} ${isHi ? 'कैलेंडर' : 'Add .ics'}</button>
+            </div>
           </div>
         </article>`).join('');
 
     const eventCheckboxes = events.map(ev => `
       <label class="rsvp-check"><input type="checkbox" name="rsvpEv" value="${esc(ev.title)}" checked><span>${esc(ev.title)}</span></label>`).join('');
 
-    // Hanging Fabric Dress-Code Swatches (for Udaipur Lake & Midnight Navy)
-    const swatchColors = ['#f6efe4', '#d4a64e', '#a9b5be', '#c94370', '#2b6a58'];
-    const swatchLabels = ['Ivory', 'Gold', 'Silver', 'Rose', 'Emerald'];
-    const swatchStripHtml = isUdaipur ? `
+    // Hanging Fabric Dress-Code Swatches (tailored palette on ALL 7 templates!)
+    const pal = TEMPLATE_PALETTES[tpl.id] || TEMPLATE_PALETTES.udaipur_lake;
+    const swatchStripHtml = `
       <div class="swatch-rod-wrap">
         <div class="swatch-rod"></div>
         <div class="swatch-row">
-          ${swatchColors.map((c, i) => `<div class="swatch-drape"><span style="background:${c}"></span><small>${swatchLabels[i]}</small></div>`).join('')}
+          ${pal.map(([hex, lbl]) => `<div class="swatch-drape"><span style="background:${hex}"></span><small>${lbl}</small></div>`).join('')}
         </div>
-      </div>` : '';
+      </div>`;
 
-    // Accommodation & Gifts cards (prominent in Midnight Navy & optional on all templates!)
+    // Accommodation & Gifts cards (with interactive Copy Code button!)
     const stayGiftsHtml = (cfg.hotelName || cfg.giftsNote) ? `
       <section class="sec reveal" id="sec-stay">
         <div class="sec-kicker">${isHi ? 'आवास एवं शुभकामनाएं' : 'Details &amp; Hospitality'}</div>
@@ -637,7 +667,7 @@
             <div class="guide-ic">${svgIcon('hotel', 20)}</div>
             <h3>${isHi ? 'आवास (Hotel)' : 'Accommodation'}</h3>
             <p>${esc(cfg.hotelName)}</p>
-            ${cfg.hotelCode ? `<div class="promo-pill">${isHi ? 'कोड:' : 'Code:'} <strong>${esc(cfg.hotelCode)}</strong></div>` : ''}
+            ${cfg.hotelCode ? `<button type="button" class="promo-pill promo-copy-btn" data-copy-code="${esc(cfg.hotelCode)}">${isHi ? 'कोड:' : 'Code:'} <strong>${esc(cfg.hotelCode)}</strong> ${svgIcon('copy', 12)}</button>` : ''}
           </div>` : ''}
           ${cfg.giftsNote ? `
           <div class="stitched-card stay-card">
@@ -707,12 +737,14 @@
         <div class="couple-grid">
           <div class="person-card reveal">
             <div class="arch-frame"><img src="${brideImg}" alt="${esc(cfg.brideFull)}"></div>
+            <div class="person-role">${isHi ? 'वधू' : 'The Bride'}</div>
             <h3 class="person-name">${esc(cfg.brideFull || cfg.brideName)}</h3>
             <div class="person-parents">${esc(cfg.brideParents)}</div>
             <p class="person-bio">${esc(cfg.brideBio)}</p>
           </div>
           <div class="person-card reveal" style="transition-delay:120ms">
             <div class="arch-frame"><img src="${groomImg}" alt="${esc(cfg.groomFull)}"></div>
+            <div class="person-role">${isHi ? 'वर' : 'The Groom'}</div>
             <h3 class="person-name">${esc(cfg.groomFull || cfg.groomName)}</h3>
             <div class="person-parents">${esc(cfg.groomParents)}</div>
             <p class="person-bio">${esc(cfg.groomBio)}</p>
@@ -808,6 +840,13 @@
       templateId: tpl.id,
       accent: colors.accent,
       primary: colors.primary,
+      events: events.map(ev => ({
+        title: ev.title || 'Ceremony',
+        date: ev.date || cfg.weddingDate,
+        time: ev.time || cfg.weddingTime || '18:30',
+        venue: ev.venue || cfg.mainVenue,
+        address: ev.address || cfg.city
+      })),
       isHi
     }).replace(/</g, '\\u003c');
 
@@ -949,6 +988,29 @@ ${heroPhoto ? `.hero::after{content:"";position:absolute;inset:0;background:url(
 .hero-tagline{font-family:var(--font-serif);font-style:italic;font-size:clamp(14.5px,2.3vw,18px);color:var(--muted);max-width:330px}
 .couple-spot-art{width:clamp(145px,36vw,215px);max-height:clamp(190px,30vh,260px);height:auto;object-fit:contain;margin-top:6px;filter:${isDarkTpl ? 'drop-shadow(0 8px 18px rgba(0,0,0,.45))' : 'drop-shadow(0 4px 10px rgba(90,40,40,.08))'}}
 .motif-lotus{width:clamp(46px,9vw,64px);height:auto;color:var(--primary)}
+.motif-kalash{width:clamp(42px,8vw,58px);height:auto;color:var(--accent);margin:0 auto 10px}
+.motif-divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:300px;margin:0 auto 18px;color:var(--accent)}
+.motif-divider span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.motif-divider .motif-lotus{width:34px;color:var(--accent)}
+.person-role{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:8px}
+.ev-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.ev-card:nth-child(odd) .ev-actions{justify-content:flex-end}
+@media(max-width:859px){.ev-card:nth-child(odd) .ev-actions{justify-content:flex-start}}
+.ev-royal .ev-actions,.pav-content .ev-actions{justify-content:center !important}
+.ev-map-btn{margin-top:0 !important}
+.ev-ics-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.ev-ics-btn:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 26%,transparent)}
+.promo-copy-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.promo-copy-btn:hover{transform:translateY(-1px);border-color:var(--primary)}
+.gal-item{cursor:pointer}
+.lb-modal{display:none;position:fixed;inset:0;z-index:1200;background:rgba(8,6,10,.92);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.lb-modal.open{display:flex}
+.lb-inner{position:relative;max-width:min(92vw,720px);max-height:88vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-inner img{max-width:100%;max-height:72vh;border-radius:14px;border:2px solid var(--accent);object-fit:contain;background:${isDarkTpl ? '#0e1d3d' : '#fffaf2'}}
+.lb-cap{color:#f7eee0;font-family:var(--font-serif);font-size:17px;text-align:center}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,240,210,.5);background:rgba(15,12,18,.75);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-close{position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,240,210,.5);background:rgba(15,12,18,.75);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .hero-scroll{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bounceY 2.2s ease-in-out infinite;position:relative;z-index:2}
 @keyframes bounceY{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
@@ -1145,10 +1207,10 @@ ${buildGateMarkup(cfg, tpl)}
 </nav>
 
 <button type="button" class="music-fab" id="musicFab" aria-label="Toggle music">
-  <span class="music-disc">${svgIcon('music', 15)}</span>
+  <span class="music-disc" id="musicDiscIcon">${svgIcon('music', 14)}</span>
   <span class="music-meta">
     <span class="music-title">${esc(cfg.songTitle || 'Wedding Melody')}</span>
-    <span class="music-artist">${esc(cfg.songArtist || 'Instrumental')}</span>
+    <span class="music-artist" id="musicStatusText">${esc(cfg.songArtist || 'Tap to play')}</span>
   </span>
 </button>
 
@@ -1165,14 +1227,14 @@ ${buildGateMarkup(cfg, tpl)}
         <div class="hero-date">${esc(weddingDateLabel)}</div>
         <div class="hero-city">${esc(cfg.city)}</div>
         <p class="hero-tagline">${esc(cfg.tagline)}</p>
-        ${coupleArtUrl && tpl.coupleArt !== 'ganesha_gold' ? `<img class="couple-spot-art" src="${coupleArtUrl}" alt="">` : ''}
+        ${coupleArtUrl ? `<img class="couple-spot-art" src="${coupleArtUrl}" alt="">` : ''}
       </div>
     </div>
     <div class="hero-scroll">${svgIcon('arrowDown', 13)} ${isHi ? 'नीचे स्क्रॉल करें' : 'Scroll to explore'}</div>
   </section>
 
   <section class="sec reveal" id="sec-invite">
-    ${accentArtUrl === getArt('hands_mehndi') && accentArtUrl ? `<img class="hands-divider" src="${accentArtUrl}" alt="">` : ''}
+    ${handsUrl ? `<img class="hands-divider" src="${handsUrl}" alt="">` : dividerSvg()}
     <div class="sec-kicker">${esc(cfg.subInvocation)}</div>
     <h2 class="sec-title">${isHi ? 'सादर निमंत्रण' : 'Our Invitation'}</h2>
     <div class="stitched-card">
@@ -1203,11 +1265,22 @@ ${buildGateMarkup(cfg, tpl)}
 </main>
 
 <footer>
-  ${lotusSvg()}
+  ${kalashSvg()}
+  ${dividerSvg()}
   <div class="foot-names">${esc(cfg.brideName)} &amp; ${esc(cfg.groomName)}</div>
   <div class="foot-sign">${esc(cfg.familySignoff)}</div>
   ${cfg.showCreatorCredit ? `<div class="foot-credit">Created with <a href="https://alltoolsinone.com/tools/wedding-website-generator.html" target="_blank" rel="noopener">AllToolsInOne Wedding Website Generator</a></div>` : ''}
 </footer>
+
+<div class="lb-modal" id="lbModal" role="dialog" aria-label="Gallery Photo Viewer">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">${svgIcon('close', 18)}</button>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">${svgIcon('chevL', 20)}</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next">${svgIcon('chevR', 20)}</button>
+</div>
 
 <script>
 const CFG=${runtimeData};
@@ -1216,35 +1289,61 @@ const CFG=${runtimeData};
   const openBtn=document.getElementById('openGateBtn');
   const skipBtn=document.getElementById('skipGateBtn');
   const musicFab=document.getElementById('musicFab');
-  let playing=false,audioEl=null,ac=null,chordTimer=null,step=0;
-  const CHORDS=[[293.66,369.99,440,587.33],[246.94,293.66,369.99,493.88],[196,246.94,293.66,392],[220,277.18,329.63,440]];
+  const musicStatus=document.getElementById('musicStatusText');
+  const defaultArtist=musicStatus?musicStatus.textContent:'Instrumental';
+  let playing=false,audioEl=null,ac=null,chordTimer=null,droneOsc=null,droneOsc2=null,droneGain=null,step=0;
+  // Raag Yaman inspired warm royal Indian melody notes (Sa Re Ga Ma# Pa Dha Ni Sa')
+  const MELODY=[293.66,329.63,369.99,415.30,440.00,493.88,554.37,587.33];
+  const PHRASES=[[0,2,4,5,4,2,1,0],[4,5,6,7,6,4,2,4],[2,3,4,6,5,4,2,1],[0,1,2,4,2,1,0,0]];
+
+  function setMusicUi(on,label){
+    if(musicFab)musicFab.classList.toggle('playing',!!on);
+    if(musicStatus)musicStatus.textContent=label||defaultArtist;
+  }
 
   function startAudio(){
     if(playing)return;
     const src=CFG.audioDataUrl||CFG.audioUrl;
     if((CFG.audioMode==='upload'||CFG.audioMode==='url')&&src){
-      if(!audioEl){audioEl=new Audio(src);audioEl.loop=true;audioEl.volume=0.85;}
-      audioEl.play().then(()=>{playing=true;musicFab.classList.add('playing');}).catch(()=>{});
+      if(!audioEl){audioEl=new Audio(src);audioEl.loop=true;audioEl.volume=0.88;}
+      audioEl.play().then(()=>{playing=true;setMusicUi(true,CFG.isHi?'चल रहा है':'Now Playing');}).catch(()=>{setMusicUi(false,CFG.isHi?'चलाने के लिए टैप करें':'Tap to play song');});
       return;
     }
-    if(CFG.audioMode==='silent')return;
+    if(CFG.audioMode==='silent'){setMusicUi(false,CFG.isHi?'म्यूट':'Muted');return;}
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
       if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
-      playing=true;musicFab.classList.add('playing');
+      // Subtle tanpura Sa-Pa drone for authentic Indian warmth
+      if(!droneGain){
+        droneGain=ac.createGain();droneGain.gain.setValueAtTime(0.014,ac.currentTime);droneGain.connect(ac.destination);
+        droneOsc=ac.createOscillator();droneOsc.type='triangle';droneOsc.frequency.setValueAtTime(146.83,ac.currentTime);droneOsc.connect(droneGain);droneOsc.start();
+        droneOsc2=ac.createOscillator();droneOsc2.type='sine';droneOsc2.frequency.setValueAtTime(220.00,ac.currentTime);droneOsc2.connect(droneGain);droneOsc2.start();
+      }else{
+        droneGain.gain.setTargetAtTime(0.014,ac.currentTime,0.18);
+      }
+      playing=true;setMusicUi(true,CFG.isHi?'चल रहा है':'Playing Melody');
       const tick=()=>{
         if(!playing||!ac||ac.state==='closed')return;
-        const ch=CHORDS[Math.floor(step/4)%CHORDS.length],f=ch[step%4]*(step%8===3?2:1);
-        const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
-        o.type='sine';o.frequency.setValueAtTime(f,t);
-        g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.045,t+0.08);
-        g.gain.exponentialRampToValueAtTime(0.0001,t+1.8);
-        o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.85);step++;
+        const phrase=PHRASES[Math.floor(step/8)%PHRASES.length];
+        const f=MELODY[phrase[step%8]];
+        const t=ac.currentTime;
+        const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
+        o.type='triangle';o.frequency.setValueAtTime(f,t);
+        o2.type='sine';o2.frequency.setValueAtTime(f*2,t);
+        const g2=ac.createGain();g2.gain.setValueAtTime(0.012,t);g2.gain.exponentialRampToValueAtTime(0.0001,t+1.0);
+        g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.042,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+1.65);
+        o.connect(g);o2.connect(g2);g.connect(ac.destination);g2.connect(ac.destination);
+        o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+1.05);step++;
       };
-      tick();chordTimer=setInterval(tick,760);
+      tick();chordTimer=setInterval(tick,780);
     }catch(e){}
   }
-  function stopAudio(){playing=false;musicFab.classList.remove('playing');if(audioEl){try{audioEl.pause();}catch(e){}}if(chordTimer){clearInterval(chordTimer);chordTimer=null;}}
+  function stopAudio(){
+    playing=false;setMusicUi(false,CFG.isHi?'रोका गया':'Paused');
+    if(audioEl){try{audioEl.pause();}catch(e){}}
+    if(droneGain&&ac){try{droneGain.gain.setTargetAtTime(0.0001,ac.currentTime,0.15);}catch(e){}}
+    if(chordTimer){clearInterval(chordTimer);chordTimer=null;}
+  }
   if(musicFab)musicFab.addEventListener('click',()=>playing?stopAudio():startAudio());
 
   function unlockGate(playMusic){
@@ -1306,12 +1405,57 @@ const CFG=${runtimeData};
   const rvBtn=document.getElementById('btnRevealScratch');
   if(rvBtn)rvBtn.addEventListener('click',()=>{document.querySelectorAll('.scratch-cv').forEach(c=>{c.style.transition='opacity .6s';c.style.opacity='0';c.style.pointerEvents='none';});});
 
-  function downloadIcs(){
-    const dt=(CFG.weddingDate||'2027-11-22').replace(/-/g,''),tm=(CFG.weddingTime||'18:30').replace(':','')+'00';
-    const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+dt+'T'+tm,'DTEND:'+dt+'T235900','SUMMARY:'+CFG.brideName+' & '+CFG.groomName+' Wedding','LOCATION:'+(CFG.mainVenue||CFG.city),'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
-    const a=document.createElement('a');a.download='wedding-save-the-date.ics';a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.click();
+  function downloadIcsFor(title,isoDate,timeStr,location){
+    let dt=String(isoDate||CFG.weddingDate||'2027-11-22').trim();
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(dt)){const parsed=new Date(dt);dt=!isNaN(parsed)?parsed.toISOString().slice(0,10):String(CFG.weddingDate||'2027-11-22');}
+    const cleanDt=dt.replace(/-/g,'');
+    let hh='18',mm='30';
+    const tmMatch=String(timeStr||CFG.weddingTime||'18:30').match(/(\\d{1,2}):(\\d{2})\\s*(AM|PM)?/i);
+    if(tmMatch){let h=parseInt(tmMatch[1],10);if(tmMatch[3]&&tmMatch[3].toUpperCase()==='PM'&&h<12)h+=12;if(tmMatch[3]&&tmMatch[3].toUpperCase()==='AM'&&h===12)h=0;hh=String(h).padStart(2,'0');mm=tmMatch[2];}
+    const endH=String(Math.min(23,parseInt(hh,10)+2)).padStart(2,'0');
+    const slug=String(title||'wedding').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32);
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AllToolsInOne//WeddingInvite//EN','BEGIN:VEVENT','DTSTART:'+cleanDt+'T'+hh+mm+'00','DTEND:'+cleanDt+'T'+endH+mm+'00','SUMMARY:'+title,'LOCATION:'+(location||CFG.mainVenue||CFG.city),'END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+    const a=document.createElement('a');a.download=slug+'.ics';a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }
+  function downloadIcs(){downloadIcsFor(CFG.brideName+' & '+CFG.groomName+' Wedding',CFG.weddingDate,CFG.weddingTime,CFG.mainVenue||CFG.city);}
   ['btnAddCal','btnCalTop'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('click',downloadIcs);});
+  document.querySelectorAll('[data-ev-ics]').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const ev=(CFG.events||[])[parseInt(btn.getAttribute('data-ev-ics'),10)];
+      if(ev)downloadIcsFor(ev.title+' — '+CFG.brideName+' & '+CFG.groomName,ev.date,ev.time,[ev.venue,ev.address].filter(Boolean).join(', '));
+    });
+  });
+
+  // Interactive Promo Code Copy (works on HTTPS + file://)
+  document.querySelectorAll('[data-copy-code]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const code=btn.getAttribute('data-copy-code')||'';
+      const done=()=>{const old=btn.innerHTML;btn.innerHTML='<strong>'+(CFG.isHi?'कॉपी हो गया!':'Copied: '+code)+'</strong>';setTimeout(()=>{btn.innerHTML=old;},1800);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();done();});}
+      else{const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();done();}
+    });
+  });
+
+  // Interactive Gallery Lightbox
+  const lbModal=document.getElementById('lbModal'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  const galCards=Array.from(document.querySelectorAll('.gal-item[data-lb-idx]'));
+  let lbCur=0;
+  function showLb(idx){
+    if(!lbModal||!galCards.length)return;
+    lbCur=(idx+galCards.length)%galCards.length;
+    const card=galCards[lbCur],img=card.querySelector('img'),cap=card.querySelector('figcaption');
+    if(lbImg&&img)lbImg.src=img.currentSrc||img.src;
+    if(lbCap)lbCap.textContent=cap?cap.textContent:'';
+    lbModal.classList.add('open');
+  }
+  function closeLb(){if(lbModal)lbModal.classList.remove('open');}
+  galCards.forEach((c,i)=>{c.addEventListener('click',()=>showLb(i));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showLb(i);}});});
+  document.getElementById('lbClose')?.addEventListener('click',closeLb);
+  document.getElementById('lbPrev')?.addEventListener('click',()=>showLb(lbCur-1));
+  document.getElementById('lbNext')?.addEventListener('click',()=>showLb(lbCur+1));
+  lbModal?.addEventListener('click',e=>{if(e.target===lbModal)closeLb();});
+  window.addEventListener('keydown',e=>{if(!lbModal||!lbModal.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')showLb(lbCur-1);if(e.key==='ArrowRight')showLb(lbCur+1);});
 
   const wKey='wishes_'+CFG.brideName+'_'+CFG.groomName;
   function renderWishes(){

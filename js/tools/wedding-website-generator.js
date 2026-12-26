@@ -1,17 +1,28 @@
 /**
- * AllToolsInOne — Marriage & Wedding Website Generator Studio Controller
- * Manages live editing, 7 template switching, dynamic events CRUD, compressed photo/audio
- * embedding, draft save/load, responsive live iframe preview & standalone HTML export.
+ * AllToolsInOne — Marriage & Wedding Website Generator Studio Controller (v3.0)
+ * Dual-layer persistent auto-save (localStorage + IndexedDB for full photos & MP3 audio),
+ * exact session resume (active tab, device mode, scroll position, uploaded file names),
+ * dynamic events CRUD, compressed photo/audio embedding, pre-export integrity check
+ * & 100% self-contained offline HTML export.
  */
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'alltoolsinone_wedding_studio_v1';
+  const LEGACY_KEY = 'alltoolsinone_wedding_studio_v1';
+  const STORAGE_KEY = 'alltoolsinone_wedding_studio_v2';
+  const IDB_NAME = 'alltoolsinone_wedding_studio_db';
+  const IDB_STORE = 'drafts';
+  const IDB_KEY = 'current';
   const $ = (id) => document.getElementById(id);
 
   let config = null;
+  let uiState = { activeTab: 'template', previewDev: 'phone', paneScroll: 0, skipGate: false, fileLabels: {}, lastSavedAt: null };
   let previewTimer = null;
+  let idbTimer = null;
   let autoSkipGateNext = false;
+  let idbHandle = null;
+  let isHydrating = true;
+  let lastAutoInitials = 'T & V';
 
   let toastTimer = null;
   function showToast(msg) {
@@ -20,42 +31,214 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
+  function fmtTime(ts) {
+    if (!ts) return '--:--';
+    try {
+      return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (_) {
+      return 'saved';
+    }
+  }
+
+  function setSaveStatus(mode, text, ts) {
+    const bar = $('wgSaveStatus');
+    const txt = $('wgSaveText');
+    const tm = $('wgSaveTime');
+    if (bar) bar.classList.toggle('saving', mode === 'saving');
+    if (txt) txt.textContent = text;
+    if (tm && ts) tm.textContent = fmtTime(ts);
+  }
+
+  /* ───────── INDEXEDDB FULL-FIDELITY BACKUP (UNLIMITED PHOTOS + FULL MP3 AUDIO) ───────── */
+  function openIdb() {
+    if (idbHandle) return Promise.resolve(idbHandle);
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => { idbHandle = req.result; resolve(idbHandle); };
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbSet(payload) {
+    const db = await openIdb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, IDB_KEY);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  async function idbGet() {
+    const db = await openIdb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch (_) { resolve(null); }
+    });
+  }
+
+  async function idbClear() {
+    const db = await openIdb();
+    if (!db) return;
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(IDB_KEY);
+    } catch (_) {}
+  }
+
+  /* ───────── NORMALIZE & LOAD DRAFT (LOCALSTORAGE + LEGACY MIGRATION) ───────── */
   function normalizeConfig(merged) {
     if (typeof merged.showArt !== 'boolean') merged.showArt = true;
     if (merged.hotelName == null) merged.hotelName = '';
     if (merged.hotelCode == null) merged.hotelCode = '';
     if (merged.giftsNote == null) merged.giftsNote = '';
+    if (!Array.isArray(merged.gallery)) merged.gallery = [];
+    if (!Array.isArray(merged.events) || !merged.events.length) {
+      merged.events = window.WEDDING_DEFAULT_CONFIG(merged.language || 'en').events;
+    }
     return merged;
   }
 
-  function loadInitialConfig() {
+  function loadSyncConfig() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.brideName && window.WEDDING_TEMPLATES[parsed.templateId]) {
-          return normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed));
+      const rawV2 = localStorage.getItem(STORAGE_KEY);
+      if (rawV2) {
+        const parsed = JSON.parse(rawV2);
+        if (parsed && parsed.uiState) uiState = Object.assign(uiState, parsed.uiState);
+        const cfg = parsed && (parsed.config || parsed);
+        if (cfg && cfg.brideName && window.WEDDING_TEMPLATES[cfg.templateId]) {
+          return normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(cfg.language || 'en'), cfg));
         }
       }
-    } catch (e) {}
+      const rawLegacy = localStorage.getItem(LEGACY_KEY);
+      if (rawLegacy) {
+        const legacy = JSON.parse(rawLegacy);
+        if (legacy && legacy.brideName && window.WEDDING_TEMPLATES[legacy.templateId]) {
+          return normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(legacy.language || 'en'), legacy));
+        }
+      }
+    } catch (_) {}
     return normalizeConfig(window.WEDDING_DEFAULT_CONFIG('en'));
   }
 
-  function saveDraft() {
+  /* ───────── DUAL-LAYER AUTO-SAVE ───────── */
+  function saveDraft(immediate) {
+    const now = Date.now();
+    uiState.lastSavedAt = now;
+    setSaveStatus('saving', 'Saving changes...', now);
+
+    // 1. Synchronous lightweight localStorage copy (never blocks or silently loses config!)
     try {
-      // Keep localStorage under quota (skip massive embedded MP3s if needed)
-      const copy = Object.assign({}, config);
-      if (copy.audioDataUrl && copy.audioDataUrl.length > 1800000) copy.audioDataUrl = '';
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
-    } catch (e) {}
+      const light = Object.assign({}, config);
+      // If binary media is large, keep text/config instant in localStorage while IndexedDB saves 100% full media!
+      const estSize = JSON.stringify(light).length;
+      if (estSize > 2200000) {
+        light.audioDataUrl = '';
+        if (JSON.stringify(light).length > 2200000) {
+          light.gallery = [];
+          light.heroPhoto = '';
+        }
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, config: light, uiState }));
+    } catch (_) {
+      // Fallback: strip heavy media from localStorage ONLY (IndexedDB keeps everything intact!)
+      try {
+        const minimal = Object.assign({}, config, { audioDataUrl: '', heroPhoto: '', bridePhoto: '', groomPhoto: '', gallery: [] });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, config: minimal, uiState }));
+      } catch (__) {}
+    }
+
+    // 2. Full-fidelity IndexedDB backup (all photos + full uploaded MP3 audio!)
+    const writeIdb = () => {
+      idbSet({ version: 2, config, uiState }).then((ok) => {
+        if (ok) setSaveStatus('saved', 'Auto-saved (Local + Media Backup)', now);
+        else setSaveStatus('saved', 'Auto-saved in local storage', now);
+      });
+    };
+    clearTimeout(idbTimer);
+    if (immediate) writeIdb();
+    else idbTimer = setTimeout(writeIdb, 260);
+  }
+
+  /* ───────── EXPORT INTEGRITY INDICATOR ───────── */
+  function updateExportMeta() {
+    const el = $('wgExportMeta');
+    if (!el || !config) return;
+    const evCount = Array.isArray(config.events) ? config.events.length : 0;
+    const picCount = (config.bridePhoto ? 1 : 0) + (config.groomPhoto ? 1 : 0) + (config.heroPhoto ? 1 : 0) + ((config.gallery || []).length);
+    const mode = config.audioMode || 'instrumental';
+    let audioDesc = 'Audio: Built-in Melody (Offline)';
+    let warn = false;
+    if (mode === 'upload') {
+      if (config.audioDataUrl) {
+        const mb = ((config.audioDataUrl.length * 0.75) / 1024 / 1024).toFixed(1);
+        audioDesc = `Audio: Embedded MP3 (${mb} MB)`;
+      } else {
+        audioDesc = 'Audio Warning: Pick MP3 file first (none embedded yet)';
+        warn = true;
+      }
+    } else if (mode === 'url') {
+      if (config.audioUrl) {
+        audioDesc = 'Audio: External URL (Needs internet)';
+        warn = true;
+      } else {
+        audioDesc = 'Audio Warning: Enter MP3 URL first';
+        warn = true;
+      }
+    } else if (mode === 'silent') {
+      audioDesc = 'Audio: Silent';
+    }
+    el.classList.toggle('warn', warn);
+    el.textContent = `Export ready: ${evCount} events | ${picCount} photo${picCount === 1 ? '' : 's'} | ${config.showArt ? 'Watercolor art ON' : 'Art OFF'} | ${audioDesc}`;
+  }
+
+  function applyUiState() {
+    const tabId = uiState.activeTab || 'template';
+    document.querySelectorAll('.wg-tab').forEach(t => t.classList.toggle('active', t.dataset.pane === tabId));
+    document.querySelectorAll('.wg-pane').forEach(p => p.classList.toggle('active', p.id === `pane-${tabId}`));
+    const activePane = $(`pane-${tabId}`);
+    if (activePane && uiState.paneScroll) {
+      setTimeout(() => { activePane.scrollTop = uiState.paneScroll; }, 40);
+    }
+
+    const dev = uiState.previewDev || 'phone';
+    document.querySelectorAll('[data-dev]').forEach(b => b.classList.toggle('active', b.dataset.dev === dev));
+    const shell = $('wgDeviceShell');
+    if (shell) shell.className = `wg-device-shell ${dev === 'phone' ? '' : 'mode-' + dev}`;
+
+    // Restore uploaded filename labels if saved
+    const fl = uiState.fileLabels || {};
+    if (config.bridePhoto && fl.bride && $('wgBridePhotoLabel')) $('wgBridePhotoLabel').textContent = fl.bride;
+    if (config.groomPhoto && fl.groom && $('wgGroomPhotoLabel')) $('wgGroomPhotoLabel').textContent = fl.groom;
+    if (config.heroPhoto && fl.hero && $('wgHeroPhotoLabel')) $('wgHeroPhotoLabel').textContent = fl.hero;
+    if (config.audioDataUrl && fl.audio && $('wgAudioFileLabel')) $('wgAudioFileLabel').textContent = fl.audio;
   }
 
   function schedulePreview(skipGate) {
-    if (skipGate) autoSkipGateNext = true;
-    saveDraft();
+    if (typeof skipGate === 'boolean') {
+      autoSkipGateNext = skipGate;
+      uiState.skipGate = skipGate;
+    }
+    updateExportMeta();
+    saveDraft(false);
     clearTimeout(previewTimer);
     previewTimer = setTimeout(renderPreview, 220);
   }
@@ -64,15 +247,10 @@
     const frame = $('wgPreviewFrame');
     if (!frame || typeof window.compileWeddingSiteHtml !== 'function') return;
     let html = window.compileWeddingSiteHtml(config);
-    if (autoSkipGateNext) {
-      // Auto-dismiss gate smoothly inside editor so edits are immediately visible
-      html = html.replace(
-        'class="gate-locked ',
-        'class="'
-      ).replace(
-        'class="inv-gate ',
-        'class="inv-gate hidden '
-      );
+    if (autoSkipGateNext || uiState.skipGate) {
+      html = html
+        .replace('class="gate-locked ', 'class="')
+        .replace('class="inv-gate ', 'class="inv-gate hidden ');
       autoSkipGateNext = false;
     }
     frame.srcdoc = html;
@@ -128,13 +306,15 @@
         const tpl = window.WEDDING_TEMPLATES[id];
         if (!tpl) return;
         config.templateId = id;
-        config.colors = null; // Apply template's signature palette cleanly
+        config.colors = null;
         config.fx = tpl.fxDefault;
         config.gateButton = tpl.gateLabel;
         if (id === 'hindi_patrika') config.scratchStyle = 'three_hearts';
         else if (id === 'sage_garden') config.scratchStyle = 'heart';
         syncInputsFromConfig();
         renderTemplateCards();
+        updateExportMeta();
+        saveDraft(true);
         renderPreview();
         showToast(`Switched to ${tpl.name}`);
       });
@@ -151,8 +331,8 @@
         <div class="wg-ev-head">
           <span>Event ${idx + 1}: ${ev.title || 'New Ceremony'}</span>
           <div style="display:flex;gap:4px;">
-            ${idx > 0 ? `<button type="button" class="wg-mini-btn" data-act="up">↑</button>` : ''}
-            ${idx < config.events.length - 1 ? `<button type="button" class="wg-mini-btn" data-act="down">↓</button>` : ''}
+            ${idx > 0 ? `<button type="button" class="wg-mini-btn" data-act="up">Up</button>` : ''}
+            ${idx < config.events.length - 1 ? `<button type="button" class="wg-mini-btn" data-act="down">Down</button>` : ''}
             <button type="button" class="wg-mini-btn danger" data-act="del" aria-label="Remove event">Remove</button>
           </div>
         </div>
@@ -214,7 +394,7 @@
     box.innerHTML = config.gallery.map((p, i) => `
       <div class="wg-gal-thumb">
         <img src="${p.src}" alt="Gallery ${i + 1}">
-        <button type="button" data-del="${i}" aria-label="Remove photo">×</button>
+        <button type="button" data-del="${i}" aria-label="Remove photo">&times;</button>
       </div>
     `).join('');
     box.querySelectorAll('[data-del]').forEach(btn => {
@@ -230,7 +410,7 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  /* ───────── SYNC INPUTS ↔ CONFIG ───────── */
+  /* ───────── SYNC INPUTS <-> CONFIG ───────── */
   const FIELD_MAP = [
     ['wgLang', 'language'], ['wgScrollAnim', 'scrollAnim'], ['wgFx', 'fx'],
     ['wgBrideName', 'brideName'], ['wgGroomName', 'groomName'],
@@ -285,6 +465,7 @@
     updateAudioBoxes();
     renderEventsEditor();
     renderGalleryEditor();
+    updateExportMeta();
   }
 
   function updateAudioBoxes() {
@@ -295,13 +476,27 @@
 
   /* ───────── BIND EVENTS ───────── */
   function bindEvents() {
-    // Tabs
+    // Tabs (persisted so reopening resumes right on the same tab!)
     document.querySelectorAll('.wg-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const pane = tab.dataset.pane;
+        uiState.activeTab = pane;
+        uiState.paneScroll = 0;
         document.querySelectorAll('.wg-tab').forEach(t => t.classList.toggle('active', t === tab));
         document.querySelectorAll('.wg-pane').forEach(p => p.classList.toggle('active', p.id === `pane-${pane}`));
+        saveDraft(false);
       });
+    });
+
+    // Save editor scroll position quietly (ignore programmatic scroll during resume hydration!)
+    let scrollTimer = null;
+    document.querySelectorAll('.wg-pane').forEach(pane => {
+      pane.addEventListener('scroll', () => {
+        if (isHydrating || !pane.classList.contains('active')) return;
+        uiState.paneScroll = pane.scrollTop;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => saveDraft(false), 450);
+      }, { passive: true });
     });
 
     // Inputs
@@ -315,14 +510,31 @@
           fresh.groomPhoto = config.groomPhoto;
           fresh.heroPhoto = config.heroPhoto;
           fresh.gallery = config.gallery;
-          config = fresh;
+          fresh.audioDataUrl = config.audioDataUrl;
+          fresh.audioMode = config.audioMode;
+          fresh.audioUrl = config.audioUrl;
+          config = normalizeConfig(fresh);
           syncInputsFromConfig();
           renderTemplateCards();
+          saveDraft(true);
           renderPreview();
-          showToast(el.value === 'hi' ? 'हिन्दी पत्रिका प्रीसेट लोड हुआ' : 'English template preset loaded');
+          showToast(el.value === 'hi' ? 'Hindi patrika preset loaded' : 'English template preset loaded');
           return;
         }
         config[key] = el.value;
+        // Auto-sync wax-seal monogram when editing Bride/Groom name (unless user customized it)
+        if (id === 'wgBrideName' || id === 'wgGroomName') {
+          const b = (config.brideName || '').trim().charAt(0).toUpperCase();
+          const g = (config.groomName || '').trim().charAt(0).toUpperCase();
+          if (b && g) {
+            const nextInit = `${b} & ${g}`;
+            if (!config.coupleInitials || config.coupleInitials === lastAutoInitials || config.coupleInitials === 'T & V' || config.coupleInitials === 'R & A') {
+              config.coupleInitials = nextInit;
+              lastAutoInitials = nextInit;
+              if ($('wgInitials')) $('wgInitials').value = nextInit;
+            }
+          }
+        }
         if (id === 'wgAudioMode') updateAudioBoxes();
         const isGateEdit = id === 'wgGateTitle' || id === 'wgGateBtn' || id === 'wgInitials';
         schedulePreview(!isGateEdit);
@@ -355,7 +567,7 @@
     $('btnAddEvent')?.addEventListener('click', () => {
       config.events.push({
         title: config.language === 'hi' ? 'नया कार्यक्रम' : 'New Ceremony',
-        date: config.weddingDate || '14 April 2027',
+        date: config.weddingDate || '22 November 2027',
         time: '07:00 PM',
         venue: config.mainVenue || 'Grand Courtyard',
         address: config.city || '',
@@ -367,75 +579,97 @@
       schedulePreview(true);
     });
 
-    // Photo Uploads (auto-compressed WebP/JPEG Data URLs)
-    const wireSinglePhoto = (inputId, labelId, key, labelPrefix) => {
+    // Photo Uploads (auto-compressed + saved full in IndexedDB!)
+    const wireSinglePhoto = (inputId, labelId, key, labelKey, labelPrefix) => {
       $(inputId)?.addEventListener('change', async (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         try {
-          config[key] = await compressImageFile(f, key === 'heroPhoto' ? 1080 : 640, 0.78);
-          if ($(labelId)) $(labelId).textContent = `Uploaded: ${f.name.slice(0, 18)}`;
+          config[key] = await compressImageFile(f, key === 'heroPhoto' ? 1080 : 640, 0.8);
+          const lbl = `Uploaded: ${f.name.slice(0, 18)}`;
+          uiState.fileLabels = uiState.fileLabels || {};
+          uiState.fileLabels[labelKey] = lbl;
+          if ($(labelId)) $(labelId).textContent = lbl;
           schedulePreview(true);
-          showToast(`${labelPrefix} embedded!`);
+          saveDraft(true);
+          showToast(`${labelPrefix} embedded & auto-saved!`);
         } catch (err) {
           showToast('Could not read that image.');
         }
       });
     };
-    wireSinglePhoto('wgBridePhotoInput', 'wgBridePhotoLabel', 'bridePhoto', 'Bride photo');
-    wireSinglePhoto('wgGroomPhotoInput', 'wgGroomPhotoLabel', 'groomPhoto', 'Groom photo');
-    wireSinglePhoto('wgHeroPhotoInput', 'wgHeroPhotoLabel', 'heroPhoto', 'Hero backdrop');
+    wireSinglePhoto('wgBridePhotoInput', 'wgBridePhotoLabel', 'bridePhoto', 'bride', 'Bride photo');
+    wireSinglePhoto('wgGroomPhotoInput', 'wgGroomPhotoLabel', 'groomPhoto', 'groom', 'Groom photo');
+    wireSinglePhoto('wgHeroPhotoInput', 'wgHeroPhotoLabel', 'heroPhoto', 'hero', 'Hero backdrop');
 
     $('wgGalleryInput')?.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 12);
+      const files = Array.from(e.target.files || []).slice(0, 16);
       if (!files.length) return;
-      showToast(`Compressing ${files.length} photo(s)…`);
+      showToast(`Compressing ${files.length} photo(s)...`);
       for (const f of files) {
         try {
-          const src = await compressImageFile(f, 720, 0.74);
-          config.gallery.push({ src, caption: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 28) });
+          const src = await compressImageFile(f, 760, 0.76);
+          config.gallery.push({ src, caption: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 32) });
         } catch (_) {}
       }
       renderGalleryEditor();
       schedulePreview(true);
-      showToast('Gallery updated!');
+      saveDraft(true);
+      showToast('Gallery updated & backed up locally!');
     });
 
-    // Custom Audio MP3 Upload
+    // Custom Audio MP3/M4A Upload (persisted FULL in IndexedDB — never silently dropped!)
     $('wgAudioFileInput')?.addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      if (f.size > 4.5 * 1024 * 1024) {
-        showToast('Audio > 4.5 MB may make HTML heavy — consider hosting MP3 URL or trimming.');
+      if (f.size > 6 * 1024 * 1024) {
+        showToast('Audio is over 6 MB — HTML download will still include it, just slightly larger.');
       }
       const reader = new FileReader();
       reader.onload = (ev) => {
         config.audioDataUrl = ev.target.result;
-        if ($('wgAudioFileLabel')) $('wgAudioFileLabel').textContent = `Loaded: ${f.name.slice(0, 24)} (${(f.size / 1024 / 1024).toFixed(1)} MB)`;
+        const lbl = `Loaded: ${f.name.slice(0, 24)} (${(f.size / 1024 / 1024).toFixed(1)} MB)`;
+        uiState.fileLabels = uiState.fileLabels || {};
+        uiState.fileLabels.audio = lbl;
+        if ($('wgAudioFileLabel')) $('wgAudioFileLabel').textContent = lbl;
         if (!config.songTitle) config.songTitle = f.name.replace(/\.[^.]+$/, '');
         if ($('wgSongTitle')) $('wgSongTitle').value = config.songTitle;
+        updateExportMeta();
+        saveDraft(true);
         schedulePreview(false);
-        showToast('Custom song embedded into your wedding site!');
+        showToast('Custom song embedded, backed up & ready for export!');
       };
       reader.readAsDataURL(f);
     });
 
-    // Device Switcher & Gate Replay
+    // Device Switcher & Gate Replay (persisted!)
     document.querySelectorAll('[data-dev]').forEach(btn => {
       btn.addEventListener('click', () => {
         const dev = btn.dataset.dev;
+        uiState.previewDev = dev;
         document.querySelectorAll('[data-dev]').forEach(b => b.classList.toggle('active', b === btn));
         const shell = $('wgDeviceShell');
         if (shell) shell.className = `wg-device-shell ${dev === 'phone' ? '' : 'mode-' + dev}`;
+        saveDraft(false);
       });
     });
-    $('btnReplayGate')?.addEventListener('click', () => { autoSkipGateNext = false; renderPreview(); });
-    $('btnSkipGatePreview')?.addEventListener('click', () => { autoSkipGateNext = true; renderPreview(); });
+    $('btnReplayGate')?.addEventListener('click', () => { autoSkipGateNext = false; uiState.skipGate = false; saveDraft(false); renderPreview(); });
+    $('btnSkipGatePreview')?.addEventListener('click', () => { autoSkipGateNext = true; uiState.skipGate = true; saveDraft(false); renderPreview(); });
 
-    // Primary Export: Download Standalone HTML
+    // Primary Export: 100% Complete Offline Standalone HTML with Integrity Check
     $('btnDownloadHtml')?.addEventListener('click', () => {
+      const mode = config.audioMode || 'instrumental';
+      if (mode === 'upload' && !config.audioDataUrl) {
+        showToast('Warning: You chose Upload MP3 but no file is loaded yet — pick a song in Tab 5 or switch to Built-in Instrumental.');
+        return;
+      }
       const html = window.compileWeddingSiteHtml(config);
       const slug = `${config.brideName || 'bride'}-weds-${config.groomName || 'groom'}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const kb = Math.round(html.length / 1024);
+      const evCount = (config.events || []).length;
+      const picCount = (config.bridePhoto ? 1 : 0) + (config.groomPhoto ? 1 : 0) + (config.heroPhoto ? 1 : 0) + ((config.gallery || []).length);
+      const audioNote = mode === 'upload' ? 'Custom MP3 embedded' : mode === 'url' ? 'External MP3 URL' : mode === 'silent' ? 'Silent' : 'Built-in melody';
+
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.download = `${slug}-wedding-website.html`;
@@ -444,7 +678,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      showToast('Wedding website (.html) downloaded — ready to send or host free!');
+      showToast(`Exported ${kb} KB HTML (${evCount} events, ${picCount} photos, ${audioNote})!`);
     });
 
     // Open Fullscreen Tab Preview
@@ -462,15 +696,15 @@
       if (e.target === $('wgHostModal')) $('wgHostModal').classList.remove('open');
     });
 
-    // Save / Load Draft JSON
+    // Save / Load Full Draft JSON (includes photos + custom audio!)
     $('btnExportJson')?.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 2, config, uiState }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.download = 'wedding-website-draft.json';
       a.href = URL.createObjectURL(blob);
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      showToast('Draft (.json) saved!');
+      showToast('Complete draft (.json) saved with all photos & audio!');
     });
     $('wgImportJson')?.addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];
@@ -480,11 +714,15 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
-          config = normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed));
+          const rawCfg = parsed.config || parsed;
+          if (parsed.uiState) uiState = Object.assign(uiState, parsed.uiState);
+          config = normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(rawCfg.language || 'en'), rawCfg));
           syncInputsFromConfig();
           renderTemplateCards();
+          applyUiState();
+          saveDraft(true);
           renderPreview();
-          showToast('Draft loaded!');
+          showToast('Full draft restored!');
         } catch (_) {
           showToast('Invalid draft JSON file.');
         }
@@ -493,24 +731,81 @@
     });
 
     $('btnResetDemo')?.addEventListener('click', () => {
-      config = window.WEDDING_DEFAULT_CONFIG(config.language || 'en');
+      config = normalizeConfig(window.WEDDING_DEFAULT_CONFIG(config.language || 'en'));
+      uiState.fileLabels = {};
       syncInputsFromConfig();
       renderTemplateCards();
+      saveDraft(true);
       renderPreview();
-      showToast('Reset to demo defaults.');
+      showToast('Reset to demo defaults & saved.');
+    });
+
+    $('btnClearSaved')?.addEventListener('click', async () => {
+      try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(LEGACY_KEY); } catch (_) {}
+      await idbClear();
+      config = normalizeConfig(window.WEDDING_DEFAULT_CONFIG('en'));
+      uiState = { activeTab: 'template', previewDev: 'phone', paneScroll: 0, skipGate: false, fileLabels: {}, lastSavedAt: null };
+      syncInputsFromConfig();
+      renderTemplateCards();
+      applyUiState();
+      setSaveStatus('saved', 'Draft cleared — fresh start', Date.now());
+      renderPreview();
+      showToast('Saved draft cleared completely.');
+    });
+
+    // Flush save synchronously before user closes tab / minimizes browser!
+    window.addEventListener('beforeunload', () => { saveDraft(true); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveDraft(true);
     });
   }
 
-  function init() {
+  async function init() {
     if (!window.WEDDING_TEMPLATES || !window.compileWeddingSiteHtml) {
       setTimeout(init, 60);
       return;
     }
-    config = loadInitialConfig();
+    config = loadSyncConfig();
     syncInputsFromConfig();
     renderTemplateCards();
+    applyUiState();
     bindEvents();
     renderPreview();
+
+    if (uiState.lastSavedAt) {
+      setSaveStatus('saved', 'Resumed where you left off', uiState.lastSavedAt);
+    }
+
+    // Hydrate full media (photos + full uploaded MP3 audio) from IndexedDB seamlessly!
+    const backup = await idbGet();
+    if (backup && backup.config && backup.config.brideName && window.WEDDING_TEMPLATES[backup.config.templateId]) {
+      const idbTs = (backup.uiState && backup.uiState.lastSavedAt) || 0;
+      const lsTs = uiState.lastSavedAt || 0;
+      if (idbTs >= lsTs) {
+        config = normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(backup.config.language || 'en'), backup.config));
+        if (backup.uiState) uiState = Object.assign(uiState, backup.uiState);
+        syncInputsFromConfig();
+        renderTemplateCards();
+        applyUiState();
+        renderPreview();
+        setSaveStatus('saved', 'Restored full draft (with photos & audio)', idbTs || Date.now());
+      } else {
+        // LocalStorage has newer text edits — preserve any heavy media that IndexedDB holds before syncing back!
+        ['audioDataUrl', 'bridePhoto', 'groomPhoto', 'heroPhoto'].forEach(k => {
+          if (!config[k] && backup.config[k]) config[k] = backup.config[k];
+        });
+        if ((!config.gallery || !config.gallery.length) && Array.isArray(backup.config.gallery) && backup.config.gallery.length) {
+          config.gallery = backup.config.gallery;
+        }
+        syncInputsFromConfig();
+        applyUiState();
+        renderPreview();
+        saveDraft(true);
+      }
+    } else if (uiState.lastSavedAt) {
+      setSaveStatus('saved', 'Resumed where you left off', uiState.lastSavedAt);
+    }
+    setTimeout(() => { isHydrating = false; }, 250);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
