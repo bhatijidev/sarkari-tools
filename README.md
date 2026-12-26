@@ -1,11 +1,11 @@
 # AllToolsInOne 🇮🇳 🌍
 
 [![Website](https://img.shields.io/badge/Website-alltoolsinone.com-4f46e5?style=flat&logo=google-chrome)](https://alltoolsinone.com/)
-[![Tools Count](https://img.shields.io/badge/Tools-96%2B%20Utilities-16a34a?style=flat)](https://alltoolsinone.com/tools.html)
+[![Tools Count](https://img.shields.io/badge/Tools-113%2B%20Utilities-16a34a?style=flat)](https://alltoolsinone.com/tools.html)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Client--Side-blue?style=flat)](https://alltoolsinone.com/)
 [![License](https://img.shields.io/badge/License-MIT-orange?style=flat)](LICENSE)
 
-> **A high-speed, mobile-first, privacy-first web utility suite featuring 96+ free online tools** designed for Indian government exam applicants (SSC, UPSC, Railway, State PSC, Banking), students, freelancers, cyber cafes, digital creators, and global developers.
+> **A high-speed, mobile-first, privacy-first web utility suite featuring 113+ free online tools** designed for Indian government exam applicants (SSC, UPSC, Railway, State PSC, Banking), e-commerce sellers, creative gift makers, students, freelancers, cyber cafes, and global developers.
 
 ---
 
@@ -14,7 +14,17 @@ Unlike standard utility websites that upload your private documents, sensitive p
 
 ---
 
-## ⚡ Complete Catalog of 96+ Online Tools
+## ⚡ Complete Catalog of 113+ Online Tools
+
+### 🎁 Fun Gifts & Unique Digital Creations (Newest Highlight!)
+
+| Tool Name | Key Functionality | Direct Web Link |
+| :--- | :--- | :--- |
+| **Girlfriend Code Image Generator (62 Languages)** | Turn any photo into 5,000+ glowing *"I love you"* phrases across 62 languages with camera pull-out animation, interactive hover spotlight glow, HD PNG poster, MP4 reel export, shareable `#gift=` link & offline HTML gift card (100% private in browser) | [Launch Gift Studio ↗](https://alltoolsinone.com/tools/love-code-image-generator.html) |
+| **Fun Gifts & Surprises Hub** | Curated category featuring unique interactive gifts, handwritten letters, card makers & playful digital keepsakes | [Browse Fun Gifts ↗](https://alltoolsinone.com/tools.html?category=gifts) |
+| **Santa's Rooftop Gift Dash & Chimney Dropper** | Snowy night sleigh arcade game with falling gifts, gold stars & chimney drops | [Play Free ↗](https://alltoolsinone.com/tools/santa-gift-dash.html) |
+| **Christmas Tree Decorator, Memory Match & Snowball Pop** | 3-in-1 festive workshop with custom PNG greeting card export | [Play Free ↗](https://alltoolsinone.com/tools/christmas-tree-arcade.html) |
+| **Etsy & eBay Keyword Research & Title Studio** | Live keyword expansion, Demand vs. Competition scoring, 20 eBay 75–80 char titles & 13 Etsy tags | [Launch Tool ↗](https://alltoolsinone.com/tools/ebay-etsy-keyword-research.html) |
 
 ### Sarkari & Student Tools (10 Tools)
 

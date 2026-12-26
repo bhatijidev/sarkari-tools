@@ -188,6 +188,7 @@
     showCaption: true,
     colorReveal: true,
     filmGrain: true,
+    giftCredit: true,
     sampleType: 'heart',
     userImage: null,
     soundOn: false,
@@ -1409,6 +1410,7 @@
       showCode: state.showCode,
       showCaption: state.showCaption,
       colorReveal: state.colorReveal,
+      giftCredit: state.giftCredit,
       phrases: activeLangList.map(p => ({ l: p.lang, t: p.text }))
     };
     // Prevent premature closing script tag injection
@@ -1434,7 +1436,9 @@ canvas{max-width:100%;max-height:calc(100vh - 235px);width:auto;height:auto;bord
 .cb{padding:8px 14px;font-size:11.5px;line-height:1.55;color:#f5e6d2;white-space:pre;overflow-x:auto}
 .ctrl{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:10}
 button{padding:6px 12px;border-radius:999px;border:1px solid rgba(240,201,141,.36);background:rgba(18,12,8,.78);color:#ffefd2;font-size:12px;cursor:pointer;backdrop-filter:blur(8px)}
-.sig{font-size:11px;color:rgba(240,201,141,.55);letter-spacing:.04em}
+.sig{font-size:11px;color:rgba(240,201,141,.55);letter-spacing:.04em;text-align:center}
+.sig a{color:rgba(240,201,141,.72);text-decoration:none;border-bottom:1px dotted rgba(240,201,141,.35)}
+.sig a:hover{color:#fff5e4}
 </style>
 </head>
 <body>
@@ -1461,7 +1465,9 @@ const pal=PALS[D.palette]||PALS.gold;
 if(!D.showCaption)document.getElementById('cap').style.display='none';
 if(!D.showCode)document.getElementById('cd').style.display='none';
 document.getElementById('cf').textContent=D.codeFile||'for-her.ts';
-document.getElementById('sg').textContent=D.signature||'';
+const sg=document.getElementById('sg');
+sg.textContent=D.signature||'';
+if(D.giftCredit){const sp=document.createElement('span');sp.innerHTML=(D.signature?' · ':'')+'<a href="https://alltoolsinone.com/tools/love-code-image-generator.html" target="_blank" rel="noopener">create yours on AllToolsInOne</a>';sg.appendChild(sp);}
 document.getElementById('cs').textContent=D.subCaption||'';
 function cl(v,a,b){return Math.max(a,Math.min(b,v))}function lr(a,b,t){return a+(b-a)*t}function eo(t){return 1-Math.pow(1-t,4)}
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1961,6 +1967,25 @@ const img=new Image();img.onload=()=>{
     $('lgFilmGrain')?.addEventListener('change', (e) => {
       state.filmGrain = e.target.checked;
       buildSourceAndComposite(false);
+    });
+    $('lgGiftCredit')?.addEventListener('change', (e) => {
+      state.giftCredit = e.target.checked;
+    });
+    $('btnCopyEmbedCode')?.addEventListener('click', async () => {
+      const box = $('lgEmbedCode');
+      if (!box) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(box.value);
+        } else {
+          box.select();
+          document.execCommand('copy');
+        }
+        showToast('Embed code copied! Paste into any blog or HTML page.');
+      } catch (e) {
+        box.select();
+        showToast('Press Ctrl+C to copy the embed snippet.');
+      }
     });
 
     // Stage buttons
