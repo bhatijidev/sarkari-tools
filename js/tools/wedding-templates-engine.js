@@ -74,8 +74,8 @@
       gateLabel: 'Open the Garden Curtains',
       swatch: ['#4d6b53', '#f7f2e8', '#c8a96e'],
       frameArt: 'floral_arch',
-      coupleArt: 'hands_mehndi',
-      accentArt: 'couple_pastel',
+      coupleArt: 'couple_pastel',
+      accentArt: 'hands_mehndi',
       isDark: false,
       defaultColors: { bg: '#f8f3e9', surface: '#fffdf8', ink: '#283329', muted: '#5a685b', primary: '#46634b', accent: '#b89452' },
       fonts: {
@@ -96,7 +96,7 @@
       gateLabel: 'Open Temple Doors',
       swatch: ['#64111b', '#fbf0e4', '#d4a13f'],
       frameArt: 'marigold_lotus',
-      coupleArt: 'couple_pastel',
+      coupleArt: 'couple_royal_maroon',
       accentArt: 'hands_mehndi',
       isDark: false,
       defaultColors: { bg: '#fcf4e8', surface: '#5f0f19', ink: '#3a0d12', muted: '#7c4940', primary: '#64111b', accent: '#c99335' },
@@ -118,7 +118,7 @@
       gateLabel: 'Break Wax Seal to Open',
       swatch: ['#7b1e24', '#faf3e6', '#c8923e'],
       frameArt: 'marigold_lotus',
-      coupleArt: 'couple_pastel',
+      coupleArt: 'couple_royal_maroon',
       accentArt: 'hands_mehndi',
       isDark: false,
       defaultColors: { bg: '#faf3e6', surface: '#fffaf0', ink: '#401417', muted: '#7a5248', primary: '#7b1e24', accent: '#c9883b' },
@@ -140,7 +140,7 @@
       gateLabel: 'Enter the Royal Celebration',
       swatch: ['#7f1422', '#f7efe1', '#c99742'],
       frameArt: 'floral_arch',
-      coupleArt: 'couple_pastel',
+      coupleArt: 'couple_royal_maroon',
       accentArt: 'ganesha_gold',
       isDark: false,
       defaultColors: { bg: '#f8f0e3', surface: '#fffbf4', ink: '#2d1115', muted: '#6f4c45', primary: '#7f1422', accent: '#c99742' },
@@ -162,7 +162,7 @@
       gateLabel: 'Turn the Lotus to Open',
       swatch: ['#0f5e75', '#fbf5ee', '#c94370'],
       frameArt: 'marigold_lotus',
-      coupleArt: 'couple_pastel',
+      coupleArt: 'couple_udaipur_swing',
       accentArt: 'ganesha_gold',
       isDark: false,
       defaultColors: { bg: '#fbf5ee', surface: '#fffcf7', ink: '#1e2c33', muted: '#5a6e75', primary: '#8c2447', accent: '#c99a49' },
@@ -184,7 +184,7 @@
       gateLabel: 'Tap Wax Seal to Open',
       swatch: ['#0e1d3d', '#d4b679', '#f4efe6'],
       frameArt: '',
-      coupleArt: 'couple_pastel',
+      coupleArt: 'couple_navy_gold_lineart',
       accentArt: 'hands_mehndi',
       isDark: true,
       defaultColors: { bg: '#0e1d3d', surface: '#142850', ink: '#f7f3ea', muted: '#c7beaa', primary: '#d4b679', accent: '#e6d3a7' },
@@ -615,6 +615,7 @@
     const coupleArtUrl = cfg.showArt ? getArt(tpl.coupleArt) : '';
     const ganeshaUrl = cfg.showArt ? getArt('ganesha_gold') : '';
     const handsUrl = cfg.showArt ? getArt('hands_mehndi') : '';
+    const baraatUrl = cfg.showArt ? getArt('baraat_procession') : '';
 
     const brideImg = safeUrl(cfg.bridePhoto) || buildCoupleDefaultPhoto(cfg.brideName, colors, 0, isDarkTpl);
     const groomImg = safeUrl(cfg.groomPhoto) || buildCoupleDefaultPhoto(cfg.groomName, colors, 1, isDarkTpl);
@@ -1005,6 +1006,8 @@ ${heroPhoto ? `.hero::after{content:"";position:absolute;inset:0;background:url(
 .hero-city{font-size:clamp(11px,2vw,13px);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .hero-tagline{font-family:var(--font-serif);font-style:italic;font-size:clamp(14.5px,2.3vw,18px);color:var(--muted);max-width:330px}
 .couple-spot-art{width:clamp(145px,36vw,215px);max-height:clamp(190px,30vh,260px);height:auto;object-fit:contain;margin-top:6px;filter:${isDarkTpl ? 'drop-shadow(0 8px 18px rgba(0,0,0,.45))' : 'drop-shadow(0 4px 10px rgba(90,40,40,.08))'}}
+.couple-spot-cameo{width:clamp(180px,46vw,248px);padding:14px 14px 8px;border-radius:140px 140px 16px 16px;background:radial-gradient(circle at 50% 35%,#fffcf5,#f1e7d2);border:2px solid #d4b679;box-shadow:0 14px 32px rgba(0,0,0,.42),inset 0 0 0 4px rgba(212,182,121,.22);margin-top:10px}
+.couple-spot-cameo .couple-spot-art{margin:0 auto;max-height:240px;filter:none}
 .motif-lotus{width:clamp(46px,9vw,64px);height:auto;color:var(--primary)}
 .motif-kalash{width:clamp(42px,8vw,58px);height:auto;color:var(--accent);margin:0 auto 10px}
 .motif-divider{display:flex;align-items:center;justify-content:center;gap:12px;max-width:300px;margin:0 auto 18px;color:var(--accent)}
@@ -1038,6 +1041,7 @@ ${heroPhoto ? `.hero::after{content:"";position:absolute;inset:0;background:url(
 .sec-title{font-family:var(--font-script);font-size:clamp(34px,7.2vw,60px);color:var(--primary);line-height:1.15;margin-bottom:10px;word-break:break-word}
 .sec-lead{font-family:var(--font-serif);font-size:clamp(15px,2.4vw,20px);color:var(--muted);max-width:640px;margin:0 auto clamp(18px,3.5vw,28px)}
 .hands-divider{width:clamp(190px,46vw,300px);max-height:220px;object-fit:contain;margin:0 auto 14px;filter:${isDarkTpl ? 'drop-shadow(0 8px 20px rgba(0,0,0,.45))' : 'none'}}
+.baraat-divider{width:min(94vw,640px);max-height:220px;height:auto;object-fit:contain;margin:0 auto 18px;filter:${isDarkTpl ? 'drop-shadow(0 8px 24px rgba(0,0,0,.42))' : 'drop-shadow(0 6px 14px rgba(70,30,20,.10))'}}
 
 /* Scroll-triggered reveals */
 .reveal{opacity:0;transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
@@ -1247,7 +1251,9 @@ ${cfg.showMusicFab !== false ? `<button type="button" class="music-fab" id="musi
         <div class="hero-date">${esc(weddingDateLabel)}</div>
         <div class="hero-city">${esc(cfg.city)}</div>
         <p class="hero-tagline">${esc(cfg.tagline)}</p>
-        ${coupleArtUrl ? `<img class="couple-spot-art" src="${coupleArtUrl}" alt="">` : ''}
+        ${coupleArtUrl ? (isDarkTpl && tpl.coupleArt === 'couple_navy_gold_lineart'
+          ? `<div class="couple-spot-cameo"><img class="couple-spot-art" src="${coupleArtUrl}" alt=""></div>`
+          : `<img class="couple-spot-art" src="${coupleArtUrl}" alt="">`) : ''}
       </div>
     </div>
     <div class="hero-scroll">${svgIcon('arrowDown', 13)} ${isHi ? 'नीचे स्क्रॉल करें' : 'Scroll to explore'}</div>
@@ -1272,6 +1278,7 @@ ${cfg.showMusicFab !== false ? `<button type="button" class="music-fab" id="musi
   ${storyHtml}
 
   ${cfg.showEvents !== false ? `<section class="${isUdaipur ? 'events-band' : 'sec'} reveal" id="sec-events">
+    ${baraatUrl ? `<img class="baraat-divider" src="${baraatUrl}" alt="Wedding Baraat Procession">` : ''}
     <div class="sec-kicker">${isHi ? 'विवाह के शुभ आयोजन' : 'The Celebrations'}</div>
     <h2 class="sec-title">${isHi ? 'कार्यक्रम विवरण' : 'Program Timeline'}</h2>
     ${isUdaipur ? `<div class="pav-grid">${eventsHtml}</div>` : `<div class="ev-timeline">${eventsHtml}</div>`}
