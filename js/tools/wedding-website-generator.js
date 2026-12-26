@@ -1,6 +1,6 @@
 /**
  * AllToolsInOne — Marriage & Wedding Website Generator Studio Controller
- * Manages live editing, 5 template switching, dynamic events CRUD, compressed photo/audio
+ * Manages live editing, 7 template switching, dynamic events CRUD, compressed photo/audio
  * embedding, draft save/load, responsive live iframe preview & standalone HTML export.
  */
 (function () {
@@ -23,17 +23,25 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
+  function normalizeConfig(merged) {
+    if (typeof merged.showArt !== 'boolean') merged.showArt = true;
+    if (merged.hotelName == null) merged.hotelName = '';
+    if (merged.hotelCode == null) merged.hotelCode = '';
+    if (merged.giftsNote == null) merged.giftsNote = '';
+    return merged;
+  }
+
   function loadInitialConfig() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.brideName && window.WEDDING_TEMPLATES[parsed.templateId]) {
-          return Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed);
+          return normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed));
         }
       }
     } catch (e) {}
-    return window.WEDDING_DEFAULT_CONFIG('en');
+    return normalizeConfig(window.WEDDING_DEFAULT_CONFIG('en'));
   }
 
   function saveDraft() {
@@ -145,17 +153,17 @@
           <div style="display:flex;gap:4px;">
             ${idx > 0 ? `<button type="button" class="wg-mini-btn" data-act="up">↑</button>` : ''}
             ${idx < config.events.length - 1 ? `<button type="button" class="wg-mini-btn" data-act="down">↓</button>` : ''}
-            <button type="button" class="wg-mini-btn danger" data-act="del">✕</button>
+            <button type="button" class="wg-mini-btn danger" data-act="del" aria-label="Remove event">Remove</button>
           </div>
         </div>
         <div class="wg-row">
           <input class="wg-input" data-k="title" value="${escAttr(ev.title)}" placeholder="Event Title">
           <select class="wg-select" data-k="icon">
-            <option value="sun" ${ev.icon === 'sun' ? 'selected' : ''}>☀ Haldi / Day</option>
-            <option value="music" ${ev.icon === 'music' ? 'selected' : ''}>♪ Sangeet / Mehndi</option>
-            <option value="rings" ${ev.icon === 'rings' ? 'selected' : ''}>◎ Wedding / Pheras</option>
-            <option value="toast" ${ev.icon === 'toast' ? 'selected' : ''}>✦ Reception</option>
-            <option value="sparkles" ${ev.icon === 'sparkles' ? 'selected' : ''}>✧ Custom</option>
+            <option value="sun" ${ev.icon === 'sun' ? 'selected' : ''}>Haldi / Day</option>
+            <option value="music" ${ev.icon === 'music' ? 'selected' : ''}>Sangeet / Mehndi</option>
+            <option value="rings" ${ev.icon === 'rings' ? 'selected' : ''}>Wedding / Pheras</option>
+            <option value="toast" ${ev.icon === 'toast' ? 'selected' : ''}>Reception</option>
+            <option value="sparkles" ${ev.icon === 'sparkles' ? 'selected' : ''}>Custom</option>
           </select>
         </div>
         <div class="wg-row">
@@ -242,10 +250,12 @@
     ['wgSongTitle', 'songTitle'], ['wgSongArtist', 'songArtist'],
     ['wgAudioMode', 'audioMode'], ['wgAudioUrl', 'audioUrl'],
     ['wgRsvpHeading', 'rsvpHeading'], ['wgWhatsapp', 'whatsappNumber'],
+    ['wgHotelName', 'hotelName'], ['wgHotelCode', 'hotelCode'], ['wgGiftsNote', 'giftsNote'],
     ['wgFamilySignoff', 'familySignoff']
   ];
 
   const CHECK_MAP = [
+    ['wgShowArt', 'showArt'],
     ['wgScratchEnabled', 'scratchEnabled'],
     ['wgShowCalendar', 'showCalendar'],
     ['wgShowCountdown', 'showCountdown'],
@@ -267,7 +277,7 @@
       const el = $(id);
       if (el) el.checked = !!config[key];
     });
-    const tpl = window.WEDDING_TEMPLATES[config.templateId] || window.WEDDING_TEMPLATES.pearl_blush;
+    const tpl = window.WEDDING_TEMPLATES[config.templateId] || window.WEDDING_TEMPLATES.udaipur_lake;
     const cols = Object.assign({}, tpl.defaultColors, config.colors || {});
     if ($('wgColPrimary')) $('wgColPrimary').value = cols.primary;
     if ($('wgColAccent')) $('wgColAccent').value = cols.accent;
@@ -364,7 +374,7 @@
         if (!f) return;
         try {
           config[key] = await compressImageFile(f, key === 'heroPhoto' ? 1080 : 640, 0.78);
-          if ($(labelId)) $(labelId).textContent = `✓ ${f.name.slice(0, 18)}`;
+          if ($(labelId)) $(labelId).textContent = `Uploaded: ${f.name.slice(0, 18)}`;
           schedulePreview(true);
           showToast(`${labelPrefix} embedded!`);
         } catch (err) {
@@ -401,7 +411,7 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         config.audioDataUrl = ev.target.result;
-        if ($('wgAudioFileLabel')) $('wgAudioFileLabel').textContent = `✓ ${f.name.slice(0, 24)} (${(f.size / 1024 / 1024).toFixed(1)} MB)`;
+        if ($('wgAudioFileLabel')) $('wgAudioFileLabel').textContent = `Loaded: ${f.name.slice(0, 24)} (${(f.size / 1024 / 1024).toFixed(1)} MB)`;
         if (!config.songTitle) config.songTitle = f.name.replace(/\.[^.]+$/, '');
         if ($('wgSongTitle')) $('wgSongTitle').value = config.songTitle;
         schedulePreview(false);
@@ -470,7 +480,7 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
-          config = Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed);
+          config = normalizeConfig(Object.assign(window.WEDDING_DEFAULT_CONFIG(parsed.language || 'en'), parsed));
           syncInputsFromConfig();
           renderTemplateCards();
           renderPreview();
