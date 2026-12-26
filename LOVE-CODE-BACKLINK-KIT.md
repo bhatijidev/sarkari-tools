@@ -43,9 +43,9 @@
 
 | Platform | Why It Matters | Submit URL |
 | :--- | :--- | :--- |
-| **AlternativeTo** | High-trust comparison backlink (list as free alternative to *WordArt*, *Text Portrait Makers*, *Canva Typography*) | `https://alternativeto.net/software/post/` |
-| **SaaSHub** | Free tool directory listing with strong crawl trust | `https://www.saashub.com/submit` |
-| **Browse.fyi** | Hand-picked web tool directory (free reviewed dofollow listings) | `https://browse.fyi/` |
+| **AlternativeTo** | High-trust comparison backlink (list as free alternative to *WordArt*, *Text Portrait Makers*, *Canva Typography* — sign in, then Profile menu → *Suggest new application*) | `https://alternativeto.net/` |
+| **SaaSHub** | Free tool directory listing with strong crawl trust (manual submit required after login) | `https://www.saashub.com/services/submit` |
+| **Browse.fyi** | Hand-picked web tool directory (free reviewed dofollow listings) | `https://browse.fyi/submit` |
 | **Product Hunt** | Launch day spike + newsletter/blog secondary dofollow pickups | `https://www.producthunt.com/posts/new` |
 | **Indie Hackers** | Maker community product page + build-in-public story | `https://www.indiehackers.com/products/new` |
 | **ToolFinder** | Curated web utility directory | `https://toolfinder.co/submit` |

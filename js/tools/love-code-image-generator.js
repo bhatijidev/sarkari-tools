@@ -193,7 +193,12 @@
     userImage: null,
     soundOn: false,
     theaterMode: false,
-    recording: false
+    recording: false,
+    videoDuration: 7.4,
+    videoAudio: 'chime',
+    customAudioFile: null,
+    lastVideoUrl: null,
+    lastVideoName: 'love-code-reveal-4x5.mp4'
   };
 
   /* Offscreen cached layers */
@@ -1442,7 +1447,7 @@ button{padding:6px 12px;border-radius:999px;border:1px solid rgba(240,201,141,.3
 </style>
 </head>
 <body>
-<div class="ctrl"><button id="rp">▶ Replay</button></div>
+<div class="ctrl"><button id="rp">▶ Replay</button><button id="vd">↓ Save Video</button></div>
 <div class="wrap">
   <div class="cap" id="cap"><div class="cap-t" id="ct"></div><div class="cap-s" id="cs"></div></div>
   <canvas id="cv"></canvas>
@@ -1500,6 +1505,7 @@ const img=new Image();img.onload=()=>{
   const mv=e=>{const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;ptr.tx=(p.clientX-r.left)*(W/r.width);ptr.ty=(p.clientY-r.top)*(H/r.height);ptr.a=1};
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);cv.addEventListener('touchmove',e=>{e.preventDefault();mv(e)},{passive:false});cv.addEventListener('pointerleave',()=>ptr.a=0);
   document.getElementById('rp').onclick=()=>{t0=performance.now()};
+  document.getElementById('vd').onclick=()=>{if(typeof MediaRecorder==='undefined'||!cv.captureStream){alert('Video export needs Chrome, Edge, or Safari.');return}const b=document.getElementById('vd');b.disabled=true;b.textContent='● 7s…';t0=performance.now();const st=cv.captureStream(30),m=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'',rc=new MediaRecorder(st,m?{mimeType:m,videoBitsPerSecond:4000000}:undefined),ck=[];rc.ondataavailable=e=>{if(e.data.size)ck.push(e.data)};rc.onstop=()=>{b.disabled=false;b.textContent='↓ Save Video';const ex=m.includes('mp4')?'mp4':'webm',bl=new Blob(ck,{type:m||'video/webm'}),a=document.createElement('a');a.download='love-code-gift.'+ex;a.href=URL.createObjectURL(bl);a.click()};rc.start(200);setTimeout(()=>{try{rc.stop()}catch(_){}},7200)};
   const lines=["type('"+D.heroWord+"')","const words = inEveryLanguage("+list.length+")","camera.pullOut({ slowly: true })","words.turnInto(herPhoto)","touch(eyes, smile, pearl).glow()","send(herLink)"];
   const lT=[.1,.85,1.75,2.85,4.1,5.1];
   function tick(now){
@@ -1666,11 +1672,90 @@ const img=new Image();img.onload=()=>{
     }
   }
 
-  /* ───────── EXPORT 4: RECORD REVEAL VIDEO (.webm / .mp4) ───────── */
-  function recordRevealVideo() {
+  /* ───────── EXPORT 4: RECORD & PREVIEW REVEAL VIDEO (.mp4 / .webm + optional audio!) ───────── */
+  function triggerVideoDownload(url, filename) {
+    const a = document.createElement('a');
+    a.download = filename;
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  async function setupRecordingAudio(mode, durationSec) {
+    if (mode === 'silent') return { track: null, cleanup: () => {} };
+    let recAudioCtx = null;
+    let chordTimer = null;
+    let songSource = null;
+
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return { track: null, cleanup: () => {} };
+      recAudioCtx = new AC();
+      if (recAudioCtx.state === 'suspended') await recAudioCtx.resume();
+      const dest = recAudioCtx.createMediaStreamDestination();
+      const masterGain = recAudioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.001, recAudioCtx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.85, recAudioCtx.currentTime + 0.5);
+      // Smooth fade-out at end
+      if (durationSec > 1.8) {
+        masterGain.gain.setValueAtTime(0.85, recAudioCtx.currentTime + durationSec - 1.2);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, recAudioCtx.currentTime + durationSec);
+      }
+      masterGain.connect(dest);
+
+      if (mode === 'upload' && state.customAudioFile) {
+        const arrBuf = await state.customAudioFile.arrayBuffer();
+        const decoded = await recAudioCtx.decodeAudioData(arrBuf);
+        songSource = recAudioCtx.createBufferSource();
+        songSource.buffer = decoded;
+        songSource.loop = decoded.duration < durationSec;
+        songSource.connect(masterGain);
+        songSource.start(recAudioCtx.currentTime);
+      } else {
+        // Gentle synthesized music-box chimes baked straight into the video!
+        let step = 0;
+        const playNote = () => {
+          if (!recAudioCtx || recAudioCtx.state === 'closed') return;
+          const chord = CHORD_NOTES[Math.floor(step / 4) % CHORD_NOTES.length];
+          const freq = chord[step % 4] * (step % 8 === 3 ? 2 : 1);
+          const now = recAudioCtx.currentTime;
+          const osc = recAudioCtx.createOscillator();
+          const g = recAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 1.7);
+          step++;
+        };
+        playNote();
+        chordTimer = setInterval(playNote, 620);
+      }
+
+      const audioTrack = dest.stream.getAudioTracks()[0] || null;
+      return {
+        track: audioTrack,
+        cleanup: () => {
+          if (chordTimer) clearInterval(chordTimer);
+          try { if (songSource) songSource.stop(); } catch (e) {}
+          try { if (recAudioCtx && recAudioCtx.state !== 'closed') recAudioCtx.close(); } catch (e) {}
+        }
+      };
+    } catch (e) {
+      try { if (recAudioCtx && recAudioCtx.state !== 'closed') recAudioCtx.close(); } catch (_) {}
+      return { track: null, cleanup: () => {} };
+    }
+  }
+
+  async function recordRevealVideo() {
     if (state.recording) return;
     if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
-      showToast('Video recording is not supported in this browser — try Chrome/Edge!');
+      showToast('Video export is not supported in this browser — try Chrome, Edge, or Safari!');
       return;
     }
 
@@ -1680,62 +1765,133 @@ const img=new Image();img.onload=()=>{
     recCanvas.height = dim.h;
     const rc = recCanvas.getContext('2d');
 
-    const mimeCandidates = [
-      'video/mp4;codecs=avc1',
-      'video/webm;codecs=vp9',
-      'video/webm;codecs=vp8',
-      'video/webm'
-    ];
+    const totalSec = clamp(parseFloat($('lgVideoDuration')?.value || state.videoDuration) || 7.4, 6, 15);
+    const totalMs = totalSec * 1000;
+    const audioMode = $('lgVideoAudio')?.value || state.videoAudio || 'chime';
+
+    const btn = $('btnRecordVideo');
+    const qBtn = $('btnQuickVideo');
+    const tBtn = $('lgTheaterVideo');
+    const progWrap = $('lgVideoProgressWrap');
+    const progBar = $('lgVideoProgressBar');
+    const progPct = $('lgVideoPct');
+    const progTxt = $('lgVideoStatusText');
+    const prevCard = $('lgVideoPreviewCard');
+    const prevEl = $('lgVideoPreviewEl');
+    const metaEl = $('lgVideoMetaText');
+
+    state.recording = true;
+    const labelBusy = `● Rendering ${Math.round(totalSec)}s…`;
+    if (btn) { btn.classList.add('lg-recording'); btn.disabled = true; btn.innerHTML = `<span>${labelBusy}</span>`; }
+    if (qBtn) { qBtn.disabled = true; qBtn.textContent = `● ${Math.round(totalSec)}s…`; }
+    if (tBtn) { tBtn.disabled = true; tBtn.textContent = `● ${Math.round(totalSec)}s…`; }
+    if (progWrap) progWrap.classList.add('visible');
+    if (progBar) progBar.style.width = '2%';
+    if (progPct) progPct.textContent = '0%';
+    if (progTxt) progTxt.textContent = audioMode === 'upload' && state.customAudioFile ? 'Mixing song + video…' : 'Rendering cinematic video…';
+
+    const audioSetup = await setupRecordingAudio(audioMode, totalSec);
+    const hasAudio = !!audioSetup.track;
+
+    const mimeCandidates = hasAudio
+      ? ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+      : ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
     let chosenMime = '';
     for (const m of mimeCandidates) {
-      if (MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; }
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { chosenMime = m; break; }
     }
+
+    const canvasStream = recCanvas.captureStream(30);
+    if (audioSetup.track) canvasStream.addTrack(audioSetup.track);
 
     let recorder;
     try {
-      const stream = recCanvas.captureStream(30);
-      recorder = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 4500000 } : undefined);
+      recorder = new MediaRecorder(
+        canvasStream,
+        chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 4800000 } : undefined
+      );
     } catch (e) {
-      showToast('Could not start recorder — try Download PNG or HTML Gift!');
+      audioSetup.cleanup();
+      resetVideoButtons();
+      if (progWrap) progWrap.classList.remove('visible');
+      showToast('Could not start video encoder — try switching Audio to Silent!');
       return;
+    }
+
+    function resetVideoButtons() {
+      state.recording = false;
+      if (btn) { btn.classList.remove('lg-recording'); btn.disabled = false; btn.innerHTML = '<span>🎬 Download Video (MP4 / Reel)</span>'; }
+      if (qBtn) { qBtn.disabled = false; qBtn.textContent = '↓ Video'; }
+      if (tBtn) { tBtn.disabled = false; tBtn.textContent = '↓ Save Video'; }
     }
 
     const chunks = [];
     recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+    recorder.onerror = () => {
+      audioSetup.cleanup();
+      resetVideoButtons();
+      if (progWrap) progWrap.classList.remove('visible');
+      showToast('Video recording failed — please try again!');
+    };
     recorder.onstop = () => {
-      state.recording = false;
-      const btn = $('btnRecordVideo');
-      if (btn) { btn.classList.remove('lg-recording'); btn.innerHTML = '<span>🎬 Record Reel</span>'; }
-      const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
-      const blob = new Blob(chunks, { type: chosenMime || 'video/webm' });
-      const a = document.createElement('a');
-      a.download = `love-code-reveal-${state.aspect.replace(':', 'x')}.${ext}`;
-      a.href = URL.createObjectURL(blob);
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 6000);
-      showToast(`Reveal video (${ext.toUpperCase()}) downloaded!`);
+      audioSetup.cleanup();
+      resetVideoButtons();
+      if (progBar) progBar.style.width = '100%';
+      if (progPct) progPct.textContent = '100%';
+      setTimeout(() => { if (progWrap) progWrap.classList.remove('visible'); }, 700);
+
+      const finalMime = chosenMime || (chunks[0] && chunks[0].type) || 'video/webm';
+      const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: finalMime });
+      if (blob.size < 2000) {
+        showToast('Video came out empty — keep this tab active and retry!');
+        return;
+      }
+
+      if (state.lastVideoUrl) {
+        try { URL.revokeObjectURL(state.lastVideoUrl); } catch (e) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const filename = `love-code-reveal-${state.aspect.replace(':', 'x')}-${Math.round(totalSec)}s.${ext}`;
+      state.lastVideoUrl = url;
+      state.lastVideoName = filename;
+
+      if (prevEl) {
+        prevEl.src = url;
+        prevEl.muted = !hasAudio;
+        prevEl.load();
+      }
+      if (metaEl) {
+        const mb = (blob.size / (1024 * 1024)).toFixed(1);
+        metaEl.textContent = `${ext.toUpperCase()} · ${mb} MB · ${Math.round(totalSec)}s${hasAudio ? ' ♪' : ''}`;
+      }
+      if (prevCard) prevCard.classList.add('visible');
+
+      triggerVideoDownload(url, filename);
+      showToast(`Video ready (${ext.toUpperCase()})! Saved & playable below.`);
     };
 
-    state.recording = true;
-    const btn = $('btnRecordVideo');
-    if (btn) { btn.classList.add('lg-recording'); btn.innerHTML = '<span>● Recording 7s…</span>'; }
-    showToast('Recording cinematic reveal (7 seconds)…');
-
+    showToast(`Creating ${Math.round(totalSec)}s reveal video${hasAudio ? ' with music ♪' : ''}…`);
     const recStart = performance.now();
-    const totalMs = 7400;
     recorder.start(200);
 
     function recStep(now) {
       const elMs = now - recStart;
       const elSec = elMs / 1000;
+      const pct = clamp(Math.round((elMs / totalMs) * 100), 0, 100);
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (progPct) progPct.textContent = `${pct}%`;
+      if (progTxt) progTxt.textContent = `Rendering ${Math.min(totalSec, elSec).toFixed(1)}s / ${totalSec.toFixed(0)}s…`;
 
-      // Auto cinematic spotlight sweep after zoom-out finishes!
+      // Auto cinematic spotlight tour across eyes, smile & jewelry after zoom-out finishes!
+      const spotStart = 4.3;
+      const spotEnd = totalSec - 0.35;
       let spot = { x: dim.w * 0.5, y: dim.h * 0.48, radius: state.spotRadius, alpha: 0 };
-      if (elSec > 4.4 && elSec < 7.1) {
-        const t = (elSec - 4.4) / 2.7;
-        spot.alpha = Math.min(1, t * 4) * Math.min(1, (1 - t) * 4);
-        spot.x = dim.w * (0.36 + 0.28 * Math.sin(t * Math.PI));
-        spot.y = dim.h * (0.40 + 0.14 * Math.sin(t * Math.PI * 2));
+      if (elSec > spotStart && elSec < spotEnd) {
+        const t = (elSec - spotStart) / Math.max(0.5, spotEnd - spotStart);
+        spot.alpha = Math.min(1, t * 5) * Math.min(1, (1 - t) * 5);
+        spot.x = dim.w * (0.5 + 0.20 * Math.sin(t * Math.PI * 2));
+        spot.y = dim.h * (0.44 + 0.11 * Math.cos(t * Math.PI * 2.5));
       }
 
       drawFrame(rc, dim.w, dim.h, elSec, { staticMode: false, updateDom: false, spotlight: spot });
@@ -1744,7 +1900,7 @@ const img=new Image();img.onload=()=>{
       if (elMs < totalMs) {
         requestAnimationFrame(recStep);
       } else {
-        try { recorder.stop(); } catch (e) {}
+        try { recorder.stop(); } catch (e) { audioSetup.cleanup(); resetVideoButtons(); }
       }
     }
     requestAnimationFrame(recStep);
@@ -1990,15 +2146,38 @@ const img=new Image();img.onload=()=>{
 
     // Stage buttons
     $('btnReplayReveal')?.addEventListener('click', restartReveal);
+    $('btnQuickVideo')?.addEventListener('click', recordRevealVideo);
     $('btnSoundToggle')?.addEventListener('click', toggleSound);
     $('btnTheaterPreview')?.addEventListener('click', () => setTheaterMode(true));
     $('lgTheaterReplay')?.addEventListener('click', restartReveal);
+    $('lgTheaterVideo')?.addEventListener('click', recordRevealVideo);
     $('lgTheaterSound')?.addEventListener('click', toggleSound);
     $('lgTheaterExit')?.addEventListener('click', () => {
       setTheaterMode(false);
       if (location.hash.startsWith('#gift=')) {
         history.replaceState(null, '', location.pathname + location.search);
       }
+    });
+
+    // Video options
+    $('lgVideoDuration')?.addEventListener('change', (e) => {
+      state.videoDuration = parseFloat(e.target.value) || 7.4;
+    });
+    $('lgVideoAudio')?.addEventListener('change', (e) => {
+      state.videoAudio = e.target.value;
+      const lbl = $('lgAudioUploadLabel');
+      if (lbl) lbl.classList.toggle('visible', state.videoAudio === 'upload');
+    });
+    $('lgAudioInput')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      state.customAudioFile = f;
+      const nm = $('lgAudioFileName');
+      if (nm) nm.textContent = `🎵 ${f.name.slice(0, 26)}`;
+      showToast('Song loaded! Click Download Video to mix it in.');
+    });
+    $('btnSavePreviewVideo')?.addEventListener('click', () => {
+      if (state.lastVideoUrl) triggerVideoDownload(state.lastVideoUrl, state.lastVideoName);
     });
 
     // Exports

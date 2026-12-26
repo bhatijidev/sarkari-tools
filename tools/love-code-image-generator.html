@@ -881,6 +881,89 @@
       color: #fff !important;
       animation: lgPulse 1s ease-in-out infinite;
     }
+
+    /* Prominent Video Export Controls, Progress & Preview */
+    .lg-btn-video {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #ffffff;
+      border-color: rgba(221, 214, 254, 0.35);
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.28);
+    }
+    .lg-video-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .lg-video-opts .lg-select {
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+    .lg-audio-upload {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px dashed var(--lg-border-strong);
+      background: rgba(255, 236, 209, 0.04);
+      font-size: 11.5px;
+      color: var(--lg-gold-bright);
+      cursor: pointer;
+    }
+    .lg-audio-upload.visible { display: flex; }
+    .lg-audio-upload input { display: none; }
+    .lg-video-progress {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      font-size: 11.5px;
+      color: #ede9fe;
+    }
+    .lg-video-progress.visible { display: flex; }
+    .lg-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .lg-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a78bfa, #f472b6, #fbbf24);
+      transition: width 0.12s linear;
+    }
+    .lg-video-preview-card {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(12, 8, 6, 0.92);
+      border: 1px solid var(--lg-border-strong);
+    }
+    .lg-video-preview-card.visible { display: flex; }
+    .lg-video-preview-card video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+    .lg-video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--lg-muted);
+      font-family: var(--lg-mono);
+    }
   </style>
 </head>
 <body>
@@ -890,6 +973,7 @@
   <!-- Theater mode controls (visible only when viewing a gift link or full-screen preview) -->
   <div class="lg-theater-exit" id="lgTheaterBar">
     <button type="button" class="lg-chip-btn" id="lgTheaterReplay">▶ Replay</button>
+    <button type="button" class="lg-chip-btn" id="lgTheaterVideo">↓ Save Video</button>
     <button type="button" class="lg-chip-btn" id="lgTheaterSound">🔇 Sound</button>
     <button type="button" class="lg-chip-btn" id="lgTheaterExit">✨ Create Your Own</button>
   </div>
@@ -923,7 +1007,8 @@
               <span id="lgStatsLabel">Preparing 62-language canvas…</span>
             </div>
             <div class="lg-stage-quick-actions">
-              <button type="button" class="lg-chip-btn is-active" id="btnReplayReveal">▶ Replay Reveal</button>
+              <button type="button" class="lg-chip-btn is-active" id="btnReplayReveal">▶ Replay</button>
+              <button type="button" class="lg-chip-btn" id="btnQuickVideo">↓ Video</button>
               <button type="button" class="lg-chip-btn" id="btnSoundToggle" aria-pressed="false">🔇 Chime Off</button>
               <button type="button" class="lg-chip-btn" id="btnTheaterPreview">⛶ Gift Preview</button>
             </div>
@@ -1147,17 +1232,46 @@
             <button type="button" class="lg-btn lg-btn-gold" id="btnDownloadPng">
               <span>📸 Download HD Poster (PNG)</span>
             </button>
+            <button type="button" class="lg-btn lg-btn-video" id="btnRecordVideo">
+              <span>🎬 Download Video (MP4 / Reel)</span>
+            </button>
+            <div class="lg-video-opts">
+              <select id="lgVideoDuration" class="lg-select" aria-label="Video length">
+                <option value="7.4" selected>7s Reel (Fast)</option>
+                <option value="12.0">12s Full Story</option>
+              </select>
+              <select id="lgVideoAudio" class="lg-select" aria-label="Video audio track">
+                <option value="chime" selected>♪ Ambient Chime</option>
+                <option value="silent">🔇 Silent Video</option>
+                <option value="upload">🎵 Custom Song</option>
+              </select>
+            </div>
+            <label class="lg-audio-upload" id="lgAudioUploadLabel">
+              <span id="lgAudioFileName">🎵 Choose MP3 / M4A / WAV (local)</span>
+              <span style="font-size:10.5px;opacity:0.75;">Browse</span>
+              <input type="file" id="lgAudioInput" accept="audio/*">
+            </label>
+            <div class="lg-video-progress" id="lgVideoProgressWrap" role="status" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;">
+                <span id="lgVideoStatusText">Rendering cinematic video…</span>
+                <strong id="lgVideoPct">0%</strong>
+              </div>
+              <div class="lg-progress-track"><div class="lg-progress-fill" id="lgVideoProgressBar"></div></div>
+              <span style="font-size:10.5px;opacity:0.78;">Keep this tab open for smooth 30fps capture.</span>
+            </div>
+            <div class="lg-video-preview-card" id="lgVideoPreviewCard">
+              <video id="lgVideoPreviewEl" controls playsinline muted loop></video>
+              <div class="lg-video-meta">
+                <span id="lgVideoMetaText">Ready</span>
+                <button type="button" class="lg-chip-btn is-active" id="btnSavePreviewVideo" style="padding:5px 10px;font-size:11.5px;">↓ Save File</button>
+              </div>
+            </div>
             <button type="button" class="lg-btn lg-btn-rose" id="btnDownloadHtml">
               <span>🎁 Download Interactive Gift (.html)</span>
             </button>
-            <div class="lg-two-col">
-              <button type="button" class="lg-btn lg-btn-ghost" id="btnCopyLink">
-                <span>🔗 Copy Gift Link</span>
-              </button>
-              <button type="button" class="lg-btn lg-btn-ghost" id="btnRecordVideo">
-                <span>🎬 Record Reel</span>
-              </button>
-            </div>
+            <button type="button" class="lg-btn lg-btn-ghost" id="btnCopyLink">
+              <span>🔗 Copy Shareable Gift Link</span>
+            </button>
             <div class="lg-share-box" id="lgShareResult" style="display:none;">
               <div id="lgShareInfo">Link packed privately inside URL hash — zero server upload!</div>
               <input type="text" readonly class="lg-share-url" id="lgShareUrlInput" aria-label="Shareable gift link">
@@ -1254,6 +1368,6 @@
   <div class="lg-toast" id="lgToast" role="status" aria-live="polite"></div>
 
   <script src="../js/app.js?v=3.6" defer></script>
-  <script src="../js/tools/love-code-image-generator.js?v=1.3" defer></script>
+  <script src="../js/tools/love-code-image-generator.js?v=1.4" defer></script>
 </body>
 </html>
