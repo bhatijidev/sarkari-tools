@@ -1193,7 +1193,12 @@
   --font-script:${tpl.fonts.script};--font-serif:${tpl.fonts.serif};--font-body:${tpl.fonts.body};
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 70%,var(--primary)) var(--bg)}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:5px;height:5px}
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:var(--bg)}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--primary));border-radius:999px;border:1px solid var(--bg)}
+html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--primary),var(--accent))}
+html::-webkit-scrollbar-button,body::-webkit-scrollbar-button{display:none;width:0;height:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;text-size-adjust:100%}
 body.gate-locked{overflow:hidden;height:100vh;height:100dvh}
 img{max-width:100%;display:block}
@@ -1206,7 +1211,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 `}
 .bg-mandala-fixed{position:fixed;width:clamp(260px,42vw,560px);height:clamp(260px,42vw,560px);right:clamp(-200px,-12vw,-90px);top:18vh;color:var(--accent);pointer-events:none;z-index:0;opacity:${tpl.id === 'hindi_patrika' ? '0.18' : (tpl.id === 'sage_garden' || tpl.id === 'midnight_navy' ? '0.04' : '0.08')};animation:slowSpin 80s linear infinite}
 @keyframes slowSpin{to{transform:rotate(360deg)}}
-.scroll-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:990}
+.scroll-bar{position:fixed;top:0;left:0;height:3.5px;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent),#fff2cf,var(--primary));background-size:220% 100%;animation:barShimmer 3.6s linear infinite;z-index:990}
+@keyframes barShimmer{0%{background-position:0% 0}100%{background-position:220% 0}}
 #fxCanvas,#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #fxCanvas{z-index:45}#confettiCanvas{z-index:950}
 
@@ -1591,6 +1597,42 @@ footer{padding:48px 20px 92px;text-align:center;color:var(--muted);position:rela
 .lb-cap{color:#f7eee0;font-family:var(--font-serif);font-size:17px;text-align:center}
 .lb-btn,.lb-close{position:fixed;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,240,210,.5);background:rgba(15,12,18,.75);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lb-btn{top:50%;transform:translateY(-50%)}.lb-prev{left:14px}.lb-next{right:14px}.lb-close{top:16px;right:16px}
+/* ═════════ LIVING AMBIENT MOTION (60fps GPU, Reduced-Motion Safe) ═════════ */
+@keyframes jhulaSway{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(2.4deg) translateY(-4px)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes baraatMarch{0%,100%{transform:translateX(-7px) translateY(0)}25%{transform:translateX(-2px) translateY(-3px)}50%{transform:translateX(7px) translateY(0)}75%{transform:translateX(2px) translateY(-3px)}}
+@keyframes silkSway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@keyframes frameBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes goldGlow{0%,100%{transform:scale(1);filter:${isDarkTpl ? 'brightness(1.22) contrast(1.08) saturate(1.18) drop-shadow(0 2px 8px rgba(212,182,121,.34))' : 'contrast(1.05) drop-shadow(0 2px 6px rgba(201,154,73,.16))'}}50%{transform:scale(1.04);filter:${isDarkTpl ? 'brightness(1.32) contrast(1.1) saturate(1.24) drop-shadow(0 4px 16px rgba(235,204,132,.62))' : 'contrast(1.08) drop-shadow(0 4px 14px rgba(201,154,73,.38))'}}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.09)}60%{transform:scale(1)}}
+@keyframes haloPulse{0%,100%{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 28%,transparent),0 0 0 0 color-mix(in srgb,var(--accent) 34%,transparent)}50%{box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 44%,transparent),0 0 0 9px transparent}}
+@keyframes curtainBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes backdropDrift{0%,100%{background-position-x:center}50%{background-position-x:calc(50% + 6px)}}
+
+.udaipur-swing-art{transform-origin:50% 3%;animation:jhulaSway 5.8s ease-in-out infinite;will-change:transform}
+.hero-frame-art{transform-origin:50% 25%;animation:frameBreathe 9.5s ease-in-out infinite;will-change:transform}
+.ganesha-art{animation:goldGlow 4.4s ease-in-out infinite;will-change:transform,filter}
+.couple-spot-art{animation:softFloat 6.2s ease-in-out infinite;will-change:transform}
+.couple-spot-cameo .couple-spot-art{animation:none}
+.couple-spot-cameo{animation:softFloat 6.8s ease-in-out infinite;will-change:transform}
+.garden-fountain-art{animation:softFloat 7.2s ease-in-out infinite;will-change:transform}
+.hands-divider{animation:softFloat 6.4s ease-in-out infinite;will-change:transform}
+.baraat-divider{animation:baraatMarch 5.2s ease-in-out infinite;will-change:transform}
+.swatch-drape{transform-origin:top center;animation:silkSway 4.8s ease-in-out infinite;will-change:transform}
+.swatch-drape:nth-child(2){animation-delay:-0.9s;animation-duration:5.3s}
+.swatch-drape:nth-child(3){animation-delay:-1.7s;animation-duration:4.5s}
+.swatch-drape:nth-child(4){animation-delay:-2.5s;animation-duration:5.7s}
+.swatch-drape:nth-child(5){animation-delay:-3.2s;animation-duration:5.0s}
+.cal-wedding svg{animation:heartBeat 2.4s ease-in-out infinite;transform-origin:center}
+.pull-lotus,.lotus-clasp-btn,.wax-mini,.dome-finial{animation:haloPulse 3.2s ease-in-out infinite}
+.pav-card:not(.lifted) .pav-curtain{animation:curtainBreathe 4.2s ease-in-out infinite}
+.pav-card:nth-child(2):not(.lifted) .pav-curtain{animation-delay:-1.1s}
+.pav-card:nth-child(3):not(.lifted) .pav-curtain{animation-delay:-2.2s}
+.pav-card:nth-child(4):not(.lifted) .pav-curtain{animation-delay:-3.1s}
+.hero-udaipur{animation:backdropDrift 16s ease-in-out infinite;background-position-y:calc(100% + var(--sy,0px) * 0.14)}
+.hero-palace-bleed{background-position-y:calc(100% + var(--sy,0px) * 0.12)}
+.bg-mandala-fixed{margin-top:calc(var(--sy,0px) * -0.06)}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}.reveal{opacity:1 !important;transform:none !important}}
 </style>
 </head>
@@ -1729,9 +1771,14 @@ const CFG=${runtimeData};
   const rvBtn=document.getElementById('btnRevealScratch');
   if(rvBtn)rvBtn.addEventListener('click',()=>{document.querySelectorAll('.scratch-cv').forEach(c=>{c.style.transition='opacity .6s';c.style.opacity='0';c.style.pointerEvents='none';});burstConfetti();});
 
-  // Scroll bar & Intersection reveals
+  // Scroll bar, gentle parallax depth & Intersection reveals
   const sb=document.getElementById('scrollBar');
-  window.addEventListener('scroll',()=>{const h=document.documentElement,max=Math.max(1,h.scrollHeight-h.clientHeight);if(sb)sb.style.width=((h.scrollTop/max)*100).toFixed(1)+'%';},{passive:true});
+  let scrollRaf=0;
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement,st=h.scrollTop,max=Math.max(1,h.scrollHeight-h.clientHeight);
+    if(sb)sb.style.width=((st/max)*100).toFixed(1)+'%';
+    if(!scrollRaf){scrollRaf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',Math.min(st,900)+'px');scrollRaf=0;});}
+  },{passive:true});
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});},{threshold:0.14});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 

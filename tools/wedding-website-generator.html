@@ -129,7 +129,11 @@
       background: linear-gradient(135deg, rgba(168, 48, 72, 0.55), rgba(201, 151, 66, 0.35));
       color: #fff6e6; box-shadow: inset 0 0 0 1px rgba(244, 212, 156, 0.35);
     }
-    .wg-pane { display: none; flex-direction: column; gap: 11px; max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+    .wg-pane { display: none; flex-direction: column; gap: 11px; max-height: 62vh; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: #c99742 #1c1519; }
+    .wg-pane::-webkit-scrollbar { width: 5px; }
+    .wg-pane::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
+    .wg-pane::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #e4b96c, #8d1c2b); border-radius: 999px; }
+    .wg-pane::-webkit-scrollbar-button { display: none; height: 0; }
     .wg-pane.active { display: flex; }
     @media (max-width: 1080px) { .wg-pane { max-height: none; } }
 
@@ -601,7 +605,7 @@
 
   <script src="../js/app.js?v=3.10" defer></script>
   <script src="../js/tools/wedding-art-assets.js?v=4.0" defer></script>
-  <script src="../js/tools/wedding-templates-engine.js?v=4.1" defer></script>
+  <script src="../js/tools/wedding-templates-engine.js?v=4.2" defer></script>
   <script src="../js/tools/wedding-website-generator.js?v=3.2" defer></script>
 </body>
 </html>
