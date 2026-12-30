@@ -113,6 +113,7 @@
     BOOL_DEFAULTS_TRUE.forEach(k => {
       if (typeof merged[k] !== 'boolean') merged[k] = true;
     });
+    if (!merged.navMode) merged.navMode = merged.showMiniNav === false ? 'off' : 'corner';
     if (merged.hotelName == null) merged.hotelName = '';
     if (merged.hotelCode == null) merged.hotelCode = '';
     if (merged.giftsNote == null) merged.giftsNote = '';
@@ -418,7 +419,7 @@
 
   /* ───────── SYNC INPUTS <-> CONFIG ───────── */
   const FIELD_MAP = [
-    ['wgLang', 'language'], ['wgScrollAnim', 'scrollAnim'], ['wgFx', 'fx'],
+    ['wgLang', 'language'], ['wgScrollAnim', 'scrollAnim'], ['wgNavMode', 'navMode'], ['wgFx', 'fx'],
     ['wgBrideName', 'brideName'], ['wgGroomName', 'groomName'],
     ['wgBrideFull', 'brideFull'], ['wgGroomFull', 'groomFull'],
     ['wgInitials', 'coupleInitials'], ['wgCity', 'city'],
@@ -442,7 +443,6 @@
 
   const CHECK_MAP = [
     ['wgShowArt', 'showArt'],
-    ['wgShowMiniNav', 'showMiniNav'],
     ['wgShowMusicFab', 'showMusicFab'],
     ['wgShowInvite', 'showInvite'],
     ['wgScratchEnabled', 'scratchEnabled'],
@@ -536,6 +536,9 @@
           return;
         }
         config[key] = el.value;
+        if (id === 'wgNavMode') {
+          config.showMiniNav = el.value !== 'off';
+        }
         // Auto-sync wax-seal monogram when editing Bride/Groom name (unless user customized it)
         if (id === 'wgBrideName' || id === 'wgGroomName') {
           const b = (config.brideName || '').trim().charAt(0).toUpperCase();

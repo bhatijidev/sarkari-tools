@@ -30,7 +30,8 @@
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
     chevL: '<polyline points="15 18 9 12 15 6"/>',
-    chevR: '<polyline points="9 18 15 12 9 6"/>'
+    chevR: '<polyline points="9 18 15 12 9 6"/>',
+    menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'
   };
 
   function svgIcon(name, size) {
@@ -229,6 +230,7 @@
         groomBio: 'यात्रा प्रेमी और टेक लवर, सादगी और अपनेपन से सबका दिल जीतने वाले राहुल।',
         gateTitle: 'शुभ विवाह',
         gateButton: 'निमंत्रण खोलने के लिए स्पर्श करें',
+        navMode: 'corner',
         showMiniNav: true,
         showMusicFab: true,
         showInvite: true,
@@ -306,6 +308,7 @@
       groomBio: 'Product designer, classical music lover, and the one who never misses a good road trip.',
       gateTitle: 'Save the Date',
       gateButton: 'Turn the Lotus to Open',
+      navMode: 'corner',
       showMiniNav: true,
       showMusicFab: true,
       showInvite: true,
@@ -1221,6 +1224,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .mini-nav::-webkit-scrollbar{display:none}
 .mini-nav a{text-decoration:none;padding:5px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}
 .mini-nav a:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+/* Optional Corner Floating Menu Button & Drawer (Reel A style — keeps hero top clean!) */
+.corner-menu-fab{position:fixed;bottom:calc(${isDarkTpl ? '20px' : '12px'} + env(safe-area-inset-bottom,0px));right:${isDarkTpl ? '20px' : '12px'};z-index:92;width:40px;height:40px;border-radius:50%;background:${isDarkTpl ? '#142850' : 'var(--surface)'};color:var(--primary);border:1.5px solid color-mix(in srgb,var(--accent) 72%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.corner-drawer{position:fixed;bottom:calc(${isDarkTpl ? '68px' : '60px'} + env(safe-area-inset-bottom,0px));right:${isDarkTpl ? '20px' : '12px'};z-index:91;display:flex;flex-direction:column;gap:4px;min-width:168px;padding:10px;border-radius:16px;background:${isDarkTpl ? 'rgba(14,29,61,.96)' : 'rgba(255,252,248,.96)'};backdrop-filter:blur(12px);border:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 16px 38px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transition:all .24s ease}
+.corner-drawer.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.corner-drawer a{text-decoration:none;font-size:13px;font-weight:500;padding:8px 12px;border-radius:10px;color:var(--ink);text-align:left}
+.corner-drawer a:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--primary)}
 
 /* Floating Music Pill */
 .music-fab{position:fixed;bottom:calc(${isDarkTpl ? '20px' : '12px'} + env(safe-area-inset-bottom,0px));left:${isDarkTpl ? '20px' : '12px'};z-index:90;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;background:${isDarkTpl ? '#142850' : 'var(--primary)'};color:#fffaf0;border:1.5px solid color-mix(in srgb,var(--accent) 72%,#fff);box-shadow:0 10px 24px rgba(0,0,0,.28);cursor:pointer;max-width:min(220px,calc(100vw - 24px))}
@@ -1644,14 +1653,23 @@ ${mandalaSvg(0.14).replace('class="motif-mandala"', 'class="bg-mandala-fixed"')}
 
 ${buildGateMarkup(cfg, tpl, weddingDateLabel)}
 
-${cfg.showMiniNav !== false ? `<nav class="mini-nav" aria-label="Invitation sections">
-  <a href="#top">${isHi ? 'प्रारंभ' : 'Home'}</a>
-  ${cfg.showInvite !== false ? `<a href="#sec-invite">${isHi ? 'निमंत्रण' : 'Invite'}</a>` : ''}
-  ${cfg.showEvents !== false ? `<a href="#sec-events">${isHi ? 'कार्यक्रम' : 'Events'}</a>` : ''}
-  ${cfg.showStory ? `<a href="#sec-couple">${isHi ? 'परिचय' : 'Couple'}</a>` : ''}
-  ${cfg.showGallery ? `<a href="#sec-gallery">${isHi ? 'गैलरी' : 'Gallery'}</a>` : ''}
-  ${cfg.showRsvp ? `<a href="#sec-rsvp">RSVP</a>` : ''}
-</nav>` : ''}
+${(() => {
+  const mode = cfg.showMiniNav === false ? 'off' : (cfg.navMode || 'corner');
+  if (mode === 'off') return '';
+  const navLinks = [
+    `<a href="#top">${isHi ? 'प्रारंभ' : 'Home'}</a>`,
+    cfg.showInvite !== false ? `<a href="#sec-invite">${isHi ? 'निमंत्रण' : 'Invite'}</a>` : '',
+    cfg.showEvents !== false ? `<a href="#sec-events">${isHi ? 'कार्यक्रम' : 'Events'}</a>` : '',
+    cfg.showStory ? `<a href="#sec-couple">${isHi ? 'परिचय' : 'Couple'}</a>` : '',
+    cfg.showGallery ? `<a href="#sec-gallery">${isHi ? 'गैलरी' : 'Gallery'}</a>` : '',
+    cfg.showRsvp ? `<a href="#sec-rsvp">RSVP</a>` : ''
+  ].filter(Boolean).join('\n  ');
+  if (mode === 'bar') {
+    return `<nav class="mini-nav" aria-label="Invitation sections">\n  ${navLinks}\n</nav>`;
+  }
+  return `<button type="button" class="corner-menu-fab" id="cornerMenuBtn" aria-label="Open invitation menu" aria-expanded="false">${svgIcon('menu', 18)}</button>
+<nav class="corner-drawer" id="cornerDrawer" aria-label="Invitation sections">\n  ${navLinks}\n</nav>`;
+})()}
 
 ${cfg.showMusicFab !== false ? `<button type="button" class="music-fab" id="musicFab" aria-label="Toggle music">
   <span class="music-disc" id="musicDiscIcon">${svgIcon('music', 14)}</span>
@@ -1720,8 +1738,13 @@ const CFG=${runtimeData};
   if(openBtn)openBtn.addEventListener('click',()=>unlockGate(true));
   if(skipBtn)skipBtn.addEventListener('click',()=>unlockGate(false));
 
-  // Smooth anchor scroll inside srcdoc preview & standalone HTML
-  document.querySelectorAll('.mini-nav a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const target=id==='top'?document.body:document.getElementById(id);if(target){e.preventDefault();if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else target.scrollIntoView({behavior:'smooth',block:'start'});}});});
+  // Smooth anchor scroll for both Top Bar & Corner Floating Drawer
+  const cBtn=document.getElementById('cornerMenuBtn'),cDraw=document.getElementById('cornerDrawer');
+  if(cBtn&&cDraw){
+    cBtn.addEventListener('click',e=>{e.stopPropagation();const o=cDraw.classList.toggle('open');cBtn.setAttribute('aria-expanded',String(o));});
+    document.addEventListener('click',e=>{if(!cDraw.contains(e.target)&&e.target!==cBtn){cDraw.classList.remove('open');cBtn.setAttribute('aria-expanded','false');}});
+  }
+  document.querySelectorAll('.mini-nav a[href^="#"],.corner-drawer a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const target=id==='top'?document.body:document.getElementById(id);if(target){e.preventDefault();if(cDraw)cDraw.classList.remove('open');if(cBtn)cBtn.setAttribute('aria-expanded','false');if(id==='top')window.scrollTo({top:0,behavior:'smooth'});else target.scrollIntoView({behavior:'smooth',block:'start'});}});});
 
   // Udaipur Pull-Open Lotus Invitation Letter
   const lpBtn=document.getElementById('lotusPullBtn'),lpCard=document.getElementById('lotusPullCard');

@@ -357,10 +357,18 @@
             </div>
 
             <div class="wg-field">
+              <label for="wgNavMode">Navigation Menu (Optional — User Choice)</label>
+              <select id="wgNavMode" class="wg-select">
+                <option value="corner">Reel Style: Corner Menu Button (&equiv;) — Clean Top</option>
+                <option value="bar">Website Style: Top Floating Bar (Home | Invite | ...)</option>
+                <option value="off">No Menu / Pure Card (Cleanest)</option>
+              </select>
+            </div>
+
+            <div class="wg-field">
               <label>Show / Hide Website Sections (Turn OFF what you don't need)</label>
               <div class="wg-sec-grid">
                 <label class="wg-toggle"><span>Watercolor Art</span><input type="checkbox" id="wgShowArt" checked></label>
-                <label class="wg-toggle"><span>Top Mini Nav</span><input type="checkbox" id="wgShowMiniNav" checked></label>
                 <label class="wg-toggle"><span>Music Disc Pill</span><input type="checkbox" id="wgShowMusicFab" checked></label>
                 <label class="wg-toggle"><span>Invitation Letter</span><input type="checkbox" id="wgShowInvite" checked></label>
                 <label class="wg-toggle"><span>Scratch Date Card</span><input type="checkbox" id="wgScratchEnabled" checked></label>
@@ -605,7 +613,7 @@
 
   <script src="../js/app.js?v=3.10" defer></script>
   <script src="../js/tools/wedding-art-assets.js?v=4.0" defer></script>
-  <script src="../js/tools/wedding-templates-engine.js?v=4.2" defer></script>
-  <script src="../js/tools/wedding-website-generator.js?v=3.2" defer></script>
+  <script src="../js/tools/wedding-templates-engine.js?v=4.3" defer></script>
+  <script src="../js/tools/wedding-website-generator.js?v=3.3" defer></script>
 </body>
 </html>
